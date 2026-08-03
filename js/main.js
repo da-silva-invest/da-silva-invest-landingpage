@@ -1,0 +1,345 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.getElementById('header');
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+  const navLinks = nav.querySelectorAll('a');
+  const yearEl = document.getElementById('year');
+
+  // Footer year
+  yearEl.textContent = new Date().getFullYear();
+
+  // Header background on scroll
+  const toggleHeaderStyle = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 20);
+  };
+  toggleHeaderStyle();
+  window.addEventListener('scroll', toggleHeaderStyle);
+
+  // Mobile nav toggle
+  const closeNav = () => {
+    nav.classList.remove('is-open');
+    navToggle.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    navToggle.classList.toggle('is-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.forEach((link) => link.addEventListener('click', closeNav));
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+
+  // ---------- Mehrstufiges Formular ----------
+  const form = document.getElementById('salesForm');
+  if (!form) return;
+
+  const formCard = form.closest('.form-card');
+  const progressWrap = formCard.querySelector('.form-progress');
+  const progressFill = document.getElementById('progressFill');
+  const stepCurrentEl = document.getElementById('stepCurrent');
+  const stepTotalEl = document.getElementById('stepTotal');
+  const btnBack = document.getElementById('btnBack');
+  const btnNext = document.getElementById('btnNext');
+  const btnSubmit = document.getElementById('btnSubmit');
+  const formSuccess = document.getElementById('formSuccess');
+  const submitError = document.getElementById('submitError');
+  const submitButtonDefaultText = btnSubmit.textContent;
+
+  const WEBHOOK_URL = 'https://hook.eu1.make.com/3c9vhgwecv73j2lwcxktckfsmodibwrt';
+
+  const steps = Array.from(form.querySelectorAll('.form-step'));
+  const totalSteps = steps.length;
+  let currentStep = 1;
+
+  stepTotalEl.textContent = totalSteps;
+
+  const einheitenField = form.querySelector('[data-field="einheiten"]');
+  const einheitenInput = document.getElementById('einheiten');
+  const kaltmieteField = form.querySelector('[data-field="kaltmiete"]');
+  const kaltmieteInput = document.getElementById('kaltmiete');
+
+  const nutzungOptions = {
+    frei: form.querySelector('[data-nutzung-option="frei"]'),
+    teilvermietet: form.querySelector('[data-nutzung-option="teilvermietet"]'),
+    vollstaendigVermietet: form.querySelector('[data-nutzung-option="vollstaendig-vermietet"]'),
+    vermietet: form.querySelector('[data-nutzung-option="vermietet"]'),
+    leerstehend: form.querySelector('[data-nutzung-option="leerstehend"]'),
+  };
+
+  // Ausgewählte Auswahlkarten optisch hervorheben
+  form.querySelectorAll('.choice-card input').forEach((input) => {
+    input.addEventListener('change', () => {
+      form.querySelectorAll(`input[name="${input.name}"]`).forEach((sibling) => {
+        sibling.closest('.choice-card').classList.toggle('is-selected', sibling.checked);
+      });
+    });
+  });
+
+  // Objektart steuert Anzahl Wohneinheiten & die verfügbaren Nutzungsoptionen
+  const syncObjektartDependencies = () => {
+    const selected = form.querySelector('input[name="objektart"]:checked');
+    const isMFH = Boolean(selected && selected.value === 'Mehrfamilienhaus');
+    const isEigentumswohnung = Boolean(selected && selected.value === 'Eigentumswohnung');
+
+    einheitenField.classList.toggle('is-hidden', !isMFH);
+    einheitenInput.required = isMFH;
+    if (!isMFH) einheitenInput.value = '';
+
+    nutzungOptions.frei.classList.toggle('is-hidden', isEigentumswohnung);
+    nutzungOptions.vollstaendigVermietet.classList.toggle('is-hidden', isEigentumswohnung);
+    nutzungOptions.teilvermietet.classList.toggle('is-hidden', !isMFH);
+    nutzungOptions.vermietet.classList.toggle('is-hidden', !isEigentumswohnung);
+    nutzungOptions.leerstehend.classList.toggle('is-hidden', !isEigentumswohnung);
+
+    // Falls die gewählte Nutzung durch den Objektart-Wechsel nicht mehr verfügbar ist, zurücksetzen
+    const checkedNutzung = form.querySelector('input[name="nutzung"]:checked');
+    if (checkedNutzung && checkedNutzung.closest('.choice-card').classList.contains('is-hidden')) {
+      checkedNutzung.checked = false;
+      checkedNutzung.closest('.choice-card').classList.remove('is-selected');
+    }
+    syncKaltmieteVisibility();
+  };
+
+  // Nutzung steuert monatliche Kaltmiete
+  const syncKaltmieteVisibility = () => {
+    const selected = form.querySelector('input[name="nutzung"]:checked');
+    const isVermietet = Boolean(
+      selected
+      && (selected.value === 'teilweise vermietet' || selected.value === 'vollständig vermietet' || selected.value === 'vermietet')
+    );
+    kaltmieteField.classList.toggle('is-hidden', !isVermietet);
+    kaltmieteInput.required = isVermietet;
+    if (!isVermietet) kaltmieteInput.value = '';
+  };
+
+  form.querySelectorAll('input[name="objektart"]').forEach((radio) => {
+    radio.addEventListener('change', syncObjektartDependencies);
+  });
+  form.querySelectorAll('input[name="nutzung"]').forEach((radio) => {
+    radio.addEventListener('change', syncKaltmieteVisibility);
+  });
+
+  syncObjektartDependencies();
+  syncKaltmieteVisibility();
+
+  // ---------- Validierung ----------
+  const setError = (name, message) => {
+    const container = form.querySelector(`[data-group="${name}"]`);
+    const errorEl = form.querySelector(`[data-error-for="${name}"]`);
+    if (errorEl) errorEl.textContent = message || '';
+    if (container) container.classList.toggle('has-error', Boolean(message));
+  };
+
+  const clearStepErrors = (stepEl) => {
+    stepEl.querySelectorAll('[data-error-for]').forEach((el) => { el.textContent = ''; });
+    stepEl.querySelectorAll('[data-group]').forEach((el) => el.classList.remove('has-error'));
+  };
+
+  const isFilled = (input) => Boolean(input.value && input.value.trim());
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const validators = {
+    1: () => {
+      const ok = Boolean(form.querySelector('input[name="objektart"]:checked'));
+      if (!ok) setError('objektart', 'Bitte wählen Sie eine Objektart aus.');
+      return ok;
+    },
+    2: () => {
+      let valid = true;
+      const plz = document.getElementById('plz');
+      const ort = document.getElementById('ort');
+      if (!isFilled(plz)) {
+        setError('plz', 'Bitte geben Sie eine Postleitzahl ein.');
+        valid = false;
+      } else if (!/^\d{4,5}$/.test(plz.value.trim())) {
+        setError('plz', 'Bitte geben Sie eine gültige Postleitzahl ein.');
+        valid = false;
+      }
+      if (!isFilled(ort)) {
+        setError('ort', 'Bitte geben Sie einen Ort ein.');
+        valid = false;
+      }
+      return valid;
+    },
+    3: () => {
+      let valid = true;
+      const wohnflaeche = document.getElementById('wohnflaeche');
+      if (!isFilled(wohnflaeche) || Number(wohnflaeche.value) <= 0) {
+        setError('wohnflaeche', 'Bitte geben Sie die Wohnfläche an.');
+        valid = false;
+      }
+      if (einheitenInput.required && (!isFilled(einheitenInput) || Number(einheitenInput.value) <= 0)) {
+        setError('einheiten', 'Bitte geben Sie die Anzahl der Wohneinheiten an.');
+        valid = false;
+      }
+      const baujahr = document.getElementById('baujahr');
+      if (!isFilled(baujahr)) {
+        setError('baujahr', 'Bitte geben Sie das Baujahr an.');
+        valid = false;
+      }
+      return valid;
+    },
+    4: () => {
+      let valid = true;
+      if (!form.querySelector('input[name="nutzung"]:checked')) {
+        setError('nutzung', 'Bitte wählen Sie die aktuelle Nutzung aus.');
+        valid = false;
+      }
+      if (kaltmieteInput.required && (!isFilled(kaltmieteInput) || Number(kaltmieteInput.value) < 0)) {
+        setError('kaltmiete', 'Bitte geben Sie die monatliche Kaltmiete an.');
+        valid = false;
+      }
+      if (!form.querySelector('input[name="zustand"]:checked')) {
+        setError('zustand', 'Bitte wählen Sie den Zustand aus.');
+        valid = false;
+      }
+      return valid;
+    },
+    5: () => {
+      const ok = Boolean(form.querySelector('input[name="zeitrahmen"]:checked'));
+      if (!ok) setError('zeitrahmen', 'Bitte wählen Sie einen gewünschten Zeitrahmen aus.');
+      return ok;
+    },
+    6: () => {
+      let valid = true;
+      const vorname = document.getElementById('vorname');
+      const nachname = document.getElementById('nachname');
+      const email = document.getElementById('email');
+      const telefon = document.getElementById('telefon');
+      const datenschutz = document.getElementById('datenschutz');
+
+      if (!isFilled(vorname)) { setError('vorname', 'Bitte geben Sie Ihren Vornamen ein.'); valid = false; }
+      if (!isFilled(nachname)) { setError('nachname', 'Bitte geben Sie Ihren Nachnamen ein.'); valid = false; }
+
+      if (!isFilled(email)) {
+        setError('email', 'Bitte geben Sie Ihre E-Mail-Adresse ein.');
+        valid = false;
+      } else if (!emailPattern.test(email.value.trim())) {
+        setError('email', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.');
+        valid = false;
+      }
+
+      if (!isFilled(telefon)) { setError('telefon', 'Bitte geben Sie Ihre Telefonnummer ein.'); valid = false; }
+
+      if (!form.querySelector('input[name="kontaktart"]:checked')) {
+        setError('kontaktart', 'Bitte wählen Sie eine bevorzugte Kontaktart aus.');
+        valid = false;
+      }
+
+      if (!datenschutz.checked) {
+        setError('datenschutz', 'Bitte stimmen Sie der Datenschutzerklärung zu.');
+        valid = false;
+      }
+
+      return valid;
+    },
+  };
+
+  const focusFirstError = (stepEl) => {
+    const target = stepEl.querySelector('.has-error input, .has-error textarea');
+    if (target) target.focus();
+  };
+
+  const goToStep = (n, { scroll = true } = {}) => {
+    steps.forEach((stepEl) => {
+      stepEl.classList.toggle('is-active', Number(stepEl.dataset.step) === n);
+    });
+    currentStep = n;
+    stepCurrentEl.textContent = n;
+    progressFill.style.width = `${(n / totalSteps) * 100}%`;
+    btnBack.hidden = n === 1;
+    btnNext.hidden = n === totalSteps;
+    btnSubmit.hidden = n !== totalSteps;
+    if (scroll) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const validateCurrentStep = () => {
+    const stepEl = steps[currentStep - 1];
+    clearStepErrors(stepEl);
+    const validator = validators[currentStep];
+    const valid = validator ? validator() : true;
+    if (!valid) focusFirstError(stepEl);
+    return valid;
+  };
+
+  btnNext.addEventListener('click', () => {
+    if (!validateCurrentStep()) return;
+    if (currentStep < totalSteps) goToStep(currentStep + 1);
+  });
+
+  btnBack.addEventListener('click', () => {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  });
+
+  // Enter-Taste blättert weiter statt das Formular direkt abzusenden
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.target.tagName === 'TEXTAREA') return;
+    event.preventDefault();
+    if (currentStep < totalSteps) {
+      btnNext.click();
+    } else {
+      btnSubmit.click();
+    }
+  });
+
+  const getFormPayload = () => {
+    const payload = Object.fromEntries(new FormData(form).entries());
+    payload.datenschutz = document.getElementById('datenschutz').checked;
+    return payload;
+  };
+
+  const showSubmitError = (message) => {
+    submitError.textContent = message;
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!validateCurrentStep()) return;
+
+    submitError.textContent = '';
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Wird gesendet …';
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(getFormPayload()),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('Webhook-Fehler');
+
+        form.hidden = true;
+        progressWrap.hidden = true;
+        formSuccess.hidden = false;
+        formSuccess.focus();
+        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(() => {
+        showSubmitError(
+          'Ihre Anfrage konnte leider nicht übermittelt werden. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.'
+        );
+      })
+      .finally(() => {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = submitButtonDefaultText;
+      });
+  });
+
+  goToStep(1, { scroll: false });
+});

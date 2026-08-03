@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Editor / Tooling
+.vscode/
+.idea/
+.claude/
+
+# Abhängigkeiten (falls später Build-Tools hinzukommen)
+node_modules/
+
+# Build-Ausgabe
+dist/
+build/
+
+# Logs
+*.log
+
+# Umgebungsvariablen
+.env
+.env.local
