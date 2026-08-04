@@ -188,7 +188,9 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.onload = () => {
       // reader.result hat die Form "data:<mime>;base64,<daten>" – wir trennen den Präfix ab
       const base64 = String(reader.result).split(',')[1] || '';
-      resolve({ name: datei.name, type: datei.type, size: datei.size, data: base64 });
+      // Schlüsselnamen "fileName" und "data" entsprechen exakt dem Anhang-Format,
+      // das der Make.com E-Mail-Baustein für Datei-Anhänge erwartet.
+      resolve({ fileName: datei.name, data: base64, size: datei.size });
     };
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(datei);
