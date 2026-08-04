@@ -354,6 +354,13 @@
                 <p class="field-error" data-error-for="kontaktart"></p>
               </div>
 
+              <div class="field-group" data-group="dokumente">
+                <label for="dokumente" class="field-group-label">Dokumente hochladen (optional)</label>
+                <input type="file" id="dokumente" name="dokumente" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple>
+                <p class="field-hint">Z. B. Grundriss, Fotos oder Exposé. Max. 3 Dateien, je max. 5 MB (PDF, JPG, PNG, DOC, DOCX).</p>
+                <p class="field-error" data-error-for="dokumente"></p>
+              </div>
+
               <div class="field-group" data-group="datenschutz">
                 <label class="checkbox-field">
                   <input type="checkbox" id="datenschutz" name="datenschutz" required>
@@ -379,6 +386,7 @@
             </div>
             <h3>Vielen Dank für Ihre Anfrage.</h3>
             <p>Wir prüfen Ihre Angaben und melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+            <p class="form-success__id">Ihre Anfragen-ID: <strong id="successAnfrageId"></strong></p>
             <p class="form-success__note">Eine verbindliche Kaufentscheidung erfolgt erst nach Prüfung der vollständigen Objektunterlagen und gegebenenfalls einer Besichtigung.</p>
           </div>
         </div>

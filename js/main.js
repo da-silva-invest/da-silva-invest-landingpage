@@ -154,6 +154,64 @@ document.addEventListener('DOMContentLoaded', () => {
   const isFilled = (input) => Boolean(input.value && input.value.trim());
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // ---------- Datei-Upload (optional) ----------
+  const dateienInput = document.getElementById('dokumente');
+  const MAX_DATEIEN = 3;
+  const MAX_DATEI_GROESSE = 5 * 1024 * 1024; // 5 MB je Datei
+  const MAX_GESAMT_GROESSE = 15 * 1024 * 1024; // 15 MB insgesamt
+
+  const validateDateien = () => {
+    const dateien = dateienInput.files;
+    if (!dateien || dateien.length === 0) return '';
+
+    if (dateien.length > MAX_DATEIEN) {
+      return `Bitte laden Sie maximal ${MAX_DATEIEN} Dateien hoch.`;
+    }
+
+    let gesamtGroesse = 0;
+    for (const datei of dateien) {
+      if (datei.size > MAX_DATEI_GROESSE) {
+        return `„${datei.name}" ist zu groß. Maximal 5 MB je Datei.`;
+      }
+      gesamtGroesse += datei.size;
+    }
+
+    if (gesamtGroesse > MAX_GESAMT_GROESSE) {
+      return 'Die Dateien sind zusammen zu groß (maximal 15 MB insgesamt).';
+    }
+
+    return '';
+  };
+
+  const dateiZuBase64 = (datei) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      // reader.result hat die Form "data:<mime>;base64,<daten>" – wir trennen den Präfix ab
+      const base64 = String(reader.result).split(',')[1] || '';
+      resolve({ name: datei.name, type: datei.type, size: datei.size, data: base64 });
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(datei);
+  });
+
+  // ---------- Eindeutige Anfragen-ID ----------
+  const generateAnfrageId = () => {
+    const heute = new Date();
+    const datum = [
+      heute.getFullYear(),
+      String(heute.getMonth() + 1).padStart(2, '0'),
+      String(heute.getDate()).padStart(2, '0'),
+    ].join('');
+    const zeichen = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // ohne verwechselbare Zeichen (0/O, 1/I)
+    let zufall = '';
+    for (let i = 0; i < 6; i += 1) {
+      zufall += zeichen.charAt(Math.floor(Math.random() * zeichen.length));
+    }
+    return `DSI-${datum}-${zufall}`;
+  };
+
+  const anfrageId = generateAnfrageId();
+
   const validators = {
     1: () => {
       const ok = Boolean(form.querySelector('input[name="objektart"]:checked'));
@@ -247,6 +305,12 @@ document.addEventListener('DOMContentLoaded', () => {
         valid = false;
       }
 
+      const dateienFehler = validateDateien();
+      if (dateienFehler) {
+        setError('dokumente', dateienFehler);
+        valid = false;
+      }
+
       return valid;
     },
   };
@@ -298,9 +362,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const getFormPayload = () => {
+  const getFormPayload = async () => {
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.datenschutz = document.getElementById('datenschutz').checked;
+    payload.anfrageId = anfrageId;
+
+    // Der Datei-Input landet als File-Objekt(e) in der FormData – die ersetzen
+    // wir durch die Base64-kodierten Dateien (Name, Typ, Größe, Inhalt).
+    delete payload.dokumente;
+    const dateien = dateienInput.files;
+    if (dateien && dateien.length > 0) {
+      payload.dateien = await Promise.all(Array.from(dateien).map(dateiZuBase64));
+    } else {
+      payload.dateien = [];
+    }
+
     return payload;
   };
 
@@ -316,14 +392,16 @@ document.addEventListener('DOMContentLoaded', () => {
     btnSubmit.disabled = true;
     btnSubmit.textContent = 'Wird gesendet …';
 
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(getFormPayload()),
-    })
+    getFormPayload()
+      .then((payload) => fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }))
       .then((response) => {
         if (!response.ok) throw new Error('Webhook-Fehler');
 
+        document.getElementById('successAnfrageId').textContent = anfrageId;
         form.hidden = true;
         progressWrap.hidden = true;
         formSuccess.hidden = false;
