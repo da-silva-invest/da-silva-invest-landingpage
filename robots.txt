@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://da-silva-invest-landingpage.vercel.app/sitemap.xml
