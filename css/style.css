@@ -893,7 +893,7 @@ input[type="file"]:focus {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 22px 0;
+  padding-block: 22px;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.4);
 }
@@ -985,6 +985,18 @@ input[type="file"]:focus {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.legal__content .btn {
+  text-decoration: none;
+}
+
+.legal__content .btn--primary {
+  color: var(--color-white);
+}
+
+.legal__content .btn--ghost-dark {
+  color: var(--color-text);
 }
 
 .legal__content address {
