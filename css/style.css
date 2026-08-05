@@ -239,10 +239,14 @@ h1, h2, h3 {
 .hero__bg {
   position: absolute;
   inset: 0;
-  background:
+  background-image:
     radial-gradient(circle at 82% 18%, rgba(176, 141, 87, 0.35), transparent 45%),
     radial-gradient(circle at 15% 85%, rgba(176, 141, 87, 0.18), transparent 40%),
-    linear-gradient(160deg, #14171f 0%, #0e1116 60%, #0a0c10 100%);
+    linear-gradient(160deg, rgba(20, 23, 31, 0.91) 0%, rgba(14, 17, 22, 0.94) 60%, rgba(10, 12, 16, 0.97) 100%),
+    url("../images/hero-fassade.jpg");
+  background-repeat: no-repeat;
+  background-position: center, center, center, center;
+  background-size: auto, auto, auto, cover;
 }
 
 .hero__bg::after {
@@ -410,6 +414,35 @@ section {
 .step p {
   color: rgba(255, 255, 255, 0.65);
   font-size: 0.95rem;
+}
+
+/* ---------- Anspruch / Showcase ---------- */
+.showcase {
+  background: var(--color-white);
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.showcase__image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px rgba(20, 20, 30, 0.35);
+}
+
+.showcase__content .section-title {
+  margin-bottom: 20px;
+}
+
+.showcase__content p {
+  color: var(--color-text-light);
+  font-size: 1.05rem;
+  max-width: 480px;
 }
 
 /* ---------- Formular ---------- */
@@ -913,6 +946,15 @@ input[type="file"]:focus {
 
   .process__grid {
     grid-template-columns: 1fr;
+  }
+
+  .showcase__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .showcase__image {
+    order: -1;
   }
 }
 
