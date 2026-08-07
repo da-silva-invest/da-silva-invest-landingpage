@@ -409,6 +409,12 @@ document.addEventListener('DOMContentLoaded', () => {
         formSuccess.hidden = false;
         formSuccess.focus();
         formSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Meta Pixel: Lead-Event nur, wenn Einwilligung erteilt wurde
+        // (dann existiert window.fbq, von CCM19 nach Zustimmung geladen)
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead');
+        }
       })
       .catch(() => {
         showSubmitError(
