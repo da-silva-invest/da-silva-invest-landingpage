@@ -1483,6 +1483,30 @@ input[type="file"]:focus-visible {
   margin-bottom: 32px;
 }
 
+.final-cta .final-cta__quick {
+  margin: 20px 0 0;
+  font-size: 0.92rem;
+}
+
+.final-cta__quick a {
+  color: var(--color-accent-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.criteria__ref {
+  margin-top: 18px;
+  font-size: 0.92rem;
+}
+
+.criteria__ref a {
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Mobile Sticky-CTA ---------- */
 .sticky-cta {
   display: none;
