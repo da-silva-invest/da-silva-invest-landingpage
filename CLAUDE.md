@@ -53,7 +53,8 @@ Keine Annahmen treffen.
 
 - Strategie, Baseline, 30/60/90-Plan, Loops: `docs/growth/strategy.md` (zuerst lesen).
 - Entscheidungen: `docs/growth/decisions.md` · Quellen: `docs/growth/sources.md` · Experimente: `docs/growth/experiments.md`
-- Register: `docs/growth/content-registry.csv`, `keyword-map.csv`, `opportunities.csv`, Wettbewerber: `competitors.md`
+- Register: `docs/growth/content-registry.csv`, `keywords.csv` (Keyword-Datenbank), `keyword-map.csv` (Cluster), `opportunities.csv`, Wettbewerber + Gap-Analyse: `competitors.md`
+- Wochenbericht: `.github/workflows/gsc-weekly.yml` → `tools/gsc-fetch.py` → `tools/gsc-report.py` (+ `tools/competitor-watch.py`); Lead-Zahlen monatlich in `docs/growth/leads.csv`
 - Agenten: `.claude/agents/` (seo-engineer, market-research, content-writer, growth-reviewer)
 - Skills: `/growth-audit`, `/growth-weekly`, `/content-create`, `/competitor-scan`, `/growth-review`
 - Tests vor jeder Freigabe: `node tools/seo-check.mjs` und `python3 tests/form_e2e.py`
