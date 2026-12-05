@@ -1,0 +1,30 @@
+# Meldet neue/geänderte Seiten automatisch an Bing & Co. (IndexNow), sobald sich sitemap.xml auf main ändert.
+# Kostenlos, kein Konto. Wartet, bis Vercel die neue Version ausgeliefert hat.
+name: IndexNow
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auf Deployment warten
+        run: |
+          for i in $(seq 1 30); do
+            live=$(curl -s --max-time 10 https://www.da-silva-invest.de/sitemap.xml | md5sum)
+            lokal=$(md5sum < sitemap.xml)
+            [ "${live%% *}" = "${lokal%% *}" ] && echo "Sitemap live." && exit 0
+            sleep 15
+          done
+          echo "Sitemap nach 7,5 Minuten noch nicht live" && exit 1
+      - name: An IndexNow melden
+        run: python3 tools/indexnow.py
