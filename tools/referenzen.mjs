@@ -11,7 +11,7 @@
  * Aufruf:  node tools/referenzen.mjs          (Seiten aktualisieren)
  *          node tools/referenzen.mjs --check  (nur prüfen, Exit 1 wenn veraltet)
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -61,6 +61,7 @@ function card(r) {
 let stale = false;
 for (const page of PAGES) {
   const file = join(ROOT, page);
+  if (!existsSync(file)) continue; // Seite (noch) nicht veröffentlicht
   const html = readFileSync(file, 'utf8');
   const out = html.replace(/(<!-- REFERENZEN:START([^>]*)-->)[\s\S]*?(\s*<!-- REFERENZEN:END -->)/g, (_, start, args, end) => {
     const tags = (args.match(/tags=([\w,-]+)/) || [])[1]?.split(',');

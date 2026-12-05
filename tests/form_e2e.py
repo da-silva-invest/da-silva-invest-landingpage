@@ -155,8 +155,11 @@ def main():
             for mobile in (False, True):
                 run_flow(browser, base, mobile)
                 print(f"✓ Formular-Test {'mobil' if mobile else 'desktop'} bestanden (Webhook abgefangen, nichts gesendet)")
-            check_calculator(browser, base)
-            print("✓ Rechner-Test bestanden")
+            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen", "index.html")):
+                check_calculator(browser, base)
+                print("✓ Rechner-Test bestanden")
+            else:
+                print("– Rechner-Test übersprungen (Ratgeber nicht veröffentlicht)")
             browser.close()
     finally:
         httpd.shutdown()

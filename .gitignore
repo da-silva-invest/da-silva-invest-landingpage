@@ -31,3 +31,6 @@ tests/output/
 # Search-Console-Dienstkonto-Schlüssel nie committen
 *dienstkonto*.json
 *service-account*.json
+
+# Search-Console-Exporte nicht committen
+docs/growth/data/
