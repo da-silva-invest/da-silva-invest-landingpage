@@ -1,0 +1,7 @@
+cluster,beispiel_suchanfragen,verkaufsabsicht,regionale_relevanz,geschaeftspotenzial,wettbewerb,evidenz,ranking_chance,aufwand,ziel_url
+direktverkauf,"immobilie verkaufen ohne makler; haus direkt verkaufen; immobilienankauf böblingen",hoch,hoch,hoch,mittel (Portale + Ankäufer),keine Volumendaten (GSC fehlt),mittel,erledigt,/
+erbe,"geerbtes haus verkaufen; erbengemeinschaft haus verkaufen; geerbte wohnung verkaufen steuer",mittel–hoch,niedrig (bundesweite Ratgeber),hoch,hoch (Ratgeberportale),keine Volumendaten,niedrig–mittel (Longtail),erledigt,/geerbte-immobilie-verkaufen/
+mfh,"mehrfamilienhaus verkaufen; mehrfamilienhaus verkaufen ohne makler; kaufpreisfaktor mehrfamilienhaus",hoch,mittel,sehr hoch,mittel,keine Volumendaten,mittel,erledigt,/mehrfamilienhaus-verkaufen/
+vermietet,"vermietete wohnung verkaufen; vermietete eigentumswohnung verkaufen mieter",mittel–hoch,niedrig,mittel,hoch,keine Volumendaten,niedrig,mittel,offen
+sanierung,"sanierungsbedürftiges haus verkaufen; haus mit sanierungsstau verkaufen",mittel–hoch,niedrig,mittel,mittel,keine Volumendaten,mittel,mittel,offen
+regional,"immobilienankauf stuttgart; wir kaufen ihre immobilie reutlingen",hoch,sehr hoch,hoch,mittel,keine Volumendaten,unklar,hoch (Doorway-Risiko),erst mit lokalem Mehrwert

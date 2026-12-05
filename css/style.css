@@ -1503,6 +1503,11 @@ input[type="file"]:focus-visible {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Vier Spalten, wenn zusätzlich die Ratgeber-Spalte vorhanden ist */
+.footer__inner:has(> :nth-child(4)) {
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+}
+
 .footer__brand p {
   margin-top: 12px;
   max-width: 320px;
@@ -1692,6 +1697,160 @@ input[type="file"]:focus-visible {
   color: var(--color-text-light);
   font-size: 0.85rem;
   margin-top: 32px;
+}
+
+.situation__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .footer__inner:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Ratgeber-Seiten (Breadcrumb, Inhaltsverzeichnis, Checklisten, Rechner) ---------- */
+.breadcrumb {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.guide__lead {
+  font-size: 1.05rem !important;
+  color: var(--color-text) !important;
+}
+
+.guide__toc {
+  margin: 28px 0 8px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--color-accent-soft);
+}
+
+.guide__toc-title {
+  font-weight: 700;
+  color: var(--color-text) !important;
+  margin-bottom: 4px;
+}
+
+.legal__content .guide__toc ol,
+.legal__content .guide__steps {
+  list-style: decimal;
+}
+
+.legal__content .guide__steps li + li {
+  margin-top: 14px;
+}
+
+.legal__content .guide__steps strong,
+.legal__content .guide strong {
+  color: var(--color-text);
+}
+
+.legal__content .guide__checklist {
+  list-style: none;
+  margin-left: 0;
+}
+
+.guide__checklist li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.guide__checklist li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid var(--color-accent);
+}
+
+.calc {
+  margin: 18px 0 8px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.calc__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.calc__result {
+  margin-top: 20px;
+}
+
+.calc__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.calc__grid div {
+  background: var(--color-bg-alt);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.calc__grid dt {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.calc__grid dd {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-top: 4px;
+}
+
+.calc__note,
+.calc__empty {
+  margin-top: 12px;
+  font-size: 0.9rem !important;
+}
+
+.calc__formula {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.calc__formula summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .legal__content.guide {
+    padding: 28px 20px;
+  }
+
+  .calc {
+    padding: 18px;
+  }
+
+  .calc__fields,
+  .calc__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Scroll-Reveal (nur mit JavaScript aktiv) ---------- */
@@ -2016,7 +2175,8 @@ input[type="file"]:focus-visible {
     justify-content: center;
   }
 
-  .footer__inner {
+  .footer__inner,
+  .footer__inner:has(> :nth-child(4)) {
     grid-template-columns: 1fr;
     gap: 28px;
   }

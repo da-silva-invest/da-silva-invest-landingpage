@@ -4,7 +4,11 @@
 # Editor / Tooling
 .vscode/
 .idea/
-.claude/
+# Claude-Code: lokale Einstellungen ignorieren, geteilte Agenten/Skills/Hooks versionieren
+.claude/*
+!.claude/agents/
+!.claude/skills/
+!.claude/settings.json
 
 # Abhängigkeiten (falls später Build-Tools hinzukommen)
 node_modules/
@@ -19,3 +23,7 @@ build/
 # Umgebungsvariablen
 .env
 .env.local
+
+# Python / Testläufe
+__pycache__/
+tests/output/

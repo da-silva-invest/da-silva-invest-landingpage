@@ -1,0 +1,32 @@
+# Qualitätsprüfung bei jedem Push und Pull Request (kostenlos im GitHub-Freikontingent).
+# Sendet keine echten Formularanfragen: tests/form_e2e.py fängt den Make-Webhook ab.
+name: QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: SEO-Check
+        run: node tools/seo-check.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright installieren
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Formular- und Rechner-Test
+        run: python tests/form_e2e.py

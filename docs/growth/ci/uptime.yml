@@ -1,0 +1,29 @@
+# Tägliche Erreichbarkeitsprüfung der Live-Website. Bei Fehlern verschickt GitHub eine E-Mail an die
+# Person, die den Zeitplan (diese Datei) zuletzt geändert hat. Kostenlos, läuft auch bei ausgeschaltetem Rechner.
+# Hinweis: In öffentlichen Repos pausiert GitHub Zeitpläne nach 60 Tagen ohne Repository-Aktivität.
+name: Uptime
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # täglich 05:17 UTC
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Live-Seiten prüfen
+        run: |
+          set -e
+          check() { code=$(curl -s --max-time 20 -o /tmp/body -w '%{http_code}' "$1"); echo "$code $1"; [ "$code" = "$2" ] || exit 1; }
+          check https://www.da-silva-invest.de/ 200
+          grep -q 'id="salesForm"' /tmp/body || { echo 'Formular fehlt auf der Startseite'; exit 1; }
+          grep -q 'hook.eu1.make.com' <(curl -s --max-time 20 https://www.da-silva-invest.de/js/main.js) || { echo 'Webhook-URL fehlt in main.js'; exit 1; }
+          check https://www.da-silva-invest.de/sitemap.xml 200
+          check https://www.da-silva-invest.de/robots.txt 200
+          if grep -qiE '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' /tmp/body; then echo 'robots.txt blockiert die Website'; exit 1; fi
+          check https://da-silva-invest.de/ 308
