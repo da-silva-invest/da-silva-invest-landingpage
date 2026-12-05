@@ -68,7 +68,7 @@ def run_flow(browser, base, mobile):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
 
-    page.goto(base + "/index.html")
+    page.goto(base + "/index.html?quelle=testseite&utm_source=testquelle")
 
     # 30-Sekunden-Kontaktweg: vorausgefüllte Kurzanfrage per E-Mail ist im Hero sichtbar
     quick = page.locator(".quickstart__quick a")
@@ -124,6 +124,11 @@ def run_flow(browser, base, mobile):
     }.items():
         assert payload.get(key) == value, f"Payload-Feld {key}: {payload.get(key)!r} != {value!r}"
     assert payload.get("anfrageId"), "anfrageId fehlt"
+    # Lead-Attribution ohne Cookies
+    assert payload.get("herkunftSeite") == "testseite", f"herkunftSeite: {payload.get('herkunftSeite')!r}"
+    assert payload.get("utmSource") == "testquelle", "utmSource fehlt"
+    assert payload.get("herkunftReferrer") in ("direkt", "intern"), payload.get("herkunftReferrer")
+    assert payload.get("anfrageTyp") == "test", "Testanfrage wird nicht als test markiert"
     assert payload.get("dateien") == [], "dateien sollte leer sein"
     assert not errors, f"JavaScript-Fehler: {errors}"
     ctx.close()

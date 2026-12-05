@@ -99,9 +99,11 @@ def main(path, prev_path=None):
     print("### 1. Qualifizierte Leads (North Star)")
     l = leads()
     if l:
-        print(f"Monat {l.get('monat')}: {l.get('anfragen')} Anfragen, davon {l.get('qualifiziert')} qualifiziert; Quellen: {l.get('quellen', 'fehlt')}\n")
+        print(f"Monat {l.get('monat')}: **{l.get('qualifiziert') or 'fehlt'} qualifizierte Angebote** · {l.get('anfragen_echt') or 'fehlt'} echte Anfragen · "
+              f"ausgeschlossen: {l.get('test') or 0} Test, {l.get('spam') or 0} Spam · Quellen: {l.get('quellen') or 'fehlt'}\n")
     else:
-        print("**fehlt** – bitte monatlich in `docs/growth/leads.csv` eintragen (monat, anfragen, qualifiziert, quellen).\n")
+        print("**fehlt** – bitte monatlich in `docs/growth/leads.csv` eintragen (monat, anfragen_echt, qualifiziert, test, spam, quellen). "
+              "Testanfragen (anfrageTyp = test) und Spam zählen nicht.\n")
 
     # 2. Klicks und Impressionen
     k, i, pos = totals(pages)
