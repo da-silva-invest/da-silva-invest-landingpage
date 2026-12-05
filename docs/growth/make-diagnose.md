@@ -11,8 +11,7 @@ Untersucht wurde lesend über die Make-Schnittstelle, ohne Änderungen.
 **Schlussfolgerung (Hypothese, nicht abschließend belegbar):**
 Ist ein Szenario inaktiv, nimmt der Webhook Anfragen trotzdem an. Er antwortet mit „Accepted“, und der Besucher sieht die Erfolgsmeldung. Die Daten landen aber nur in einer Warteschlange mit maximal 50 Einträgen. Bei der Aktivierung am 05.12. wurde diese Warteschlange abgearbeitet. Die zwei fehlgeschlagenen Ausführungen um 13:58 und 14:06 **könnten also echte, wochenlang wartende Anfragen gewesen sein**, aber genauso gut Tests der Einrichtung.
 
-**Dringend (bis 12.12.2026, danach löscht Make die Daten):**
-In Make → Szenario „Integration Webhooks“ → History die Ausführungen vom 05.12. um **14:58 und 15:06 MEZ** öffnen und prüfen, ob dort eine echte Anfrage steht (Name, Objekt). Falls ja, mit „Replay“ erneut verarbeiten oder die Daten manuell übernehmen. Claude kann die Inhalte über die Schnittstelle nicht einsehen.
+**Geklärt (05.12.2026, Prüfung durch den ersten Thread):** Die Läufe 13:58, 14:06 und 14:08 UTC waren die Reaktivierung mit der Test-Anfrage DSI-20261205-7PMFPD. In der Warteschlange lag nur dieses eine Element. **Echte Anfragen sind dabei nicht verloren gegangen.** Was vor dem 05.12. eventuell an den inaktiven Webhook ging und nicht in der Warteschlange lag, lässt sich nicht rekonstruieren. Eine Prüfung der Make-History ist nicht mehr nötig.
 
 **Außerdem prüfen (Scar oder Daniela):**
 - Postfach info@: Anfragen per E-Mail seit August 2026
