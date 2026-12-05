@@ -48,3 +48,16 @@ Keine Änderungen an Make.com oder OneDrive vornehmen oder voraussetzen.
 
 Immer zuerst nachfragen.
 Keine Annahmen treffen.
+
+## Growth-System (seit 2026-12-05)
+
+- Strategie, Baseline, 30/60/90-Plan, Loops: `docs/growth/strategy.md` (zuerst lesen).
+- Entscheidungen: `docs/growth/decisions.md` · Quellen: `docs/growth/sources.md` · Experimente: `docs/growth/experiments.md`
+- Register: `docs/growth/content-registry.csv`, `keyword-map.csv`, `opportunities.csv`, Wettbewerber: `competitors.md`
+- Agenten: `.claude/agents/` (seo-engineer, market-research, content-writer, growth-reviewer)
+- Skills: `/growth-audit`, `/growth-weekly`, `/content-create`, `/competitor-scan`, `/growth-review`
+- Tests vor jeder Freigabe: `node tools/seo-check.mjs` und `python3 tests/form_e2e.py`
+  (der Formular-Test fängt den Make-Webhook ab und sendet nie eine echte Anfrage).
+- Ratgeberseiten liegen als `/<slug>/index.html` und verwenden absolute Pfade (`/css/style.css`).
+- Unternehmensangaben nur aus dem Abschnitt „Verbindliches Ankaufsprofil“ in `docs/growth/strategy.md`. Nichts erfinden.
+- Referenzprojekte nur aus `data/referenzen.json`; nach Änderungen `node tools/referenzen.mjs` (Ablauf: `docs/growth/referenzen-workflow.md`).

@@ -1,0 +1,10 @@
+# Nicht mit der Website ausliefern: interne Unterlagen, Skripte, Tests, Daten
+CLAUDE.md
+.claude
+docs
+tools
+tests
+data
+.github
+*.py
+*.mjs

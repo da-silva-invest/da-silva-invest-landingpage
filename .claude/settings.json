@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && grep -qE '\"file_path\" *: *\"[^\"]*\\.(html|xml)\"' || exit 0; command -v node >/dev/null || { echo 'SEO-Check übersprungen: node fehlt' >&2; exit 0; }; out=$(node tools/seo-check.mjs 2>&1) || { echo \"$out\" | grep -E 'FEHLER|✗' >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}

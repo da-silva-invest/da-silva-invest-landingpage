@@ -1,0 +1,11 @@
+kanal,url,voraussetzung,kosten,aufwand,erwarteter_nutzen,status,hinweis
+Google Search Console,https://search.google.com/search-console,Google-Konto + DNS- oder HTML-Verifizierung,0 €,20 min,Voraussetzung für Messung,offen,Domain-Property über DNS empfohlen
+Bing Webmaster Tools,https://www.bing.com/webmasters,Microsoft-Konto; Import aus GSC möglich,0 €,10 min,Bing + Copilot-Sichtbarkeit,offen,
+Google-Unternehmensprofil,https://business.google.com,Geschäftsadresse; Verifizierung durch Google; Adresse ausblenden nur ohne Kundenempfang,0 €,1 h,hoch (lokale Suche/Karten),offen,Servicegebiet nur bestätigte Orte
+Bing Places,https://www.bingplaces.com,Import aus Google-Profil möglich,0 €,15 min,niedrig–mittel,offen,
+Apple Business Connect,https://businessconnect.apple.com,Apple-Account,0 €,20 min,niedrig (Apple Karten),offen,
+Gelbe Seiten Basiseintrag,https://www.gelbeseiten.de,Basiseintrag kostenlos; keine Zusatzpakete buchen,0 €,15 min,niedrig (Zitat/NAP),offen,Upselling-Anrufe ablehnen
+Das Örtliche Basiseintrag,https://www.dasoertliche.de,wie Gelbe Seiten,0 €,15 min,niedrig,offen,
+Hausverwaltungen Region,—,persönlicher Kontakt; Empfehlungsvereinbarung,0 €,laufend,hoch pro Kontakt,Entwurf nötig,kein Massenversand (UWG §7)
+Steuerberater / Fachanwälte Erbrecht,—,persönlicher Kontakt; berufsrechtlich keine Provision,0 €,laufend,mittel–hoch,Entwurf nötig,
+Bestehende Geschäftskontakte,—,Liste von Daniela,0 €,1 h,hoch,offen,QR-Code-Visitenkarte auf Ratgeber/Startseite
