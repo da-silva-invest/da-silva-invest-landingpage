@@ -1507,6 +1507,36 @@ input[type="file"]:focus-visible {
   text-underline-offset: 3px;
 }
 
+/* ---------- Empfehlung ---------- */
+.referral {
+  background: var(--color-bg-alt);
+  padding: 56px 0;
+}
+
+.referral__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.referral__title {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  margin-bottom: 8px;
+}
+
+.referral__text {
+  color: var(--color-text-light);
+  max-width: 560px;
+}
+
+.referral__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- Mobile Sticky-CTA ---------- */
 .sticky-cta {
   display: none;
