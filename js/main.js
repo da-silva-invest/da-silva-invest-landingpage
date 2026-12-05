@@ -444,10 +444,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // ---------- Lead-Attribution (ohne Cookies, ohne Speicherung im Browser) ----------
+  // Es wird nichts auf dem Gerät gespeichert (TDDDG). Erfasst wird nur, was beim Absenden ohnehin
+  // vorliegt: die aktuelle Seite, die Domain der vorherigen Seite und Kampagnen-Parameter in der URL.
+  // Interne Links von Ratgebern zum Formular tragen den Parameter ?quelle=<seite>.
+  const herkunft = (daten) => {
+    const params = new URLSearchParams(window.location.search);
+    let referrer = 'direkt';
+    try {
+      if (document.referrer) {
+        const host = new URL(document.referrer).hostname.replace(/^www\./, '');
+        referrer = host === window.location.hostname.replace(/^www\./, '') ? 'intern' : host;
+      }
+    } catch (e) { referrer = 'unbekannt'; }
+    const namen = `${daten.vorname || ''} ${daten.nachname || ''} ${daten.freitext || ''}`.toLowerCase();
+    return {
+      herkunftSeite: params.get('quelle') || window.location.pathname,
+      herkunftReferrer: referrer,
+      utmSource: params.get('utm_source') || '',
+      utmMedium: params.get('utm_medium') || '',
+      utmCampaign: params.get('utm_campaign') || '',
+      // Testanfragen (z. B. „TEST bitte löschen“) für die Auswertung markieren
+      anfrageTyp: /\btest\b/.test(namen) ? 'test' : 'echt',
+    };
+  };
+
   const getFormPayload = async () => {
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.datenschutz = document.getElementById('datenschutz').checked;
     payload.anfrageId = anfrageId;
+    Object.assign(payload, herkunft(payload));
 
     // Der Datei-Input landet als File-Objekt(e) in der FormData – die ersetzen
     // wir durch die Base64-kodierten Dateien (Name, Typ, Größe, Inhalt).
