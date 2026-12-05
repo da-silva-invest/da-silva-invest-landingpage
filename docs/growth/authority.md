@@ -10,7 +10,23 @@ Status-Tabelle: `opportunities.csv`. Texte: `outreach/vorlagen.md`. Monatlicher 
 4. **Freigeben und umsetzen:** Daniela oder Scar prüft und versendet bzw. trägt selbst ein. Konten legt nur Scar an.
 5. **Dokumentieren:** Ergebnis (Link erhalten, Gespräch, Lead) kommt in `opportunities.csv`. Neue Links erscheinen in GSC unter „Links“.
 
-## Konkrete Maßnahmen, priorisiert
+## Priorisierung nach Lead-Potenzial pro Stunde von Scar (Stand 05.12.2026, Scars Vorgabe: skalierbar, digital, automatisierbar)
+
+| # | Maßnahme | Lead-Potenzial | Scars Zeit | Automatisierbar | Kosten | Status |
+|---|---|---|---|---|---|---|
+| 1 | Organische Top-3 mit Zielseiten (Böblingen/Sindelfingen zuerst, dann Stuttgart, Reutlingen, Tübingen, Nürtingen, Esslingen) | sehr hoch | 0 | ja (Claude + Wochenbericht) | 0 € | 6 Seiten live, laufend |
+| 2 | Google-Unternehmensprofil (Servicegebiet) | sehr hoch | ca. 10 min (Verifizierung) | Einrichtung durch Claude im Browser | 0 € | läuft im Search-Console-Thread |
+| 3 | IndexNow (Bing, Copilot, Yandex) bei jeder Sitemap-Änderung | mittel | 0 | **vollautomatisch** (GitHub Action) | 0 € | **aktiv seit 05.12.**, 8 URLs gemeldet (Antwort 202) |
+| 4 | Google-Bewertungen echter Verkäufer | hoch | 5 min je Ankauf | Vorlage fertig | 0 € | wartet auf Profil |
+| 5 | KI-Suche: konsistente Firmendaten, strukturierte Daten, zitierfähige Fakten, Indexierung in Bing | mittel–hoch | 0 | ja | 0 € | laufend |
+| 6 | Bing Places / Apple Business Connect (Import aus Google-Profil) | niedrig–mittel | je 5 min | teilweise | 0 € | nach 2 |
+| 7 | Kostenlose Ankaufsgesuche auf Portalen | mittel | 0 nach Einrichtung | teilweise (Texte durch Claude) | **prüfen** | Bedingungen für gewerbliche Anbieter z. B. bei kleinanzeigen.de noch nicht geklärt |
+| 8 | Tippgeber-/Maklerprogramm (digital, Formular + automatische Erfassung) | hoch | 30 min Entscheidung | ja (Make nach Freigabe) | 0 € vorab | Entwurf für Anwalt fertig |
+| 9 | Kostenlose Basiseinträge in Verzeichnissen (Gelbe Seiten, Das Örtliche, 11880) | niedrig | je 10 min | nein | 0 € | nachrangig |
+| 10 | Haus & Grund, Vorträge, Einzelkooperationen | niedrig im Verhältnis zur Zeit | hoch | nein | 0 € | **nachrangig (Scar, 05.12.), wird nicht weiter verfolgt** |
+
+## Frühere Detailliste (Referenz)
+
 
 | # | Maßnahme | URL | Voraussetzung | Kosten | Aufwand | Nutzen | Status |
 |---|---|---|---|---|---|---|---|
