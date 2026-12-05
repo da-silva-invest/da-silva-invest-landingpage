@@ -17,7 +17,7 @@ Platzhalter in [eckigen Klammern] ersetzen.
 
 Sehr geehrte Damen und Herren,
 
-als familiengeführter Immobilieninvestor aus Böblingen kaufen wir Wohnimmobilien direkt vom Eigentümer für unseren eigenen Bestand. Dazu gehören Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser sowie Wohn- und Geschäftshäuser in Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen und Umgebung.
+als familiengeführter Immobilieninvestor aus Böblingen kaufen wir Wohnimmobilien direkt vom Eigentümer auf eigene Rechnung. Dazu gehören Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser sowie Wohn- und Geschäftshäuser in Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen und Umgebung.
 
 Hausverwaltungen erfahren oft als Erste, wenn Eigentümer über einen Verkauf nachdenken, etwa nach einer Erbschaft, bei Sanierungsbedarf oder aus Altersgründen. Für diese Eigentümer sind wir eine diskrete Alternative zum öffentlichen Inserat:
 - Wir kaufen selbst. Es gibt keine Maklerprovision und kein Inserat.
@@ -82,7 +82,7 @@ Nur der echte Firmenauftritt, keine Suchbegriffe im Namen, sonst droht ebenfalls
 **Einzugsgebiet** (Google erlaubt bis zu 20 Orte): Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen am Neckar, plus weitere Orte im Umkreis von 50 km nach Bedarf.
 
 **Beschreibung** (Google erlaubt höchstens 750 Zeichen, dieser Text hat 533):
-> da Silva Invest ist ein familiengeführter Immobilieninvestor aus Böblingen. Wir kaufen Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser sowie Wohn- und Geschäftshäuser direkt vom Eigentümer für unseren eigenen Bestand, in Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen und Umgebung. Wir kaufen auch vermietete, leerstehende, unsanierte und geerbte Immobilien. Beim Direktankauf durch uns gibt es keine Maklerprovision und kein öffentliches Inserat. Ihre Anfrage ist kostenlos und unverbindlich.
+> da Silva Invest ist ein familiengeführter Immobilieninvestor aus Böblingen. Wir kaufen Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser sowie Wohn- und Geschäftshäuser direkt vom Eigentümer auf eigene Rechnung, in Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen und Umgebung. Wir kaufen auch vermietete, leerstehende, unsanierte und geerbte Immobilien. Beim Direktankauf durch uns gibt es keine Maklerprovision und kein öffentliches Inserat. Ihre Anfrage ist kostenlos und unverbindlich.
 
 **Leistungen:** Ankauf Eigentumswohnung · Ankauf Mehrfamilienhaus · Ankauf Zwei- und Dreifamilienhaus · Ankauf Wohn- und Geschäftshaus · Ankauf geerbter Immobilien · Ankauf vermieteter Immobilien · Ankauf sanierungsbedürftiger Immobilien
 
