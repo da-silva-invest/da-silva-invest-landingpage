@@ -10,17 +10,23 @@ Gemessen wird das in der Lead-Excel in OneDrive („01 Leads“). Diese Datei pf
 
 Funnel: Sichtbarkeit (Impressionen) → Klicks → Vertrauen → Anfrage → qualifiziertes Angebot → Ankauf.
 
-## Verifiziertes Ankaufsprofil (Quelle: Live-Website, Stand 2026-12-05)
+## Verbindliches Ankaufsprofil (von Scar bestätigt am 2026-12-05)
 
-| Merkmal | Bestätigt auf der Seite |
+Grundlage für **alle** Agenten, Skills, SEO-Maßnahmen und Inhalte. Nichts darüber hinaus behaupten.
+
+| Merkmal | Festlegung |
 |---|---|
-| Region | Von Reutlingen bis Stuttgart, Schwerpunkt Böblingen und Sindelfingen |
-| Objektarten | Eigentumswohnungen, Mehrfamilienhäuser, weitere Wohnimmobilien |
-| Zustand / Nutzung | jeder Zustand; frei, selbst genutzt, (teil-)vermietet, leer |
-| Situationen | Erbschaft, Erbengemeinschaft, Sanierungsstau, Zeitdruck |
-| Unternehmen | m² GmbH · da Silva Invest, Herrenberger Str. 18, 71032 Böblingen; GF Daniela da Silva |
+| Regionen | Stuttgart, Böblingen, Sindelfingen, Reutlingen, Tübingen, Nürtingen, Esslingen und umliegende Regionen im Umkreis von bis zu 50 km |
+| Objektarten | Eigentumswohnungen, Zweifamilienhäuser, Dreifamilienhäuser, Mehrfamilienhäuser, Wohn- und Geschäftshäuser |
+| Zustand / Situation | vermietet, leerstehend, sanierungsbedürftig, geerbt, unsaniert |
+| Mindestgröße | keine (einzelne kleine Wohnungen bis große Mehrfamilienhäuser) |
+| Kaufpreisrahmen | wird nicht öffentlich kommuniziert, individuelle Prüfung |
+| Zielgruppen | Eigentümer vermieteter MFH · Erben und Erbengemeinschaften · Eigentümer sanierungsbedürftiger Immobilien · Eigentümer vermieteter ETW · Verkäufer ohne Makler · Eigentümer leerstehender Immobilien |
+| Positionierung | familiengeführter regionaler Immobilieninvestor; persönlicher, diskreter Direktankauf; keine Maklervermittlung; keine Maklerprovision beim Direktankauf durch uns |
+| Unternehmen | m² GmbH · da Silva Invest, Herrenberger Str. 18, 71032 Böblingen; Geschäftsführerin Daniela da Silva |
+| Referenzen | ausschließlich aus `data/referenzen.json` (freigegebene echte Ankäufe) |
 
-**Nicht bestätigt:** Tübingen, Nürtingen, Esslingen; Mindestgröße (Einheiten, m²); Kaufpreisspanne; Telefonnummer; Referenzobjekte. Diese Punkte werden auf der Website erst genannt, wenn Daniela sie bestätigt.
+**Noch nicht freigegeben / unbekannt:** Telefonnummer, Porträtfoto, Ankaufsjahre der Referenzen, Kundenstimmen.
 
 ## Technische Baseline (2026-12-05)
 

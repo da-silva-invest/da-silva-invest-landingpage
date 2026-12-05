@@ -70,6 +70,11 @@ def run_flow(browser, base, mobile):
 
     page.goto(base + "/index.html")
 
+    # 30-Sekunden-Kontaktweg: vorausgefüllte Kurzanfrage per E-Mail ist im Hero sichtbar
+    quick = page.locator(".quickstart__quick a")
+    expect(quick).to_be_visible()
+    assert quick.get_attribute("href").startswith("mailto:info@da-silva-invest.de?subject=Kurzanfrage"), "Kurzanfrage-Link fehlerhaft"
+
     # Schnellstart im Hero: Mehrfamilienhaus vorauswählen
     page.click('.quickstart__option[data-preselect="Mehrfamilienhaus"]')
     expect(page.locator('input[name="objektart"][value="Mehrfamilienhaus"]')).to_be_checked()

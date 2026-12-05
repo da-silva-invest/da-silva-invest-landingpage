@@ -59,4 +59,5 @@ Keine Annahmen treffen.
 - Tests vor jeder Freigabe: `node tools/seo-check.mjs` und `python3 tests/form_e2e.py`
   (der Formular-Test fängt den Make-Webhook ab und sendet nie eine echte Anfrage).
 - Ratgeberseiten liegen als `/<slug>/index.html` und verwenden absolute Pfade (`/css/style.css`).
-- Unternehmensangaben nur aus dem Abschnitt „Verifiziertes Ankaufsprofil“ in `strategy.md`. Nichts erfinden.
+- Unternehmensangaben nur aus dem Abschnitt „Verbindliches Ankaufsprofil“ in `docs/growth/strategy.md`. Nichts erfinden.
+- Referenzprojekte nur aus `data/referenzen.json`; nach Änderungen `node tools/referenzen.mjs` (Ablauf: `docs/growth/referenzen-workflow.md`).

@@ -21,6 +21,8 @@ jobs:
           node-version: 20
       - name: SEO-Check
         run: node tools/seo-check.mjs
+      - name: Referenzen aktuell
+        run: node tools/referenzen.mjs --check
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -1,0 +1,60 @@
+{
+  "_hinweis": "Zentrale Datenquelle für Referenzprojekte. Nur echte, freigegebene Angaben. Keine Adressen, Kaufpreise, Mieterdaten. Nach jeder Änderung: node tools/referenzen.mjs",
+  "referenzen": [
+    {
+      "id": "reutlingen-mfh-6-we",
+      "ort": "Reutlingen",
+      "objektart": "Mehrfamilienhaus",
+      "eckdaten": ["6 Wohneinheiten", "vermietet"],
+      "beschreibung": "Vermieteter Bestand mit Entwicklungspotenzial.",
+      "tags": ["mfh", "vermietet"],
+      "bild": null,
+      "bild_alt": "",
+      "freigegeben": true
+    },
+    {
+      "id": "eningen-mfh-3-we",
+      "ort": "Eningen unter Achalm",
+      "objektart": "Mehrfamilienhaus",
+      "eckdaten": ["3 Wohneinheiten", "teilweise leerstehend"],
+      "beschreibung": "Mehrfamilienhaus mit teilweisem Leerstand.",
+      "tags": ["mfh", "leerstand"],
+      "bild": null,
+      "bild_alt": "",
+      "freigegeben": true
+    },
+    {
+      "id": "stuttgart-west-etw-3-zi",
+      "ort": "Stuttgart-West",
+      "objektart": "Eigentumswohnung",
+      "eckdaten": ["3 Zimmer", "langjährig vermietet"],
+      "beschreibung": "Langjährig vermietete Wohnung mit geringer Bestandsmiete.",
+      "tags": ["etw", "vermietet"],
+      "bild": null,
+      "bild_alt": "",
+      "freigegeben": true
+    },
+    {
+      "id": "nuertingen-etw-3-5-zi",
+      "ort": "Nürtingen",
+      "objektart": "Eigentumswohnung",
+      "eckdaten": ["3,5 Zimmer", "vermietet"],
+      "beschreibung": "Vermietete Eigentumswohnung.",
+      "tags": ["etw", "vermietet"],
+      "bild": null,
+      "bild_alt": "",
+      "freigegeben": true
+    },
+    {
+      "id": "tuebingen-etw-1-zi",
+      "ort": "Tübingen",
+      "objektart": "Eigentumswohnung",
+      "eckdaten": ["1 Zimmer"],
+      "beschreibung": "Kleine Eigentumswohnung. Wir kaufen auch einzelne kleine Wohnungen.",
+      "tags": ["etw"],
+      "bild": null,
+      "bild_alt": "",
+      "freigegeben": true
+    }
+  ]
+}

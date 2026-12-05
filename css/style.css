@@ -1715,6 +1715,161 @@ input[type="file"]:focus-visible {
   }
 }
 
+.quickstart__quick {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.quickstart__quick a {
+  color: var(--color-accent-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Referenzen ---------- */
+.references {
+  background: var(--color-white);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(20, 20, 30, 0.06);
+}
+
+.ref-card__media,
+.ref-card__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.ref-card__media--placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-dark), #232833);
+}
+
+.ref-card__media--placeholder svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--color-accent-light);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.ref-card__body {
+  padding: 22px 24px 26px;
+}
+
+.ref-card__place {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.ref-card__title {
+  font-size: 1.15rem;
+  margin: 6px 0 12px;
+}
+
+.ref-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ref-card__facts li {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.ref-card__text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.references__cta {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.references__cta p {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.legal__content .ref-grid--compact {
+  list-style: none;
+  margin: 16px 0 20px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.legal__content .ref-grid--compact li + li {
+  margin-top: 0;
+}
+
+.legal__content .ref-card__facts {
+  list-style: none;
+  margin: 0 0 10px;
+}
+
+.legal__content .ref-card__text {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.legal__content .ref-card__place {
+  color: var(--color-accent-text);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.legal__content .ref-card__title {
+  color: var(--color-text);
+  margin: 4px 0 10px;
+}
+
+@media (max-width: 980px) {
+  .ref-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ref-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Ratgeber-Seiten (Breadcrumb, Inhaltsverzeichnis, Checklisten, Rechner) ---------- */
 .breadcrumb {
   font-size: 0.85rem;
