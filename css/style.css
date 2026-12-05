@@ -1537,6 +1537,42 @@ input[type="file"]:focus-visible {
   gap: 12px;
 }
 
+.referral__text a {
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tip-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+
+.tip-table th,
+.tip-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tip-table thead th {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.tip-table tbody th {
+  width: 62%;
+  font-weight: 600;
+}
+
+.tip-table tbody td {
+  font-weight: 800;
+  color: var(--color-text);
+}
+
 /* ---------- Mobile Sticky-CTA ---------- */
 .sticky-cta {
   display: none;
