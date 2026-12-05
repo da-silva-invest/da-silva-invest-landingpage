@@ -1,0 +1,21 @@
+# Täglicher technischer Check der Live-Website (Erreichbarkeit, Formular, Sitemap, Header, noindex, interne Dateien).
+# Kostenlos (GitHub-Actions-Freikontingent, < 1 Minute). Schlägt ein Check fehl, schickt GitHub eine E-Mail
+# an die Person, die diese Datei zuletzt geändert hat. Sendet keine Formulare.
+name: Täglicher Live-Check
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # täglich 05:17 UTC
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live-Check
+        run: bash tools/live-check.sh
