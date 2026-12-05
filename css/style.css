@@ -1749,11 +1749,17 @@ input[type="file"]:focus-visible {
   border: 1px solid rgba(20, 20, 30, 0.06);
 }
 
-.ref-card__media,
-.ref-card__media img {
+.ref-card__media {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.ref-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -1772,6 +1778,35 @@ input[type="file"]:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.7;
+}
+
+.ref-card__mediawrap {
+  position: relative;
+}
+
+.ref-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(14, 17, 22, 0.78);
+  color: var(--color-white);
+}
+
+.ref-card__credit {
+  margin-top: 12px;
+  font-size: 0.72rem !important;
+  line-height: 1.45 !important;
+  color: var(--color-text-light);
+}
+
+.ref-card__credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .ref-card__body {

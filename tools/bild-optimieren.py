@@ -2,8 +2,11 @@
 """
 Bereitet ein Referenzfoto für die Website auf.
 
-  python3 tools/bild-optimieren.py <foto.jpg> <id>
-  Beispiel: python3 tools/bild-optimieren.py ~/Downloads/IMG_1234.jpg reutlingen-mfh-6-we
+  python3 tools/bild-optimieren.py <foto.jpg> <id> [--verdecken x1,y1,x2,y2 ...]
+  Beispiel: python3 tools/bild-optimieren.py ~/Downloads/IMG_1234.jpg reutlingen-mfh-6-we --verdecken 405,488,448,545
+
+--verdecken: Rechtecke (Pixelkoordinaten im Originalfoto) werden stark verpixelt,
+  z. B. Hausnummern, Klingelschilder, Briefkästen, Kfz-Kennzeichen, Personen.
 
 Ergebnis in images/referenzen/:
   <id>-600.webp, <id>-1200.webp, <id>-1200.jpg   (Seitenverhältnis 3:2, mittig zugeschnitten)
@@ -23,10 +26,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "images", "referenzen")
 
 
-def main(src, ref_id):
+def pixelate(im, box):
+    region = im.crop(box)
+    w, h = region.size
+    small = region.resize((max(1, w // 12), max(1, h // 12)), Image.BILINEAR)
+    im.paste(small.resize((w, h), Image.NEAREST), box)
+
+
+def main(src, ref_id, boxes=()):
     os.makedirs(OUT, exist_ok=True)
     with Image.open(src) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")
+        for box in boxes:
+            pixelate(im, box)
         im = ImageOps.fit(im, (1200, 800), Image.LANCZOS)  # 3:2, mittig
         clean = Image.new("RGB", im.size)
         clean.paste(im)  # nur Pixel übernehmen, keine Metadaten
@@ -44,6 +56,12 @@ def main(src, ref_id):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    if len(args) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    boxes = []
+    if "--verdecken" in args:
+        i = args.index("--verdecken")
+        boxes = [tuple(int(v) for v in b.split(",")) for b in args[i + 1:]]
+        args = args[:i]
+    main(args[0], args[1], boxes)

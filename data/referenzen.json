@@ -1,60 +1,98 @@
 {
-  "_hinweis": "Zentrale Datenquelle für Referenzprojekte. Nur echte, freigegebene Angaben. Keine Adressen, Kaufpreise, Mieterdaten. Nach jeder Änderung: node tools/referenzen.mjs",
+  "_hinweis": "Zentrale Datenquelle für Referenzprojekte. Nur echte, freigegebene Angaben. Keine Adressen, Kaufpreise, Mieterdaten. Nach jeder Änderung: node tools/referenzen.mjs Fremdbilder nur mit freier Lizenz: bild_hinweis = 'Symbolbild …', bild_credit = 'Foto: Urheber, Lizenz, Quelle|URL'.",
   "referenzen": [
     {
       "id": "reutlingen-mfh-6-we",
       "ort": "Reutlingen",
       "objektart": "Mehrfamilienhaus",
-      "eckdaten": ["6 Wohneinheiten", "vermietet"],
+      "eckdaten": [
+        "6 Wohneinheiten",
+        "vermietet"
+      ],
       "beschreibung": "Vermieteter Bestand mit Entwicklungspotenzial.",
-      "tags": ["mfh", "vermietet"],
-      "bild": null,
-      "bild_alt": "",
-      "freigegeben": true
+      "tags": [
+        "mfh",
+        "vermietet"
+      ],
+      "bild": "reutlingen-mehrfamilienhaus",
+      "bild_alt": "Weiß verputztes Mehrfamilienhaus mit sechs Wohneinheiten und Ziegeldach in Reutlingen",
+      "freigegeben": true,
+      "bild_hinweis": null,
+      "bild_credit": null
     },
     {
       "id": "eningen-mfh-3-we",
       "ort": "Eningen unter Achalm",
       "objektart": "Mehrfamilienhaus",
-      "eckdaten": ["3 Wohneinheiten", "teilweise leerstehend"],
+      "eckdaten": [
+        "3 Wohneinheiten",
+        "teilweise leerstehend"
+      ],
       "beschreibung": "Mehrfamilienhaus mit teilweisem Leerstand.",
-      "tags": ["mfh", "leerstand"],
-      "bild": null,
-      "bild_alt": "",
-      "freigegeben": true
+      "tags": [
+        "mfh",
+        "leerstand"
+      ],
+      "bild": "eningen-mehrfamilienhaus",
+      "bild_alt": "Dreifamilienhaus mit Satteldach, Balkon und Dachgauben in Eningen unter Achalm",
+      "freigegeben": true,
+      "bild_hinweis": null,
+      "bild_credit": null
     },
     {
       "id": "stuttgart-west-etw-3-zi",
       "ort": "Stuttgart-West",
       "objektart": "Eigentumswohnung",
-      "eckdaten": ["3 Zimmer", "langjährig vermietet"],
+      "eckdaten": [
+        "3 Zimmer",
+        "langjährig vermietet"
+      ],
       "beschreibung": "Langjährig vermietete Wohnung mit geringer Bestandsmiete.",
-      "tags": ["etw", "vermietet"],
-      "bild": null,
-      "bild_alt": "",
-      "freigegeben": true
+      "tags": [
+        "etw",
+        "vermietet"
+      ],
+      "bild": "stuttgart-west-symbolbild",
+      "bild_alt": "Straße in Stuttgart-West mit Altbauten aus der Gründerzeit auf beiden Seiten",
+      "freigegeben": true,
+      "bild_hinweis": "Symbolbild Stuttgart-West, nicht das angekaufte Objekt",
+      "bild_credit": "Foto: Zinnmann, CC BY-SA 4.0, via Wikimedia Commons|https://commons.wikimedia.org/wiki/File:20241105_Vogelsangstra%C3%9Fe,_Stuttgart_-_1614.jpg"
     },
     {
       "id": "nuertingen-etw-3-5-zi",
       "ort": "Nürtingen",
       "objektart": "Eigentumswohnung",
-      "eckdaten": ["3,5 Zimmer", "vermietet"],
+      "eckdaten": [
+        "3,5 Zimmer",
+        "vermietet"
+      ],
       "beschreibung": "Vermietete Eigentumswohnung.",
-      "tags": ["etw", "vermietet"],
-      "bild": null,
-      "bild_alt": "",
-      "freigegeben": true
+      "tags": [
+        "etw",
+        "vermietet"
+      ],
+      "bild": "nuertingen-eigentumswohnung",
+      "bild_alt": "Modernes Mehrparteienhaus mit Dachterrasse und gelb abgesetztem Obergeschoss in Nürtingen",
+      "freigegeben": true,
+      "bild_hinweis": null,
+      "bild_credit": null
     },
     {
       "id": "tuebingen-etw-1-zi",
       "ort": "Tübingen",
       "objektart": "Eigentumswohnung",
-      "eckdaten": ["1 Zimmer"],
+      "eckdaten": [
+        "1 Zimmer"
+      ],
       "beschreibung": "Kleine Eigentumswohnung. Wir kaufen auch einzelne kleine Wohnungen.",
-      "tags": ["etw"],
-      "bild": null,
-      "bild_alt": "",
-      "freigegeben": true
+      "tags": [
+        "etw"
+      ],
+      "bild": "tuebingen-symbolbild",
+      "bild_alt": "Tübinger Neckarfront mit Stiftskirche und bunten Altstadthäusern, von der Eberhardsbrücke aus gesehen",
+      "freigegeben": true,
+      "bild_hinweis": "Symbolbild Tübingen, nicht das angekaufte Objekt",
+      "bild_credit": "Foto: Roman Eisele, CC BY-SA 4.0, via Wikimedia Commons|https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Altstadt_-_Neckarfront_-_Ansicht_von_Eberhardsbr%C3%BCcke_im_Herbst_(2016.Q1).jpg"
     }
   ]
 }

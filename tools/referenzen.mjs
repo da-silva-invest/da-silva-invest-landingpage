@@ -26,19 +26,26 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 for (const r of referenzen) {
   for (const f of ['id', 'ort', 'objektart', 'beschreibung']) if (!r[f]) throw new Error(`Referenz ${r.id || '?'}: Feld "${f}" fehlt`);
   if (r.bild && !r.bild_alt) throw new Error(`Referenz ${r.id}: Bild ohne Alt-Text`);
-  if (/\d{5}|str\.|straße|€|euro/i.test(JSON.stringify(r))) throw new Error(`Referenz ${r.id}: enthält möglicherweise Adresse oder Preis`);
+  if (r.bild_credit && !r.bild_hinweis) throw new Error(`Referenz ${r.id}: Fremdbild ohne Hinweis „Symbolbild“`);
+  if (/\d{5}|str\.|straße|€|euro/i.test(JSON.stringify([r.ort, r.objektart, r.eckdaten, r.beschreibung, r.bild]))) throw new Error(`Referenz ${r.id}: enthält möglicherweise Adresse oder Preis`);
 }
 
 const placeholder = `<div class="ref-card__media ref-card__media--placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M2 21h20M7 13h2M11 13h2M15 13h2M7 17h2M15 17h2M11 21v-4h2v4"/></svg></div>`;
 
 function card(r) {
+  const facts = (r.eckdaten || []).map((e) => `<li>${esc(e)}</li>`).join('');
+  const hint = r.bild && r.bild_hinweis ? `<span class="ref-card__badge">${esc(r.bild_hinweis.split(',')[0])}</span>` : '';
+  let credit = '';
+  if (r.bild && r.bild_credit) {
+    const [text, url] = r.bild_credit.split('|');
+    credit = `<p class="ref-card__credit">${esc(r.bild_hinweis || '')}${r.bild_hinweis ? '. ' : ''}${url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(text)}</a>` : esc(text)}</p>`;
+  }
   const media = r.bild
-    ? `<picture class="ref-card__media">
+    ? `<div class="ref-card__mediawrap">${hint}<picture class="ref-card__media">
               <source type="image/webp" srcset="/images/referenzen/${r.bild}-600.webp 600w, /images/referenzen/${r.bild}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 380px">
               <img src="/images/referenzen/${r.bild}-1200.jpg" alt="${esc(r.bild_alt)}" width="1200" height="800" loading="lazy" decoding="async">
-            </picture>`
+            </picture></div>`
     : placeholder;
-  const facts = (r.eckdaten || []).map((e) => `<li>${esc(e)}</li>`).join('');
   return `          <li class="ref-card">
             ${media}
             <div class="ref-card__body">
@@ -46,6 +53,7 @@ function card(r) {
               <h3 class="ref-card__title">${esc(r.objektart)}</h3>
               <ul class="ref-card__facts">${facts}</ul>
               <p class="ref-card__text">${esc(r.beschreibung)}</p>
+              ${credit}
             </div>
           </li>`;
 }
