@@ -7,7 +7,7 @@ description: Wöchentliche Wachstumsanalyse und Management-Report (Search Consol
 Ziel: in maximal 15 Minuten und wenigen Tokens die 3 wichtigsten Chancen der Woche finden.
 
 1. Daten einsammeln (nur was vorliegt, sonst als „fehlt“ markieren):
-   - Search-Console-Export (CSV im Ordner `docs/growth/data/`, falls vom Team abgelegt): Impressionen, Klicks, CTR, Position je Seite und Suchanfrage.
+   - Search Console: wenn `GSC_KEY_FILE` gesetzt ist, `python3 tools/gsc-fetch.py --tage 28 --report`; sonst Export (CSV im Ordner `docs/growth/data/`, falls vom Team abgelegt): Impressionen, Klicks, CTR, Position je Seite und Suchanfrage.
    - Vercel Analytics: Besucher und Einstiegsseiten (vom Team als Zahlen geliefert).
    - Anzahl Anfragen und qualifizierte Angebote der Woche (vom Team geliefert; die Lead-Excel liegt in OneDrive, nicht im Repo).
 2. Auswerten:

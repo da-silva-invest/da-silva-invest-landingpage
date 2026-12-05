@@ -27,3 +27,7 @@ build/
 # Python / Testläufe
 __pycache__/
 tests/output/
+
+# Search-Console-Dienstkonto-Schlüssel nie committen
+*dienstkonto*.json
+*service-account*.json
