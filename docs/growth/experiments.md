@@ -19,3 +19,14 @@ Format je Experiment: Hypothese · Messgröße · Mindestlaufzeit · Status · E
 - **Messgröße:** GSC-Impressionen und Klicks je Ratgeber-URL, Anfragen mit Einstieg über Ratgeber (Vercel Analytics: Pfad).
 - **Mindestlaufzeit:** 12 Wochen nach Indexierung.
 - **Status:** Seiten im Entwurf auf Branch `growth/fundament`.
+
+## E4 – Regionale Schwerpunktseite Böblingen (Backlog-Start 05.12.2026)
+- **Hypothese:** Eine Böblingen-Seite mit amtlichen Quellen, Rechner und Referenzen rankt für „mehrfamilienhaus verkaufen böblingen/sindelfingen“, weil dort bisher nur ein Wettbewerber (ab 6 WE) eine Seite hat.
+- **Messgröße:** GSC-Impressionen/Position für Suchanfragen mit „böblingen“/„sindelfingen“; Anfragen mit PLZ 710xx.
+- **Mindestlaufzeit:** 12 Wochen nach Indexierung. **Status:** Review-Branch.
+
+## E5 – Telefon/WhatsApp
+- **Hypothese:** Alle sichtbaren Wettbewerber bieten Telefon/WhatsApp; ohne verlieren wir Eigentümer, die nicht schreiben wollen. **Status:** wartet auf Nummer.
+
+## E6 – Tippgeber-/Maklerprogramm
+- **Hypothese:** Ein Programm mit erfolgsabhängiger Prämie erzeugt Off-Market-Leads unabhängig von Google. **Status:** Entscheidung Scar.

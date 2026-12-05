@@ -84,9 +84,15 @@ def main():
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("Suchanfragen.csv", to_csv(queries, "Top-Suchanfragen"))
         z.writestr("Seiten.csv", to_csv(pages, "Top-Seiten"))
-    print(f"{out} ({start} bis {end}): {len(queries)} Suchanfragen, {len(pages)} Seiten")
+    print(f"<!-- {out.name} ({start} bis {end}): {len(queries)} Suchanfragen, {len(pages)} Seiten -->", file=sys.stderr)
     if a.report:
-        subprocess.run([sys.executable, str(ROOT / "tools/gsc-report.py"), str(out)], check=False)
+        # Vorperiode gleicher Länge für den Vergleich
+        pend = start - dt.timedelta(days=1); pstart = pend - dt.timedelta(days=a.tage - 1)
+        prev = ROOT / "docs/growth/data" / f"gsc-vorperiode-{pend.isoformat()}.zip"
+        with zipfile.ZipFile(prev, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("Suchanfragen.csv", to_csv(query(s, pstart.isoformat(), pend.isoformat(), "query"), "Top-Suchanfragen"))
+            z.writestr("Seiten.csv", to_csv(query(s, pstart.isoformat(), pend.isoformat(), "page"), "Top-Seiten"))
+        subprocess.run([sys.executable, str(ROOT / "tools/gsc-report.py"), str(out), str(prev)], check=False)
 
 
 if __name__ == "__main__":
