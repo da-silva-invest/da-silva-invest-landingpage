@@ -130,10 +130,10 @@ def run_flow(browser, base, mobile):
     return payload
 
 
-def check_calculator(browser, base):
+def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html"):
     page = browser.new_page()
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-    page.goto(base + "/mehrfamilienhaus-verkaufen/index.html")
+    page.goto(base + path)
     # 4.500 × 12 = 54.000; 1.200.000 / 54.000 = 22,2; 54.000 / 1.200.000 = 4,50 %
     for miete, preis in (("4500", "1200000"), ("4.500", "1.200.000"), ("4.500,00", "1.200.000 €")):
         page.fill("#calcMiete", miete)
@@ -158,6 +158,9 @@ def main():
             if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen", "index.html")):
                 check_calculator(browser, base)
                 print("✓ Rechner-Test bestanden")
+            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen-boeblingen", "index.html")):
+                check_calculator(browser, base, "/mehrfamilienhaus-verkaufen-boeblingen/index.html")
+                print("✓ Rechner-Test Böblingen bestanden")
             else:
                 print("– Rechner-Test übersprungen (Ratgeber nicht veröffentlicht)")
             browser.close()

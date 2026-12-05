@@ -12,7 +12,8 @@
       "beschreibung": "Vermieteter Bestand mit Entwicklungspotenzial.",
       "tags": [
         "mfh",
-        "vermietet"
+        "vermietet",
+        "reutlingen"
       ],
       "bild": "reutlingen-mehrfamilienhaus",
       "bild_alt": "Weiß verputztes Mehrfamilienhaus mit sechs Wohneinheiten und Ziegeldach in Reutlingen",
@@ -31,7 +32,8 @@
       "beschreibung": "Mehrfamilienhaus mit teilweisem Leerstand.",
       "tags": [
         "mfh",
-        "leerstand"
+        "leerstand",
+        "reutlingen"
       ],
       "bild": "eningen-mehrfamilienhaus",
       "bild_alt": "Dreifamilienhaus mit Satteldach, Balkon und Dachgauben in Eningen unter Achalm",
@@ -50,7 +52,8 @@
       "beschreibung": "Langjährig vermietete Wohnung mit geringer Bestandsmiete.",
       "tags": [
         "etw",
-        "vermietet"
+        "vermietet",
+        "stuttgart"
       ],
       "bild": "stuttgart-west-symbolbild",
       "bild_alt": "Straße in Stuttgart-West mit Altbauten aus der Gründerzeit auf beiden Seiten",
@@ -69,7 +72,8 @@
       "beschreibung": "Vermietete Eigentumswohnung.",
       "tags": [
         "etw",
-        "vermietet"
+        "vermietet",
+        "esslingen"
       ],
       "bild": "nuertingen-eigentumswohnung",
       "bild_alt": "Modernes Mehrparteienhaus mit Dachterrasse und gelb abgesetztem Obergeschoss in Nürtingen",
@@ -86,7 +90,8 @@
       ],
       "beschreibung": "Kleine Eigentumswohnung. Wir kaufen auch einzelne kleine Wohnungen.",
       "tags": [
-        "etw"
+        "etw",
+        "tuebingen"
       ],
       "bild": "tuebingen-symbolbild",
       "bild_alt": "Tübinger Neckarfront mit Stiftskirche und bunten Altstadthäusern, von der Eberhardsbrücke aus gesehen",

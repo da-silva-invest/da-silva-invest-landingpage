@@ -25,7 +25,7 @@ Grundlage für **alle** Agenten, Skills, SEO-Maßnahmen und Inhalte. Nichts dar�
 | Positionierung | familiengeführter regionaler Immobilieninvestor; persönlicher, diskreter Direktankauf **auf eigene Rechnung** (nicht „für den eigenen Bestand“: wir entwickeln, teilen auf und verkaufen auch weiter); keine Maklervermittlung; keine Maklerprovision beim Direktankauf durch uns |
 | Reaktionszeit | **keine verbindliche Zeitzusage** (z. B. „24 h“) veröffentlichen; Formulierung „so schnell wie möglich“ |
 | Tippgeber-/Maklerprogramm | grundsätzlich ja (Scar, 05.12.2026), erfolgsabhängig, ohne Fixkosten; **noch keine Prämienhöhe veröffentlichen** |
-| Unternehmen | m² GmbH · da Silva Invest, Herrenberger Str. 18, 71032 Böblingen; Geschäftsführerin Daniela da Silva |
+| Unternehmen | da Silva Invest – eine Marke der m² GmbH, Herrenberger Str. 18, 71032 Böblingen; Geschäftsführerin Daniela da Silva |
 | Referenzen | ausschließlich aus `data/referenzen.json` (freigegebene echte Ankäufe) |
 
 **Noch nicht freigegeben / unbekannt:** Telefonnummer, Porträtfoto, Ankaufsjahre der Referenzen, Kundenstimmen.
