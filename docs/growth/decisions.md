@@ -16,3 +16,5 @@ Format: Datum · Entscheidung · Begründung · Rückgängig machen
 - **2026-12-05 · Regionale Seiten nur mit echtem lokalem Inhalt.** Erste Regionalseite: Böblingen/Sindelfingen (Sitz, amtliche Quellen, Wettbewerbslücke). Keine Massen-Stadtseiten wie immobilienankauf-bw.de (34.657 Seiten).
 - **2026-12-05 · Keyword-Datenbank `keywords.csv`** ersetzt geschätzte Volumina durch Nachfrage-Belege aus Google-Autocomplete; Positionen kommen ab Dezember aus GSC.
 - **2026-12-05 · Wochenbericht erweitert** (Leads aus `leads.csv`, Vorperiodenvergleich, Top-3/Top-10, Zielseiten, Wettbewerber-Sitemaps, Maßnahmen aus Git, drei nächste Schritte) – deterministisch, ohne KI.
+- **2026-12-05 · Tippgeber-Programm:** Staffel 500/1.000/2.000 € (über 1 Mio. individuell), darf beworben werden; keine Anwaltsprüfung (Scar). Bedingungen grenzen strikt zur Maklertätigkeit ab.
+- **2026-12-05 · Lead-Attribution live** (Scar „beides“): Herkunftsseite, Referrer-Domain, UTM, Test-Kennzeichnung, ohne Cookies/Storage.

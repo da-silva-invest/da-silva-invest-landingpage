@@ -104,8 +104,8 @@ Status-Legende: ✅ erledigt · 🔄 läuft · ⏸ blockiert · 🤖 vollautomat
 
 ### 8. Leadgenerierung & Conversion
 - **Ziel:** möglichst viele Eigentümer bringen Formular, Kurzanfrage oder Empfehlung bis zum Abschluss.
-- **Status:** ✅ Kurzanfrage, Empfehlungsblock und Referenzen live. 🔄 Lead-Attribution fertig auf `review/lead-attribution`. ⏸ Tippgeber-Programm im Entwurf.
-- **Offen:** 👤 Freigabe der Lead-Attribution und danach das Feld-Mapping in Make. 👤 Tippgeber-Modell (Staffel oder 0,4 %) und Anwaltsprüfung. 👤 Telefonnummer (WhatsApp).
+- **Status:** ✅ Kurzanfrage, Empfehlungsblock, Referenzen und **Lead-Attribution live (05.12.)**. 🔄 Tippgeber-Seite (Staffel 500/1.000/2.000 €, keine Anwaltsprüfung laut Scar) auf `review/tippgeber`, wartet auf Scars Blick.
+- **Offen:** 👤 Feld-Mapping der Attribution in Make. 👤 „Tippgeber live“. 👤 Telefonnummer (WhatsApp).
 - **Priorität:** sehr hoch. **Messbar:** Conversion-Rate (Anfragen pro Besucher), Qualifizierungsquote.
 - **Nächste Maßnahme:** nach der Freigabe Attribution live schalten (🧠, 10 Min.).
 
@@ -129,8 +129,8 @@ Status-Legende: ✅ erledigt · 🔄 läuft · ⏸ blockiert · 🤖 vollautomat
 - **Skalierung:** Erfolgreiche Seitentypen (z. B. Böblingen) erst nach messbarem Erfolg auf weitere Orte übertragen.
 
 ## Zwingende Entscheidungen von Scar (gebündelt)
-1. Freigabe der Lead-Attribution und danach das Feld-Mapping in Make.
-2. Tippgeber: Staffel oder 0,4 %. Anwaltsprüfung beauftragen (kostenpflichtig, Freigabe nötig).
+1. Feld-Mapping der Lead-Attribution in Make (5 Felder).
+2. Tippgeber-Seite ansehen und „Tippgeber live“ geben.
 3. Telefonnummer und Foto liefern.
 4. Rechtsfragen zu Impressum und Datenschutz.
 5. Monatliche Lead-Zahlen eintragen (1 Minute).
