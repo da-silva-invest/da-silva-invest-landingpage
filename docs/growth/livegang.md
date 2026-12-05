@@ -36,3 +36,11 @@ Livegang heißt: `growth/fundament` wird in `main` übernommen, und Vercel deplo
 ## Nach dem Livegang
 - Nach 1 Woche: Search Console → Seiten → Sind die neuen URLs indexiert?
 - Nach 4 Wochen: erster Bericht mit `/growth-weekly`, Anfragen pro Quelle aus dem Lead-Excel.
+
+## Ratgeber später veröffentlichen (wichtig, nicht blind mergen)
+`main` hat die Ratgeber bei Variante B gelöscht. Ein normaler Merge von `growth/fundament` nach `main` oder umgekehrt würde diese Löschung übernehmen, die Ratgeber kämen also nicht zurück bzw. würden auf dem Branch gelöscht. So geht es stattdessen:
+1. `git switch -c release/ratgeber origin/main`
+2. `git checkout origin/growth/fundament -- geerbte-immobilie-verkaufen mehrfamilienhaus-verkaufen js/rechner.js`
+3. In `index.html` die beiden `situation__link`-Zeilen und die Footer-Spalte „Ratgeber“, in `404.html` die Ratgeber-Links und in `sitemap.xml` die beiden URLs wieder einfügen (Vorlage: `git show origin/growth/fundament:index.html`).
+4. Vorher die fachlich geprüften Korrekturen in die Ratgeber übernehmen.
+5. Tests (`seo-check`, `referenzen.mjs --check`, `form_e2e.py` mit Rechner-Test), Freigabe, Merge, `bash tools/live-check.sh` (prüft die Ratgeber automatisch, sobald sie in der Sitemap stehen).
