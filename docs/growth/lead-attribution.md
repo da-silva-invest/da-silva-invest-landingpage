@@ -31,5 +31,6 @@ In `docs/growth/leads.csv` jeden Monat eine Zeile eintragen: `monat, anfragen_ec
 Der Montagsbericht zeigt die letzte Zeile als North-Star-Kennzahl. Testanfragen und Spam sind dabei ausgeschlossen.
 
 ## Bekannte Testanfragen (ausgeschlossen)
+- 05.12.2026, 13:58/14:06/14:08 UTC: Reaktivierung des Szenarios, Test-ID DSI-20261205-7PMFPD
 - 05.12.2026, 18:29 UTC: Claude, ID DSI-20261205-6NL4NM
-- 05.12.2026, 19:47 MEZ: Scar, Test
+- 05.12.2026, 18:47 UTC (19:47 MEZ): Scar, Test
