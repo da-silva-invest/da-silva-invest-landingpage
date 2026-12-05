@@ -30,7 +30,7 @@ Wenn Sie Eigentümer kennen, für die das interessant sein könnte, geben Sie ge
 
 Mit freundlichen Grüßen
 Daniela da Silva
-m² GmbH · da Silva Invest
+da Silva Invest – eine Marke der m² GmbH
 
 ---
 
@@ -60,7 +60,7 @@ Hallo [Name], kurz in eigener Sache: Mit unserem Familienunternehmen da Silva In
 ## 4. E-Mail-Signatur (jede E-Mail, kostet nichts)
 
 Daniela da Silva · Geschäftsführerin
-m² GmbH · da Silva Invest · Herrenberger Str. 18 · 71032 Böblingen
+da Silva Invest – eine Marke der m² GmbH · Herrenberger Str. 18 · 71032 Böblingen
 [Telefon] · info@da-silva-invest.de
 Wir kaufen Wohnimmobilien in der Region direkt vom Eigentümer, ohne Makler: www.da-silva-invest.de
 

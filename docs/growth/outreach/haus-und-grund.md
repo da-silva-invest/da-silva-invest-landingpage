@@ -22,7 +22,7 @@ Gern stellen wir Ihnen dazu kostenlos einen neutralen Fachbeitrag für Ihre Mitg
 Über eine kurze Rückmeldung, ob das für Sie interessant ist, würde ich mich freuen.
 
 Mit freundlichen Grüßen
-Daniela da Silva, m² GmbH · da Silva Invest, Herrenberger Str. 18, 71032 Böblingen, info@da-silva-invest.de
+Daniela da Silva, da Silva Invest – eine Marke der m² GmbH, Herrenberger Str. 18, 71032 Böblingen, info@da-silva-invest.de
 
 ## Fachbeitrag (Entwurf, ca. 2.200 Zeichen)
 **Vermietetes Mehrfamilienhaus verkaufen: Drei kostenlose Quellen für eine eigene Einschätzung**
