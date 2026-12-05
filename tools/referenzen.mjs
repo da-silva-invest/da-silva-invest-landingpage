@@ -16,7 +16,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'mehrfamilienhaus-verkaufen/index.html', 'geerbte-immobilie-verkaufen/index.html', 'mehrfamilienhaus-verkaufen-boeblingen/index.html', 'vermietete-eigentumswohnung-verkaufen/index.html'];
+const PAGES = ['index.html', 'mehrfamilienhaus-verkaufen/index.html', 'geerbte-immobilie-verkaufen/index.html', 'mehrfamilienhaus-verkaufen-boeblingen/index.html', 'vermietete-eigentumswohnung-verkaufen/index.html', 'immobilienankauf-stuttgart/index.html', 'sanierungsbeduerftige-immobilie-verkaufen/index.html'];
 const check = process.argv.includes('--check');
 
 const { referenzen } = JSON.parse(readFileSync(join(ROOT, 'data/referenzen.json'), 'utf8'));

@@ -15,7 +15,7 @@ done
 c=$(code "$BASE/gibt-es-nicht"); [ "$c" = 404 ] && ok "404 für unbekannte Seiten" || bad "$c für unbekannte Seite (erwartet 404)"
 # Ratgeber: nur wenn sie in der Sitemap stehen, müssen sie erreichbar sein; sonst müssen sie 404 liefern
 if curl -s --max-time 20 "$BASE/sitemap.xml" | grep -q 'mehrfamilienhaus-verkaufen'; then
-  for path in /geerbte-immobilie-verkaufen/ /mehrfamilienhaus-verkaufen/ /mehrfamilienhaus-verkaufen-boeblingen/ /vermietete-eigentumswohnung-verkaufen/ /js/rechner.js; do
+  for path in /geerbte-immobilie-verkaufen/ /mehrfamilienhaus-verkaufen/ /mehrfamilienhaus-verkaufen-boeblingen/ /vermietete-eigentumswohnung-verkaufen/ /immobilienankauf-stuttgart/ /sanierungsbeduerftige-immobilie-verkaufen/ /js/rechner.js; do
     c=$(code "$BASE$path"); [ "$c" = 200 ] && ok "$c $path" || bad "$c $path (erwartet 200)"
   done
   c=$(code "$BASE/geerbte-immobilie-verkaufen"); case "$c" in 200|301|308) ok "$c ohne Schrägstrich";; *) bad "$c ohne Schrägstrich";; esac
