@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-  <!-- CCM19 Cookie Consent Manager -->
+  <!-- CCM19 Cookie Consent Manager (muss als erstes Script geladen werden) -->
   <script src="https://cloud.ccm19.de/app.js?apiKey=8b0200b0e432a2e7ae3414365163ede1a5341ae57d2fa5db&domain=6a762d15e3aa1cc54b0e84f2&lang=de_DE" referrerpolicy="origin"></script>
 
-  <title>da Silva Invest – Immobilieninvestment neu gedacht</title>
-  <meta name="description" content="da Silva Invest kauft Immobilien direkt, schnell und diskret – ohne klassischen Maklerprozess.">
+  <title>Immobilie verkaufen ohne Makler – Direktankauf | da Silva Invest</title>
+  <meta name="description" content="Eigentumswohnung oder Mehrfamilienhaus direkt verkaufen: ohne Makler, ohne Provision, ohne öffentliches Inserat. Persönliche Rückmeldung innerhalb von 24 Stunden.">
   <link rel="canonical" href="https://www.da-silva-invest.de/">
   <meta name="theme-color" content="#0e1116">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1116'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='58' font-weight='800' fill='%23b08d57' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
@@ -17,18 +18,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="da Silva Invest">
-  <meta property="og:title" content="da Silva Invest – Immobilieninvestment neu gedacht">
-  <meta property="og:description" content="da Silva Invest kauft Immobilien direkt, schnell und diskret – ohne klassischen Maklerprozess.">
+  <meta property="og:title" content="Immobilie direkt verkaufen – ohne Makler | da Silva Invest">
+  <meta property="og:description" content="Wir kaufen Eigentumswohnungen und Mehrfamilienhäuser direkt vom Eigentümer. Diskret, ohne Provision, mit persönlicher Rückmeldung innerhalb von 24 Stunden.">
   <meta property="og:url" content="https://www.da-silva-invest.de/">
   <meta property="og:image" content="https://www.da-silva-invest.de/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="da Silva Invest – moderne Immobilienfassade">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="da Silva Invest – Immobilieninvestment neu gedacht">
-  <meta name="twitter:description" content="da Silva Invest kauft Immobilien direkt, schnell und diskret – ohne klassischen Maklerprozess.">
+  <meta name="twitter:title" content="Immobilie direkt verkaufen – ohne Makler | da Silva Invest">
+  <meta name="twitter:description" content="Wir kaufen Eigentumswohnungen und Mehrfamilienhäuser direkt vom Eigentümer. Diskret, ohne Provision, mit persönlicher Rückmeldung innerhalb von 24 Stunden.">
   <meta name="twitter:image" content="https://www.da-silva-invest.de/images/og-image.jpg">
 
+  <link rel="preload" as="image" href="images/hero-fassade-1280.webp" type="image/webp" fetchpriority="high"
+        imagesrcset="images/hero-fassade-800.webp 800w, images/hero-fassade-1280.webp 1280w, images/hero-fassade-1920.webp 1920w" imagesizes="100vw">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -36,9 +39,12 @@
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "da Silva Invest",
-    "description": "da Silva Invest kauft Immobilien direkt vom Eigentümer – schnell, diskret und ohne klassischen Maklerprozess.",
+    "legalName": "m² GmbH",
+    "description": "da Silva Invest kauft Eigentumswohnungen, Mehrfamilienhäuser und weitere Wohnimmobilien direkt vom Eigentümer – diskret und ohne Maklerprovision.",
     "url": "https://www.da-silva-invest.de/",
+    "image": "https://www.da-silva-invest.de/images/og-image.jpg",
     "email": "info@da-silva-invest.de",
+    "founder": { "@type": "Person", "name": "Daniela da Silva" },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Herrenberger Str. 18",
@@ -48,24 +54,40 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Bin ich nach meiner Anfrage zu etwas verpflichtet?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Ihre Anfrage ist kostenlos und unverbindlich. Verbindlich wird ein Verkauf erst mit dem notariellen Kaufvertrag – und nur, wenn Sie zustimmen." } },
+      { "@type": "Question", "name": "Wie schnell erhalte ich eine Rückmeldung?", "acceptedAnswer": { "@type": "Answer", "text": "Wir melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen. Eine erste, unverbindliche Kaufpreisindikation erhalten Sie in der Regel innerhalb weniger Tage." } },
+      { "@type": "Question", "name": "Fällt eine Maklerprovision an?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wir kaufen selbst und direkt. Es gibt keinen Makler und damit keine Provision." } },
+      { "@type": "Question", "name": "Kaufen Sie auch vermietete Immobilien?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Wir kaufen freie, selbst genutzte, teilweise oder vollständig vermietete sowie leerstehende Immobilien. Bestehende Mietverträge gehen nach § 566 BGB auf uns als Käufer über." } },
+      { "@type": "Question", "name": "Muss ich vor dem Verkauf renovieren?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wir kaufen Immobilien in jedem Zustand – auch renovierungs- oder sanierungsbedürftig. Der Zustand fließt in unser Angebot ein." } },
+      { "@type": "Question", "name": "Wer trägt die Notarkosten?", "acceptedAnswer": { "@type": "Answer", "text": "Beim Immobilienkauf trägt üblicherweise der Käufer die Kosten für Notar und Grundbuch. Die genaue Regelung steht transparent im Kaufvertragsentwurf, den Sie vorab in Ruhe prüfen." } }
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <a href="#top" class="skip-link">Zum Inhalt springen</a>
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
 
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#top" class="logo">da Silva <span>Invest</span></a>
+      <a href="#top" class="logo" aria-label="da Silva Invest – zum Seitenanfang">da Silva <span>Invest</span></a>
 
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
         <a href="#vorteile" class="nav__link">Vorteile</a>
         <a href="#ablauf" class="nav__link">Ablauf</a>
-        <a href="kontakt.html" class="nav__link">Kontakt</a>
-        <a href="#formular" class="btn btn--small">Immobilie anbieten</a>
+        <a href="#ankauf" class="nav__link">Was wir kaufen</a>
+        <a href="#ueber-uns" class="nav__link">Über uns</a>
+        <a href="#faq" class="nav__link">FAQ</a>
+        <a href="#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
         <span></span>
         <span></span>
         <span></span>
@@ -73,215 +95,424 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <p class="eyebrow reveal">Immobilieninvestment neu gedacht</p>
-        <h1 class="hero__title reveal">Ihre Immobilie verdient mehr als eine Anzeige.</h1>
-        <p class="hero__text reveal">
-          da Silva Invest kauft Immobilien direkt vom Eigentümer – schnell, diskret
-          und ohne den klassischen Maklerprozess. Ein fairer Preis, ein transparenter
-          Ablauf, eine Entscheidung in Tagen statt Monaten.
-        </p>
-        <div class="hero__actions reveal">
-          <a href="#formular" class="btn btn--primary">Immobilie anbieten</a>
-          <a href="#vorteile" class="btn btn--ghost">Mehr erfahren</a>
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="images/hero-fassade-800.webp 800w, images/hero-fassade-1280.webp 1280w, images/hero-fassade-1920.webp 1920w" sizes="100vw">
+          <img src="images/hero-fassade.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Direktankauf · Familienunternehmen aus Böblingen</p>
+          <h1 class="hero__title">Wir kaufen Ihre Immobilie.<br><span>Direkt, diskret, ohne Makler.</span></h1>
+          <p class="hero__text">
+            Ihre Immobilie verdient mehr als eine Anzeige. Wir kaufen Eigentumswohnungen
+            und Mehrfamilienhäuser direkt vom Eigentümer – in jedem Zustand, auch vermietet.
+            Ohne Provision, ohne öffentliches Inserat, ohne Besichtigungstourismus.
+          </p>
+          <div class="hero__actions">
+            <a href="#formular" class="btn btn--primary btn--lg">Kostenlos Angebot anfragen</a>
+            <a href="#ablauf" class="btn btn--ghost btn--lg">So läuft der Verkauf ab</a>
+          </div>
+          <ul class="hero__checks" aria-label="Ihre Vorteile auf einen Blick">
+            <li>Kostenlos &amp; unverbindlich</li>
+            <li>Keine Maklerprovision</li>
+            <li>Rückmeldung in 24&nbsp;Stunden</li>
+          </ul>
         </div>
+
+        <!-- Schnellstart: Objektart wählen und direkt ins Formular springen -->
+        <aside class="quickstart" aria-labelledby="quickstartTitle">
+          <p class="quickstart__step">In 3 Minuten zur Anfrage</p>
+          <h2 class="quickstart__title" id="quickstartTitle">Was möchten Sie verkaufen?</h2>
+          <div class="quickstart__options">
+            <a href="#formular" class="quickstart__option" data-preselect="Eigentumswohnung">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg>
+              <span>Eigentumswohnung</span>
+            </a>
+            <a href="#formular" class="quickstart__option" data-preselect="Mehrfamilienhaus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M2 21h20M7 13h2M11 13h2M15 13h2M7 17h2M15 17h2M11 21v-4h2v4"/></svg>
+              <span>Mehrfamilienhaus</span>
+            </a>
+            <a href="#formular" class="quickstart__option" data-preselect="Sonstige">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg>
+              <span>Sonstige Immobilie</span>
+            </a>
+          </div>
+          <p class="quickstart__note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Ihre Angaben behandeln wir streng vertraulich.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Faktenleiste -->
+    <section class="facts" aria-label="Fakten">
+      <div class="container facts__grid">
+        <div class="fact"><strong>0&nbsp;€</strong><span>Maklerprovision</span></div>
+        <div class="fact"><strong>24&nbsp;h</strong><span>persönliche Rückmeldung</span></div>
+        <div class="fact"><strong>100&nbsp;%</strong><span>diskret – kein Inserat</span></div>
+        <div class="fact"><strong>Jeder</strong><span>Zustand, auch vermietet</span></div>
       </div>
     </section>
 
     <!-- Vorteile -->
-    <section class="advantages" id="vorteile">
+    <section class="advantages" id="vorteile" aria-labelledby="vorteileTitle">
       <div class="container">
-        <p class="section-label reveal">Warum da Silva Invest</p>
-        <h2 class="section-title reveal">Direkt verkaufen. Ohne Umwege.</h2>
+        <div class="section-head">
+          <p class="section-label reveal">Warum da Silva Invest</p>
+          <h2 class="section-title reveal" id="vorteileTitle">Direkt verkaufen. Ohne Umwege.</h2>
+          <p class="section-intro reveal">Beim Direktverkauf sprechen Sie mit dem Käufer selbst – nicht mit einem Vermittler. Das spart Zeit, Kosten und Nerven.</p>
+        </div>
 
         <div class="advantages__grid">
-          <div class="card reveal">
-            <div class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
             </div>
-            <h3>Schnelligkeit</h3>
-            <p>Ein konkretes Angebot in wenigen Tagen – ohne monatelange Vermarktung und endlose Besichtigungen.</p>
-          </div>
+            <h3>Schnell und planbar</h3>
+            <p>Persönliche Rückmeldung innerhalb von 24 Stunden, eine erste Preisindikation in wenigen Tagen. Den Notartermin richten wir nach Ihrem Zeitplan.</p>
+          </article>
 
-          <div class="card reveal">
-            <div class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M9 12.5 11 15l4-5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 3 4 6v6c0 4.6 3.2 8.6 8 9 4.8-.4 8-4.4 8-9V6l-8-3Z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 12.5 11 15l4-5.5"/><path d="M12 3 4 6v6c0 4.6 3.2 8.6 8 9 4.8-.4 8-4.4 8-9V6l-8-3Z"/></svg>
             </div>
-            <h3>Direkt & ohne Makler</h3>
-            <p>Wir kaufen selbst – kein Zwischenhändler, keine Provisionen, keine unnötigen Verhandlungsrunden.</p>
-          </div>
+            <h3>Ohne Makler, ohne Provision</h3>
+            <p>Wir kaufen selbst. Kein Zwischenhändler, keine Provision, keine endlosen Verhandlungsrunden mit wechselnden Interessenten.</p>
+          </article>
 
-          <div class="card reveal">
-            <div class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4Z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="m3 3 18 18"/></svg>
             </div>
-            <h3>Diskretion</h3>
-            <p>Vertrauliche und professionelle Abwicklung – ohne öffentliches Inserat, ohne fremde Besichtigungen.</p>
-          </div>
+            <h3>Absolut diskret</h3>
+            <p>Kein öffentliches Inserat, keine Fotos im Internet, keine fremden Besichtigungen. Nachbarn und Mieter erfahren nur, was Sie möchten.</p>
+          </article>
 
-          <div class="card reveal">
-            <div class="card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M4 19V10M10 19V5M16 19v-7M22 19H2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>
             </div>
-            <h3>Faire Bewertung</h3>
-            <p>Transparente, marktgerechte Angebote auf Basis realer Lage-, Zustands- und Potenzialanalysen.</p>
+            <h3>Fair und nachvollziehbar</h3>
+            <p>Unser Angebot basiert auf Lage, Zustand und Potenzial Ihrer Immobilie. Wir erklären Ihnen offen, wie der Preis zustande kommt.</p>
+          </article>
+        </div>
+
+        <!-- Vergleich Direktverkauf vs. Makler -->
+        <div class="compare reveal">
+          <h3 class="compare__title">Direktverkauf und Maklerverkauf im Vergleich</h3>
+          <div class="compare__scroll">
+            <table class="compare__table">
+              <caption class="sr-only">Vergleich zwischen Direktverkauf an da Silva Invest und klassischem Verkauf über einen Makler</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr-only">Kriterium</span></th>
+                  <th scope="col" class="compare__us">Direkt an da Silva Invest</th>
+                  <th scope="col">Klassisch über Makler</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Maklerprovision</th>
+                  <td class="compare__us" data-label="da Silva Invest"><span class="yes">Keine</span></td>
+                  <td data-label="Über Makler">Fällt in der Regel an</td>
+                </tr>
+                <tr>
+                  <th scope="row">Öffentliches Inserat</th>
+                  <td class="compare__us" data-label="da Silva Invest"><span class="yes">Nein, absolut diskret</span></td>
+                  <td data-label="Über Makler">Ja, mit Fotos im Internet</td>
+                </tr>
+                <tr>
+                  <th scope="row">Besichtigungen</th>
+                  <td class="compare__us" data-label="da Silva Invest"><span class="yes">Eine, mit uns als Käufer</span></td>
+                  <td data-label="Über Makler">Oft viele, mit wechselnden Interessenten</td>
+                </tr>
+                <tr>
+                  <th scope="row">Renovierung vorab</th>
+                  <td class="compare__us" data-label="da Silva Invest"><span class="yes">Nicht nötig</span></td>
+                  <td data-label="Über Makler">Häufig empfohlen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ansprechpartner</th>
+                  <td class="compare__us" data-label="da Silva Invest"><span class="yes">Der Käufer selbst</span></td>
+                  <td data-label="Über Makler">Vermittler zwischen Ihnen und Käufer</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Über uns -->
-    <section class="about">
-      <div class="container about__inner">
-        <p class="section-label reveal">Wer wir sind</p>
-        <h2 class="section-title reveal">Familienunternehmen aus dem Schwabenländle</h2>
-        <p class="about__text reveal">
-          da Silva Invest ist ein junges Familienunternehmen in erster Generation.
-          Unsere schwäbisch-brasilianischen Wurzeln prägen, wie wir arbeiten:
-          bodenständig, direkt und mit einem offenen Blick für unterschiedliche
-          Perspektiven. Diese Mischung ist es, mit der wir jede Anfrage
-          individuell und mit Sorgfalt behandeln – nicht als Nummer in einem
-          System.
-        </p>
+    <!-- Situationen -->
+    <section class="situations" aria-labelledby="situationsTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label reveal">Für jede Lebenslage</p>
+          <h2 class="section-title reveal" id="situationsTitle">Wir finden eine Lösung, auch wenn es kompliziert ist.</h2>
+        </div>
+        <ul class="situations__grid">
+          <li class="situation reveal">
+            <h3>Erbschaft &amp; Erbengemeinschaft</h3>
+            <p>Sie haben geerbt und möchten die Immobilie unkompliziert verkaufen, auch wenn mehrere Erben beteiligt sind.</p>
+          </li>
+          <li class="situation reveal">
+            <h3>Vermietete Immobilie</h3>
+            <p>Sie möchten sich von einer vermieteten Wohnung oder einem Mehrfamilienhaus trennen. Ihre Mieter bleiben, die Verträge laufen weiter.</p>
+          </li>
+          <li class="situation reveal">
+            <h3>Sanierungsstau</h3>
+            <p>Dach, Heizung oder Fenster müssten erneuert werden. Wir kaufen im aktuellen Zustand, ohne dass Sie vorher investieren.</p>
+          </li>
+          <li class="situation reveal">
+            <h3>Neue Lebensphase</h3>
+            <p>Umzug, Trennung, Ruhestand oder Neuausrichtung: Sie wünschen sich einen klaren, planbaren Verkauf ohne monatelange Vermarktung.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- Ablauf -->
-    <section class="process" id="ablauf">
+    <section class="process" id="ablauf" aria-labelledby="ablaufTitle">
       <div class="container">
-        <p class="section-label reveal">So funktioniert's</p>
-        <h2 class="section-title reveal">Ablauf in drei Schritten</h2>
+        <div class="section-head">
+          <p class="section-label section-label--light reveal">So funktioniert's</p>
+          <h2 class="section-title reveal" id="ablaufTitle">In fünf Schritten zum sicheren Verkauf</h2>
+          <p class="section-intro section-intro--light reveal">Transparent von der ersten Anfrage bis zum Notartermin. Sie entscheiden in jedem Schritt selbst, ob es weitergeht.</p>
+        </div>
 
-        <div class="process__grid">
-          <div class="step reveal">
-            <span class="step__number">01</span>
-            <h3>Kontakt aufnehmen</h3>
-            <p>Sie teilen uns die wichtigsten Eckdaten Ihrer Immobilie mit – unverbindlich und in wenigen Minuten.</p>
-          </div>
+        <ol class="timeline">
+          <li class="timeline__step reveal">
+            <span class="timeline__num" aria-hidden="true">01</span>
+            <div>
+              <p class="timeline__meta">ca. 3 Minuten</p>
+              <h3>Anfrage senden</h3>
+              <p>Sie teilen uns die wichtigsten Eckdaten Ihrer Immobilie über das Formular mit. Kostenlos und unverbindlich.</p>
+            </div>
+          </li>
+          <li class="timeline__step reveal">
+            <span class="timeline__num" aria-hidden="true">02</span>
+            <div>
+              <p class="timeline__meta">innerhalb von 24 Stunden</p>
+              <h3>Persönliche Rückmeldung</h3>
+              <p>Wir melden uns persönlich bei Ihnen, klären offene Fragen und besprechen die nächsten Schritte.</p>
+            </div>
+          </li>
+          <li class="timeline__step reveal">
+            <span class="timeline__num" aria-hidden="true">03</span>
+            <div>
+              <p class="timeline__meta">in wenigen Tagen</p>
+              <h3>Preisindikation &amp; Besichtigung</h3>
+              <p>Sie erhalten eine erste, unverbindliche Kaufpreisindikation. Danach sehen wir uns die Immobilie gemeinsam vor Ort an.</p>
+            </div>
+          </li>
+          <li class="timeline__step reveal">
+            <span class="timeline__num" aria-hidden="true">04</span>
+            <div>
+              <p class="timeline__meta">nach Prüfung der Unterlagen</p>
+              <h3>Konkretes Kaufangebot</h3>
+              <p>Sie erhalten ein konkretes Angebot, nachvollziehbar begründet und ohne versteckte Kosten. Sie entscheiden in Ruhe.</p>
+            </div>
+          </li>
+          <li class="timeline__step reveal">
+            <span class="timeline__num" aria-hidden="true">05</span>
+            <div>
+              <p class="timeline__meta">zu Ihrem Wunschtermin</p>
+              <h3>Notartermin &amp; Kaufpreiszahlung</h3>
+              <p>Der Notar setzt den Kaufvertrag auf, den Sie vorab in Ruhe prüfen. Die Kaufpreiszahlung erfolgt sicher nach den Regeln des Vertrags.</p>
+            </div>
+          </li>
+        </ol>
 
-          <div class="step reveal">
-            <span class="step__number">02</span>
-            <h3>Individuelle Prüfung</h3>
-            <p>Wir analysieren Lage, Zustand und Potenzial und erstellen eine realistische, marktgerechte Bewertung.</p>
-          </div>
-
-          <div class="step reveal">
-            <span class="step__number">03</span>
-            <h3>Faires Angebot</h3>
-            <p>Sie erhalten ein konkretes, verbindliches Angebot – transparent, ohne versteckte Kosten.</p>
-          </div>
+        <div class="process__cta reveal">
+          <a href="#formular" class="btn btn--primary btn--lg">Jetzt Schritt 1 starten</a>
         </div>
       </div>
     </section>
 
-    <!-- Anspruch -->
-    <section class="showcase">
-      <div class="container showcase__grid">
-        <div class="showcase__image reveal">
-          <img src="images/aussenansicht-himmel.jpg" alt="Moderne Gebäudefassade von unten gegen den Himmel fotografiert" loading="lazy" width="1400" height="1050">
+    <!-- Ankaufskriterien -->
+    <section class="criteria" id="ankauf" aria-labelledby="ankaufTitle">
+      <div class="container criteria__grid">
+        <div class="criteria__intro">
+          <p class="section-label reveal">Ankaufsprofil</p>
+          <h2 class="section-title reveal" id="ankaufTitle">Was wir kaufen</h2>
+          <p class="section-intro reveal">Wir kaufen Wohnimmobilien für den eigenen Bestand. Sie sind sich nicht sicher, ob Ihre Immobilie passt? Fragen Sie einfach an, wir geben Ihnen in jedem Fall eine ehrliche Antwort.</p>
+          <a href="#formular" class="btn btn--dark reveal">Immobilie prüfen lassen</a>
         </div>
-        <div class="showcase__content reveal">
-          <p class="section-label">Unser Anspruch</p>
-          <h2 class="section-title">Sorgfalt, die sich auszahlt</h2>
-          <p>
-            Jede Immobilie wird von uns persönlich geprüft – mit Blick fürs Detail
-            und Verständnis für ihren wahren Wert. Kein automatisiertes
-            Massengeschäft, sondern eine individuelle Einschätzung, die Ihrer
-            Immobilie gerecht wird.
+
+        <dl class="criteria__list reveal">
+          <div class="criteria__row">
+            <dt>Objektarten</dt>
+            <dd>Eigentumswohnungen, Mehrfamilienhäuser und weitere Wohnimmobilien</dd>
+          </div>
+          <div class="criteria__row">
+            <dt>Zustand</dt>
+            <dd>Modernisiert, gepflegt, renovierungs- oder sanierungsbedürftig</dd>
+          </div>
+          <div class="criteria__row">
+            <dt>Nutzung</dt>
+            <dd>Frei, selbst genutzt, teilweise oder vollständig vermietet, leerstehend</dd>
+          </div>
+          <div class="criteria__row">
+            <dt>Situation</dt>
+            <dd>Auch bei Erbschaft, Erbengemeinschaft, Sanierungsstau oder Zeitdruck</dd>
+          </div>
+          <div class="criteria__row">
+            <dt>Ihre Kosten</dt>
+            <dd>Keine. Die Anfrage und unsere Einschätzung sind kostenlos und unverbindlich.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section class="about" id="ueber-uns" aria-labelledby="ueberUnsTitle">
+      <div class="container about__grid">
+        <figure class="about__visual reveal">
+          <picture>
+            <source type="image/webp" srcset="images/aussenansicht-himmel-700.webp 700w, images/aussenansicht-himmel-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 540px">
+            <img src="images/aussenansicht-himmel.jpg" alt="Moderne Wohngebäudefassade von unten gegen den Himmel fotografiert" loading="lazy" decoding="async" width="1400" height="1050">
+          </picture>
+        </figure>
+
+        <div class="about__content">
+          <p class="section-label reveal">Wer wir sind</p>
+          <h2 class="section-title reveal" id="ueberUnsTitle">Familienunternehmen aus dem Schwabenländle</h2>
+          <p class="about__text reveal">
+            da Silva Invest ist ein junges Familienunternehmen in erster Generation.
+            Unsere schwäbisch-brasilianischen Wurzeln prägen, wie wir arbeiten:
+            bodenständig, direkt und mit einem offenen Blick für unterschiedliche
+            Perspektiven.
           </p>
+          <p class="about__text reveal">
+            Jede Immobilie prüfen wir persönlich, mit Blick fürs Detail und Verständnis
+            für ihren wahren Wert. Kein automatisiertes Massengeschäft, sondern eine
+            individuelle Einschätzung, die Ihnen und Ihrer Immobilie gerecht wird.
+          </p>
+
+          <div class="contact-person reveal">
+            <!-- TODO: Porträtfoto einfügen, z. B. <img src="images/daniela-da-silva.webp" alt="Daniela da Silva" width="160" height="160"> statt des Monogramms -->
+            <div class="contact-person__avatar" aria-hidden="true">DS</div>
+            <div>
+              <p class="contact-person__name">Daniela da Silva</p>
+              <p class="contact-person__role">Geschäftsführerin · Ihre persönliche Ansprechpartnerin</p>
+              <a class="contact-person__link" href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="faq">
-      <div class="container">
-        <p class="section-label reveal">Häufige Fragen</p>
-        <h2 class="section-title reveal">Gut zu wissen</h2>
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="section-label reveal">Häufige Fragen</p>
+          <h2 class="section-title reveal" id="faqTitle">Gut zu wissen</h2>
+          <p class="section-intro reveal">Ihre Frage ist nicht dabei? Schreiben Sie uns an <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>. Wir antworten persönlich.</p>
+        </div>
 
         <div class="faq__list">
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary>Bin ich nach meiner Anfrage zu etwas verpflichtet?</summary>
-            <p>
-              Nein. Ihre Anfrage ist kostenlos und unverbindlich. Eine
-              verbindliche Kaufentscheidung erfolgt erst, nachdem wir die
-              vollständigen Objektunterlagen geprüft und gegebenenfalls eine
-              Besichtigung durchgeführt haben.
-            </p>
+            <p>Nein. Ihre Anfrage ist kostenlos und unverbindlich. Verbindlich wird ein Verkauf erst mit dem notariellen Kaufvertrag – und nur, wenn Sie zustimmen.</p>
           </details>
 
-          <details class="faq__item reveal">
-            <summary>Muss meine Immobilie öffentlich inseriert werden?</summary>
-            <p>
-              Nein. Wir kaufen direkt und diskret – ganz ohne öffentliches
-              Inserat und ohne fremde Besichtigungen durch Interessenten.
-            </p>
-          </details>
-
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary>Wie schnell erhalte ich eine Rückmeldung?</summary>
-            <p>
-              In der Regel innerhalb weniger Tage. Nach Prüfung Ihrer Angaben
-              erhalten Sie eine erste, unverbindliche Kaufpreisindikation.
-            </p>
+            <p>Wir melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen. Eine erste, unverbindliche Kaufpreisindikation erhalten Sie in der Regel innerhalb weniger Tage.</p>
           </details>
 
-          <details class="faq__item reveal">
-            <summary>Welche Immobilien kauft da Silva Invest an?</summary>
-            <p>
-              Vor allem Eigentumswohnungen, Mehrfamilienhäuser und weitere
-              Wohnimmobilien – unabhängig von Zustand oder Nutzung.
-            </p>
+          <details class="faq__item">
+            <summary>Fällt eine Maklerprovision an?</summary>
+            <p>Nein. Wir kaufen selbst und direkt. Es gibt keinen Makler und damit keine Provision.</p>
           </details>
 
-          <details class="faq__item reveal">
+          <details class="faq__item">
+            <summary>Wie ermitteln Sie den Kaufpreis?</summary>
+            <p>Wir betrachten Lage, Zustand, Größe, Mieteinnahmen und das Potenzial der Immobilie und vergleichen mit aktuellen Marktdaten. Unser Angebot erklären wir Ihnen offen, damit Sie es nachvollziehen können.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Kaufen Sie auch vermietete Immobilien?</summary>
+            <p>Ja. Wir kaufen freie, selbst genutzte, teilweise oder vollständig vermietete sowie leerstehende Immobilien. Bestehende Mietverträge gehen nach § 566 BGB auf uns als Käufer über, für Ihre Mieter ändert sich am Vertrag nichts.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Muss ich vor dem Verkauf renovieren oder entrümpeln?</summary>
+            <p>Nein. Wir kaufen Immobilien in jedem Zustand – auch renovierungs- oder sanierungsbedürftig. Der Zustand fließt in unser Angebot ein, Sie müssen vorher nichts investieren.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Wir sind eine Erbengemeinschaft. Geht das trotzdem?</summary>
+            <p>Ja. Für den Verkauf müssen alle Erben zustimmen und gemeinsam den Kaufvertrag unterschreiben. Wir stimmen uns gern mit allen Beteiligten ab und nehmen uns Zeit für Ihre Fragen.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Welche Unterlagen brauchen Sie?</summary>
+            <p>Für die erste Einschätzung reichen die Angaben im Formular. Später helfen uns zum Beispiel Grundbuchauszug, Grundrisse, Energieausweis, bei Wohnungen die Teilungserklärung und Protokolle der Eigentümerversammlung sowie bei vermieteten Objekten eine Mieterliste. Fehlt etwas, unterstützen wir Sie bei der Beschaffung.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Wer trägt die Notarkosten?</summary>
+            <p>Beim Immobilienkauf trägt üblicherweise der Käufer die Kosten für Notar und Grundbuch. Die genaue Regelung steht transparent im Kaufvertragsentwurf, den Sie vorab in Ruhe prüfen.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Muss meine Immobilie öffentlich inseriert werden?</summary>
+            <p>Nein. Wir kaufen direkt und diskret – ganz ohne öffentliches Inserat und ohne fremde Besichtigungen durch Interessenten.</p>
+          </details>
+
+          <details class="faq__item">
             <summary>Was passiert mit meinen Daten?</summary>
-            <p>
-              Ihre Angaben werden ausschließlich zur Prüfung Ihrer Anfrage
-              verwendet. Wir setzen keine Cookies und kein Tracking ein.
-              Details finden Sie in unserer
-              <a href="datenschutz.html">Datenschutzerklärung</a>.
-            </p>
+            <p>Ihre Angaben verwenden wir ausschließlich zur Prüfung und Bearbeitung Ihrer Anfrage. Marketing-Cookies setzen wir nur mit Ihrer Einwilligung, die Sie jederzeit in den <a href="#CCM.openWidget">Cookie-Einstellungen</a> ändern können. Details finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- Formular -->
-    <section class="form-section" id="formular">
-      <div class="container">
-        <p class="section-label reveal">Jetzt unverbindlich anfragen</p>
-        <h2 class="section-title reveal">Was möchten Sie verkaufen?</h2>
-        <p class="form-section__subtitle reveal">Übermitteln Sie uns in wenigen Minuten die wichtigsten Eckdaten Ihrer Immobilie.</p>
+    <section class="form-section" id="formular" aria-labelledby="formTitle">
+      <div class="container form-layout">
+        <div class="form-aside">
+          <p class="section-label reveal">Jetzt unverbindlich anfragen</p>
+          <h2 class="section-title reveal" id="formTitle">Erzählen Sie uns von Ihrer Immobilie.</h2>
+          <p class="section-intro reveal">In rund drei Minuten übermitteln Sie uns die wichtigsten Eckdaten. Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.</p>
 
-        <div class="form-card reveal">
+          <ul class="form-aside__list reveal">
+            <li>Kostenlos und unverbindlich</li>
+            <li>Vertrauliche Behandlung Ihrer Angaben</li>
+            <li>Kein Inserat, keine fremden Besichtigungen</li>
+            <li>Persönliche Ansprechpartnerin statt Callcenter</li>
+          </ul>
+
+          <div class="form-aside__contact reveal">
+            <p>Lieber direkt schreiben?</p>
+            <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+          </div>
+        </div>
+
+        <div class="form-card">
           <div class="form-progress">
-            <div class="form-progress__track">
+            <div class="form-progress__track" aria-hidden="true">
               <div class="form-progress__fill" id="progressFill"></div>
             </div>
-            <p class="form-progress__label">Schritt <span id="stepCurrent">1</span> von <span id="stepTotal">6</span></p>
+            <p class="form-progress__label" aria-live="polite">Schritt <span id="stepCurrent">1</span> von <span id="stepTotal">6</span></p>
           </div>
 
           <form id="salesForm" novalidate>
 
             <!-- Schritt 1 – Objektart -->
             <fieldset class="form-step is-active" data-step="1">
-              <legend class="form-step__title">Um welche Art von Immobilie handelt es sich?</legend>
+              <legend class="form-step__title" tabindex="-1">Um welche Art von Immobilie handelt es sich?</legend>
               <div class="field-group" data-group="objektart">
-                <div class="choice-grid" role="radiogroup" aria-label="Objektart">
+                <div class="choice-grid" role="radiogroup" aria-label="Objektart" aria-describedby="error-objektart">
                   <label class="choice-card">
                     <input type="radio" name="objektart" value="Eigentumswohnung" required>
                     <span class="choice-card__label">Eigentumswohnung</span>
@@ -295,60 +526,61 @@
                     <span class="choice-card__label">Sonstige</span>
                   </label>
                 </div>
-                <p class="field-error" data-error-for="objektart"></p>
+                <p class="field-error" id="error-objektart" data-error-for="objektart"></p>
               </div>
             </fieldset>
 
             <!-- Schritt 2 – Lage -->
             <fieldset class="form-step" data-step="2">
-              <legend class="form-step__title">Wo befindet sich die Immobilie?</legend>
+              <legend class="form-step__title" tabindex="-1">Wo befindet sich die Immobilie?</legend>
               <div class="field-grid">
                 <div class="field" data-group="plz">
                   <label for="plz">Postleitzahl *</label>
-                  <input type="text" id="plz" name="plz" inputmode="numeric" maxlength="5" required>
-                  <p class="field-error" data-error-for="plz"></p>
+                  <input type="text" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="error-plz">
+                  <p class="field-error" id="error-plz" data-error-for="plz"></p>
                 </div>
                 <div class="field" data-group="ort">
                   <label for="ort">Ort *</label>
-                  <input type="text" id="ort" name="ort" required>
-                  <p class="field-error" data-error-for="ort"></p>
+                  <input type="text" id="ort" name="ort" autocomplete="address-level2" required aria-describedby="error-ort">
+                  <p class="field-error" id="error-ort" data-error-for="ort"></p>
                 </div>
                 <div class="field field--full" data-group="strasse">
-                  <label for="strasse">Straße und Hausnummer</label>
-                  <input type="text" id="strasse" name="strasse">
+                  <label for="strasse">Straße und Hausnummer <span class="optional">(optional)</span></label>
+                  <input type="text" id="strasse" name="strasse" autocomplete="street-address">
                 </div>
               </div>
             </fieldset>
 
             <!-- Schritt 3 – Eckdaten -->
             <fieldset class="form-step" data-step="3">
-              <legend class="form-step__title">Eckdaten der Immobilie</legend>
+              <legend class="form-step__title" tabindex="-1">Eckdaten der Immobilie</legend>
               <div class="field-grid">
                 <div class="field" data-group="wohnflaeche">
                   <label for="wohnflaeche">Wohnfläche (m²) *</label>
-                  <input type="number" id="wohnflaeche" name="wohnflaeche" min="1" required>
-                  <p class="field-error" data-error-for="wohnflaeche"></p>
+                  <input type="number" id="wohnflaeche" name="wohnflaeche" inputmode="numeric" min="1" required aria-describedby="error-wohnflaeche">
+                  <p class="field-error" id="error-wohnflaeche" data-error-for="wohnflaeche"></p>
                 </div>
                 <div class="field" data-group="einheiten" data-field="einheiten">
                   <label for="einheiten">Anzahl der Wohneinheiten *</label>
-                  <input type="number" id="einheiten" name="einheiten" min="1">
-                  <p class="field-error" data-error-for="einheiten"></p>
+                  <input type="number" id="einheiten" name="einheiten" inputmode="numeric" min="1" aria-describedby="error-einheiten">
+                  <p class="field-error" id="error-einheiten" data-error-for="einheiten"></p>
                 </div>
                 <div class="field" data-group="baujahr">
                   <label for="baujahr">Baujahr *</label>
-                  <input type="number" id="baujahr" name="baujahr" min="1800" max="2026" required>
-                  <p class="field-error" data-error-for="baujahr"></p>
+                  <input type="number" id="baujahr" name="baujahr" inputmode="numeric" min="1800" max="2030" required aria-describedby="hint-baujahr error-baujahr">
+                  <p class="field-hint" id="hint-baujahr">Ein ungefähres Jahr genügt.</p>
+                  <p class="field-error" id="error-baujahr" data-error-for="baujahr"></p>
                 </div>
               </div>
             </fieldset>
 
             <!-- Schritt 4 – Nutzung und Zustand -->
             <fieldset class="form-step" data-step="4">
-              <legend class="form-step__title">Nutzung und Zustand</legend>
+              <legend class="form-step__title" tabindex="-1">Nutzung und Zustand</legend>
 
-              <p class="field-group-label">Aktuelle Nutzung *</p>
+              <p class="field-group-label" id="label-nutzung">Aktuelle Nutzung *</p>
               <div class="field-group" data-group="nutzung">
-                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-label="Nutzung">
+                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-labelledby="label-nutzung" aria-describedby="error-nutzung">
                   <label class="choice-card" data-nutzung-option="frei">
                     <input type="radio" name="nutzung" value="frei" required>
                     <span class="choice-card__label">frei</span>
@@ -374,18 +606,18 @@
                     <span class="choice-card__label">leerstehend</span>
                   </label>
                 </div>
-                <p class="field-error" data-error-for="nutzung"></p>
+                <p class="field-error" id="error-nutzung" data-error-for="nutzung"></p>
               </div>
 
               <div class="field" data-group="kaltmiete" data-field="kaltmiete">
-                <label for="kaltmiete">Monatliche Kaltmiete (€) *</label>
-                <input type="number" id="kaltmiete" name="kaltmiete" min="0">
-                <p class="field-error" data-error-for="kaltmiete"></p>
+                <label for="kaltmiete">Monatliche Kaltmiete gesamt (€) *</label>
+                <input type="number" id="kaltmiete" name="kaltmiete" inputmode="numeric" min="0" aria-describedby="error-kaltmiete">
+                <p class="field-error" id="error-kaltmiete" data-error-for="kaltmiete"></p>
               </div>
 
-              <p class="field-group-label">Zustand *</p>
+              <p class="field-group-label" id="label-zustand">Zustand *</p>
               <div class="field-group" data-group="zustand">
-                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-label="Zustand">
+                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-labelledby="label-zustand" aria-describedby="error-zustand">
                   <label class="choice-card">
                     <input type="radio" name="zustand" value="modernisiert" required>
                     <span class="choice-card__label">modernisiert</span>
@@ -403,27 +635,27 @@
                     <span class="choice-card__label">sanierungsbedürftig</span>
                   </label>
                 </div>
-                <p class="field-error" data-error-for="zustand"></p>
+                <p class="field-error" id="error-zustand" data-error-for="zustand"></p>
               </div>
 
               <div class="field field--full" data-group="freitext">
-                <label for="freitext">Weitere Angaben</label>
-                <textarea id="freitext" name="freitext" rows="4" placeholder="Besonderheiten, Anmerkungen ..."></textarea>
+                <label for="freitext">Weitere Angaben <span class="optional">(optional)</span></label>
+                <textarea id="freitext" name="freitext" rows="4" placeholder="Besonderheiten, Anmerkungen …"></textarea>
               </div>
             </fieldset>
 
             <!-- Schritt 5 – Verkaufswunsch -->
             <fieldset class="form-step" data-step="5">
-              <legend class="form-step__title">Ihr Verkaufswunsch</legend>
+              <legend class="form-step__title" tabindex="-1">Ihr Verkaufswunsch</legend>
 
               <div class="field field--full" data-group="preisvorstellung">
-                <label for="preisvorstellung">Gewünschter Verkaufspreis (€)</label>
-                <input type="number" id="preisvorstellung" name="preisvorstellung" min="0" placeholder="optional">
+                <label for="preisvorstellung">Gewünschter Verkaufspreis (€) <span class="optional">(optional)</span></label>
+                <input type="number" id="preisvorstellung" name="preisvorstellung" inputmode="numeric" min="0">
               </div>
 
-              <p class="field-group-label">Gewünschter Zeitrahmen *</p>
+              <p class="field-group-label" id="label-zeitrahmen">Gewünschter Zeitrahmen *</p>
               <div class="field-group" data-group="zeitrahmen">
-                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-label="Zeitrahmen">
+                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-labelledby="label-zeitrahmen" aria-describedby="error-zeitrahmen">
                   <label class="choice-card">
                     <input type="radio" name="zeitrahmen" value="möglichst schnell" required>
                     <span class="choice-card__label">möglichst schnell</span>
@@ -441,40 +673,40 @@
                     <span class="choice-card__label">zunächst unverbindlich informieren</span>
                   </label>
                 </div>
-                <p class="field-error" data-error-for="zeitrahmen"></p>
+                <p class="field-error" id="error-zeitrahmen" data-error-for="zeitrahmen"></p>
               </div>
             </fieldset>
 
             <!-- Schritt 6 – Kontaktdaten -->
             <fieldset class="form-step" data-step="6">
-              <legend class="form-step__title">Ihre Kontaktdaten</legend>
+              <legend class="form-step__title" tabindex="-1">Wie erreichen wir Sie?</legend>
 
               <div class="field-grid">
                 <div class="field" data-group="vorname">
                   <label for="vorname">Vorname *</label>
-                  <input type="text" id="vorname" name="vorname" autocomplete="given-name" required>
-                  <p class="field-error" data-error-for="vorname"></p>
+                  <input type="text" id="vorname" name="vorname" autocomplete="given-name" required aria-describedby="error-vorname">
+                  <p class="field-error" id="error-vorname" data-error-for="vorname"></p>
                 </div>
                 <div class="field" data-group="nachname">
                   <label for="nachname">Nachname *</label>
-                  <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
-                  <p class="field-error" data-error-for="nachname"></p>
+                  <input type="text" id="nachname" name="nachname" autocomplete="family-name" required aria-describedby="error-nachname">
+                  <p class="field-error" id="error-nachname" data-error-for="nachname"></p>
                 </div>
                 <div class="field" data-group="email">
                   <label for="email">E-Mail *</label>
-                  <input type="email" id="email" name="email" autocomplete="email" required>
-                  <p class="field-error" data-error-for="email"></p>
+                  <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="error-email">
+                  <p class="field-error" id="error-email" data-error-for="email"></p>
                 </div>
                 <div class="field" data-group="telefon">
                   <label for="telefon">Telefonnummer *</label>
-                  <input type="tel" id="telefon" name="telefon" autocomplete="tel" required>
-                  <p class="field-error" data-error-for="telefon"></p>
+                  <input type="tel" id="telefon" name="telefon" autocomplete="tel" required aria-describedby="error-telefon">
+                  <p class="field-error" id="error-telefon" data-error-for="telefon"></p>
                 </div>
               </div>
 
-              <p class="field-group-label">Bevorzugte Kontaktart *</p>
+              <p class="field-group-label" id="label-kontaktart">Bevorzugte Kontaktart *</p>
               <div class="field-group" data-group="kontaktart">
-                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-label="Bevorzugte Kontaktart">
+                <div class="choice-grid choice-grid--compact" role="radiogroup" aria-labelledby="label-kontaktart" aria-describedby="error-kontaktart">
                   <label class="choice-card">
                     <input type="radio" name="kontaktart" value="E-Mail" required>
                     <span class="choice-card__label">E-Mail</span>
@@ -484,67 +716,95 @@
                     <span class="choice-card__label">Telefon</span>
                   </label>
                 </div>
-                <p class="field-error" data-error-for="kontaktart"></p>
+                <p class="field-error" id="error-kontaktart" data-error-for="kontaktart"></p>
               </div>
 
               <div class="field-group" data-group="dokumente">
-                <label for="dokumente" class="field-group-label">Dokumente hochladen (optional)</label>
-                <input type="file" id="dokumente" name="dokumente" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple>
-                <p class="field-hint">Z. B. Grundriss, Fotos oder Exposé. Max. 3 Dateien, je max. 5 MB (PDF, JPG, PNG, DOC, DOCX).</p>
-                <p class="field-error" data-error-for="dokumente"></p>
+                <label for="dokumente" class="field-group-label">Dokumente hochladen <span class="optional">(optional)</span></label>
+                <input type="file" id="dokumente" name="dokumente" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple aria-describedby="hint-dokumente error-dokumente">
+                <p class="field-hint" id="hint-dokumente">Z. B. Grundriss, Fotos oder Exposé. Max. 3 Dateien, je max. 5 MB (PDF, JPG, PNG, DOC, DOCX).</p>
+                <p class="field-error" id="error-dokumente" data-error-for="dokumente"></p>
               </div>
 
               <div class="field-group" data-group="datenschutz">
                 <label class="checkbox-field">
-                  <input type="checkbox" id="datenschutz" name="datenschutz" required>
-                  <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. *</span>
+                  <input type="checkbox" id="datenschutz" name="datenschutz" required aria-describedby="error-datenschutz">
+                  <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu. *</span>
                 </label>
-                <p class="field-error" data-error-for="datenschutz"></p>
+                <p class="field-error" id="error-datenschutz" data-error-for="datenschutz"></p>
               </div>
             </fieldset>
 
             <div class="form-nav">
               <button type="button" class="btn btn--ghost-dark" id="btnBack" hidden>Zurück</button>
               <button type="button" class="btn btn--primary" id="btnNext">Weiter</button>
-              <button type="submit" class="btn btn--primary" id="btnSubmit" hidden>Anfrage absenden</button>
+              <button type="submit" class="btn btn--primary" id="btnSubmit" hidden>Kostenlos anfragen</button>
             </div>
-            <p class="field-error" id="submitError" role="alert"></p>
+            <p class="form-reassure">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Verschlüsselte Übertragung · kostenlos &amp; unverbindlich
+            </p>
+            <p class="field-error field-error--submit" id="submitError" role="alert"></p>
           </form>
 
           <div class="form-success" id="formSuccess" hidden tabindex="-1">
             <div class="form-success__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12.5 9.5 17 19 7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></svg>
             </div>
             <h3>Vielen Dank für Ihre Anfrage.</h3>
-            <p>Wir prüfen Ihre Angaben und melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+            <p>Wir prüfen Ihre Angaben und melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.</p>
             <p class="form-success__id">Ihre Anfragen-ID: <strong id="successAnfrageId"></strong></p>
-            <p class="form-success__note">Eine verbindliche Kaufentscheidung erfolgt erst nach Prüfung der vollständigen Objektunterlagen und gegebenenfalls einer Besichtigung.</p>
+            <p class="form-success__note">Ihre Anfrage ist unverbindlich. Ein verbindliches Kaufangebot erhalten Sie erst nach Prüfung der Unterlagen und gegebenenfalls einer Besichtigung.</p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Abschluss-CTA -->
+    <section class="final-cta" aria-labelledby="finalTitle">
+      <div class="container final-cta__inner">
+        <h2 id="finalTitle" class="reveal">Erfahren Sie, was wir Ihnen für Ihre Immobilie bieten.</h2>
+        <p class="reveal">Kostenlos und unverbindlich · Keine Provision · Persönliche Rückmeldung in 24 Stunden</p>
+        <a href="#formular" class="btn btn--primary btn--lg reveal">Immobilie anbieten</a>
+      </div>
+    </section>
   </main>
+
+  <!-- Mobile Sticky-CTA -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <a href="#formular" class="btn btn--primary" tabindex="-1">Kostenlos Angebot anfragen</a>
+  </div>
 
   <!-- Footer -->
   <footer class="footer" id="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#top" class="logo logo--footer">da Silva <span>Invest</span></a>
-        <p>Immobilieninvestment neu gedacht – direkt, diskret, digital.</p>
+        <p>Direktankauf von Wohnimmobilien – direkt, diskret, persönlich.</p>
       </div>
 
-      <nav class="footer__nav">
+      <div class="footer__col">
+        <p class="footer__heading">Kontakt</p>
+        <address>
+          m² GmbH · da Silva Invest<br>
+          Herrenberger Str. 18<br>
+          71032 Böblingen<br>
+          <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+        </address>
+      </div>
+
+      <nav class="footer__col" aria-label="Seitennavigation">
+        <p class="footer__heading">Seite</p>
         <a href="#vorteile">Vorteile</a>
         <a href="#ablauf">Ablauf</a>
+        <a href="#ankauf">Was wir kaufen</a>
+        <a href="#faq">FAQ</a>
         <a href="kontakt.html">Kontakt</a>
-        <a href="#top">Nach oben</a>
       </nav>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span id="year"></span> da Silva Invest. Alle Rechte vorbehalten.</p>
-      <nav class="footer__legal">
+      <p>&copy; <span id="year">2026</span> da Silva Invest. Alle Rechte vorbehalten.</p>
+      <nav class="footer__legal" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="#CCM.openWidget">Cookie-Einstellungen</a>
@@ -552,7 +812,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 
   <!-- Vercel Web Analytics (cookie-frei, keine Einwilligung nötig) -->
   <script>

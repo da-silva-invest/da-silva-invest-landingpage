@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <!-- CCM19 Cookie Consent Manager -->
   <script src="https://cloud.ccm19.de/app.js?apiKey=8b0200b0e432a2e7ae3414365163ede1a5341ae57d2fa5db&domain=6a762d15e3aa1cc54b0e84f2&lang=de_DE" referrerpolicy="origin"></script>
 
   <title>Kontakt – da Silva Invest</title>
-  <meta name="description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns in der Regel innerhalb von 24 Stunden persönlich bei Ihnen.">
+  <meta name="description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.">
   <link rel="canonical" href="https://www.da-silva-invest.de/kontakt.html">
   <meta name="theme-color" content="#0e1116">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1116'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='58' font-weight='800' fill='%23b08d57' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
@@ -18,7 +19,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="da Silva Invest">
   <meta property="og:title" content="Kontakt – da Silva Invest">
-  <meta property="og:description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns in der Regel innerhalb von 24 Stunden persönlich bei Ihnen.">
+  <meta property="og:description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.">
   <meta property="og:url" content="https://www.da-silva-invest.de/kontakt.html">
   <meta property="og:image" content="https://www.da-silva-invest.de/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,28 +27,30 @@
   <meta property="og:image:alt" content="da Silva Invest – moderne Immobilienfassade">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kontakt – da Silva Invest">
-  <meta name="twitter:description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns in der Regel innerhalb von 24 Stunden persönlich bei Ihnen.">
+  <meta name="twitter:description" content="Kontaktieren Sie da Silva Invest per E-Mail – wir melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.">
   <meta name="twitter:image" content="https://www.da-silva-invest.de/images/og-image.jpg">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <a href="#top" class="skip-link">Zum Inhalt springen</a>
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
 
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo">da Silva <span>Invest</span></a>
+      <a href="index.html" class="logo" aria-label="da Silva Invest – zur Startseite">da Silva <span>Invest</span></a>
 
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
         <a href="index.html#vorteile" class="nav__link">Vorteile</a>
         <a href="index.html#ablauf" class="nav__link">Ablauf</a>
-        <a href="kontakt.html" class="nav__link">Kontakt</a>
-        <a href="index.html#formular" class="btn btn--small">Immobilie anbieten</a>
+        <a href="index.html#ankauf" class="nav__link">Was wir kaufen</a>
+        <a href="index.html#ueber-uns" class="nav__link">Über uns</a>
+        <a href="index.html#faq" class="nav__link">FAQ</a>
+        <a href="index.html#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
         <span></span>
         <span></span>
         <span></span>
@@ -55,40 +58,51 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
     <section class="legal-page-header">
       <div class="container">
         <p class="eyebrow">Kontakt</p>
-        <h1>Wir sind für Sie da</h1>
+        <h1>Wir sind persönlich für Sie da</h1>
       </div>
     </section>
 
     <section class="legal">
       <div class="container">
-        <div class="legal__content" style="text-align: center;">
+        <div class="legal__content contact-page">
+          <div class="contact-person contact-person--page">
+            <!-- TODO: Porträtfoto einfügen (siehe index.html) -->
+            <div class="contact-person__avatar" aria-hidden="true">DS</div>
+            <div>
+              <p class="contact-person__name">Daniela da Silva</p>
+              <p class="contact-person__role">Geschäftsführerin · Ihre persönliche Ansprechpartnerin</p>
+            </div>
+          </div>
 
-          <h2 style="margin-top: 0;">Schreiben Sie uns</h2>
+          <h2>Schreiben Sie uns</h2>
           <p>
-            Der schnellste Weg zu uns ist eine E-Mail. Wir lesen jede Anfrage
-            persönlich und melden uns in der Regel innerhalb von 24 Stunden
-            bei Ihnen zurück.
+            Der schnellste Weg zu uns ist eine E-Mail. Wir lesen jede Nachricht
+            persönlich und melden uns innerhalb von 24 Stunden (werktags) bei Ihnen.
           </p>
-          <p style="margin: 28px 0;">
+          <p class="contact-page__actions">
             <a href="mailto:info@da-silva-invest.de" class="btn btn--primary">info@da-silva-invest.de</a>
           </p>
 
-          <hr style="border: none; border-top: 1px solid var(--color-border); margin: 40px 0;">
+          <h2>Anschrift</h2>
+          <address>
+            m² GmbH · da Silva Invest<br>
+            Herrenberger Str. 18<br>
+            71032 Böblingen
+          </address>
 
           <h2>Sie möchten eine Immobilie anbieten?</h2>
           <p>
-            Für Verkaufsanfragen nutzen Sie am besten direkt unser Formular –
-            so haben wir von Anfang an alle wichtigen Angaben zu Ihrer
-            Immobilie.
+            Nutzen Sie am besten direkt unser Anfrageformular. So haben wir von
+            Anfang an alle wichtigen Angaben zu Ihrer Immobilie und können Ihnen
+            schneller eine erste Einschätzung geben.
           </p>
-          <p style="margin: 28px 0 0;">
-            <a href="index.html#formular" class="btn btn--ghost-dark">Zum Formular</a>
+          <p class="contact-page__actions">
+            <a href="index.html#formular" class="btn btn--dark">Zum Anfrageformular</a>
           </p>
-
         </div>
       </div>
     </section>
@@ -99,18 +113,31 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="index.html" class="logo logo--footer">da Silva <span>Invest</span></a>
-        <p>Immobilieninvestment neu gedacht – direkt, diskret, digital.</p>
+        <p>Direktankauf von Wohnimmobilien – direkt, diskret, persönlich.</p>
       </div>
 
-      <nav class="footer__nav">
+      <div class="footer__col">
+        <p class="footer__heading">Kontakt</p>
+        <address>
+          m² GmbH · da Silva Invest<br>
+          Herrenberger Str. 18<br>
+          71032 Böblingen<br>
+          <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+        </address>
+      </div>
+
+      <nav class="footer__col" aria-label="Seitennavigation">
+        <p class="footer__heading">Seite</p>
         <a href="index.html#vorteile">Vorteile</a>
         <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#ankauf">Was wir kaufen</a>
+        <a href="index.html#faq">FAQ</a>
         <a href="kontakt.html">Kontakt</a>
       </nav>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span id="year"></span> da Silva Invest. Alle Rechte vorbehalten.</p>
-      <nav class="footer__legal">
+      <p>&copy; <span id="year">2026</span> da Silva Invest. Alle Rechte vorbehalten.</p>
+      <nav class="footer__legal" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="#CCM.openWidget">Cookie-Einstellungen</a>
@@ -118,7 +145,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 
   <!-- Vercel Web Analytics (cookie-frei, keine Einwilligung nötig) -->
   <script>

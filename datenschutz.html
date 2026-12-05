@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <!-- CCM19 Cookie Consent Manager -->
   <script src="https://cloud.ccm19.de/app.js?apiKey=8b0200b0e432a2e7ae3414365163ede1a5341ae57d2fa5db&domain=6a762d15e3aa1cc54b0e84f2&lang=de_DE" referrerpolicy="origin"></script>
@@ -17,21 +18,23 @@
 </head>
 <body>
 
-  <a href="#top" class="skip-link">Zum Inhalt springen</a>
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
 
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo">da Silva <span>Invest</span></a>
+      <a href="index.html" class="logo" aria-label="da Silva Invest – zur Startseite">da Silva <span>Invest</span></a>
 
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
         <a href="index.html#vorteile" class="nav__link">Vorteile</a>
         <a href="index.html#ablauf" class="nav__link">Ablauf</a>
-        <a href="kontakt.html" class="nav__link">Kontakt</a>
-        <a href="index.html#formular" class="btn btn--small">Immobilie anbieten</a>
+        <a href="index.html#ankauf" class="nav__link">Was wir kaufen</a>
+        <a href="index.html#ueber-uns" class="nav__link">Über uns</a>
+        <a href="index.html#faq" class="nav__link">FAQ</a>
+        <a href="index.html#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
         <span></span>
         <span></span>
         <span></span>
@@ -39,7 +42,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
     <section class="legal-page-header">
       <div class="container">
         <p class="eyebrow">Rechtliches</p>
@@ -250,19 +253,31 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="index.html" class="logo logo--footer">da Silva <span>Invest</span></a>
-        <p>Immobilieninvestment neu gedacht – direkt, diskret, digital.</p>
+        <p>Direktankauf von Wohnimmobilien – direkt, diskret, persönlich.</p>
       </div>
 
-      <nav class="footer__nav">
+      <div class="footer__col">
+        <p class="footer__heading">Kontakt</p>
+        <address>
+          m² GmbH · da Silva Invest<br>
+          Herrenberger Str. 18<br>
+          71032 Böblingen<br>
+          <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+        </address>
+      </div>
+
+      <nav class="footer__col" aria-label="Seitennavigation">
+        <p class="footer__heading">Seite</p>
         <a href="index.html#vorteile">Vorteile</a>
         <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#ankauf">Was wir kaufen</a>
+        <a href="index.html#faq">FAQ</a>
         <a href="kontakt.html">Kontakt</a>
-        <a href="#top">Nach oben</a>
       </nav>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span id="year"></span> da Silva Invest. Alle Rechte vorbehalten.</p>
-      <nav class="footer__legal">
+      <p>&copy; <span id="year">2026</span> da Silva Invest. Alle Rechte vorbehalten.</p>
+      <nav class="footer__legal" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="#CCM.openWidget">Cookie-Einstellungen</a>
@@ -270,7 +285,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 
   <!-- Vercel Web Analytics (cookie-frei, keine Einwilligung nötig) -->
   <script>

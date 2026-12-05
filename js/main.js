@@ -4,34 +4,51 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('nav');
   const navLinks = nav.querySelectorAll('a');
   const yearEl = document.getElementById('year');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
 
   // Footer year
-  yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Header background on scroll
   const toggleHeaderStyle = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 20);
   };
   toggleHeaderStyle();
-  window.addEventListener('scroll', toggleHeaderStyle);
+  window.addEventListener('scroll', toggleHeaderStyle, { passive: true });
 
   // Mobile nav toggle
   const closeNav = () => {
     nav.classList.remove('is-open');
     navToggle.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Menü öffnen');
+    document.body.classList.remove('nav-open');
   };
 
   navToggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('is-open');
     navToggle.classList.toggle('is-open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+    document.body.classList.toggle('nav-open', isOpen);
   });
 
   navLinks.forEach((link) => link.addEventListener('click', closeNav));
 
+  // Menü mit Escape schließen
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      closeNav();
+      navToggle.focus();
+    }
+  });
+
   // Scroll reveal animation
   const revealEls = document.querySelectorAll('.reveal');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -41,9 +58,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
-  revealEls.forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => {
+    if (!el.classList.contains('is-visible')) observer.observe(el);
+  });
+
+  // Mobile Sticky-CTA: erscheint nach dem Hero, verschwindet beim Formular
+  const stickyCta = document.getElementById('stickyCta');
+  const heroEl = document.querySelector('.hero');
+  const formSectionEl = document.getElementById('formular');
+  if (stickyCta && heroEl && formSectionEl) {
+    const visibility = { hero: true, form: false };
+    const stickyLink = stickyCta.querySelector('a');
+    const updateSticky = () => {
+      const show = !visibility.hero && !visibility.form;
+      stickyCta.classList.toggle('is-visible', show);
+      stickyCta.setAttribute('aria-hidden', String(!show));
+      stickyLink.tabIndex = show ? 0 : -1;
+    };
+    const stickyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === heroEl) visibility.hero = entry.isIntersecting;
+        if (entry.target === formSectionEl) visibility.form = entry.isIntersecting;
+      });
+      updateSticky();
+    });
+    stickyObserver.observe(heroEl);
+    stickyObserver.observe(formSectionEl);
+  }
 
   // ---------- Mehrstufiges Formular ----------
   const form = document.getElementById('salesForm');
@@ -143,12 +186,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = form.querySelector(`[data-group="${name}"]`);
     const errorEl = form.querySelector(`[data-error-for="${name}"]`);
     if (errorEl) errorEl.textContent = message || '';
-    if (container) container.classList.toggle('has-error', Boolean(message));
+    if (container) {
+      container.classList.toggle('has-error', Boolean(message));
+      container.querySelectorAll('input, textarea').forEach((input) => {
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      });
+    }
   };
 
   const clearStepErrors = (stepEl) => {
     stepEl.querySelectorAll('[data-error-for]').forEach((el) => { el.textContent = ''; });
     stepEl.querySelectorAll('[data-group]').forEach((el) => el.classList.remove('has-error'));
+    stepEl.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
   };
 
   const isFilled = (input) => Boolean(input.value && input.value.trim());
@@ -249,8 +299,12 @@ document.addEventListener('DOMContentLoaded', () => {
         valid = false;
       }
       const baujahr = document.getElementById('baujahr');
+      const baujahrWert = Number(baujahr.value);
       if (!isFilled(baujahr)) {
-        setError('baujahr', 'Bitte geben Sie das Baujahr an.');
+        setError('baujahr', 'Bitte geben Sie das (ungefähre) Baujahr an.');
+        valid = false;
+      } else if (baujahrWert < 1800 || baujahrWert > new Date().getFullYear() + 3) {
+        setError('baujahr', 'Bitte geben Sie ein gültiges Baujahr an, z. B. 1975.');
         valid = false;
       }
       return valid;
@@ -295,7 +349,13 @@ document.addEventListener('DOMContentLoaded', () => {
         valid = false;
       }
 
-      if (!isFilled(telefon)) { setError('telefon', 'Bitte geben Sie Ihre Telefonnummer ein.'); valid = false; }
+      if (!isFilled(telefon)) {
+        setError('telefon', 'Bitte geben Sie Ihre Telefonnummer ein.');
+        valid = false;
+      } else if (telefon.value.replace(/\D/g, '').length < 6) {
+        setError('telefon', 'Bitte geben Sie eine gültige Telefonnummer ein.');
+        valid = false;
+      }
 
       if (!form.querySelector('input[name="kontaktart"]:checked')) {
         setError('kontaktart', 'Bitte wählen Sie eine bevorzugte Kontaktart aus.');
@@ -322,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (target) target.focus();
   };
 
-  const goToStep = (n, { scroll = true } = {}) => {
+  const goToStep = (n, { scroll = true, focus = true } = {}) => {
     steps.forEach((stepEl) => {
       stepEl.classList.toggle('is-active', Number(stepEl.dataset.step) === n);
     });
@@ -332,8 +392,26 @@ document.addEventListener('DOMContentLoaded', () => {
     btnBack.hidden = n === 1;
     btnNext.hidden = n === totalSteps;
     btnSubmit.hidden = n !== totalSteps;
-    if (scroll) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) formCard.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+    // Fokus auf die Überschrift des neuen Schritts (für Tastatur & Screenreader)
+    if (focus) {
+      const legend = steps[n - 1].querySelector('.form-step__title');
+      if (legend) legend.focus({ preventScroll: true });
+    }
   };
+
+  // Schnellstart aus dem Hero: Objektart vorauswählen und zu Schritt 2 springen
+  document.querySelectorAll('[data-preselect]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      const radio = form.querySelector(`input[name="objektart"][value="${trigger.dataset.preselect}"]`);
+      if (!radio) return;
+      event.preventDefault();
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      clearStepErrors(steps[0]);
+      goToStep(2);
+    });
+  });
 
   const validateCurrentStep = () => {
     const stepEl = steps[currentStep - 1];
@@ -407,8 +485,8 @@ document.addEventListener('DOMContentLoaded', () => {
         form.hidden = true;
         progressWrap.hidden = true;
         formSuccess.hidden = false;
-        formSuccess.focus();
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        formSuccess.focus({ preventScroll: true });
+        formSuccess.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
 
         // Meta Pixel: Lead-Event nur, wenn Einwilligung erteilt wurde
         // (dann existiert window.fbq, von CCM19 nach Zustimmung geladen)
@@ -427,5 +505,5 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
 
-  goToStep(1, { scroll: false });
+  goToStep(1, { scroll: false, focus: false });
 });
