@@ -1,0 +1,41 @@
+# Wöchentlicher Search-Console-Bericht mit Handlungsempfehlungen. Kostenlos (GitHub-Actions-Freikontingent,
+# ca. 1 Minute pro Lauf), keine KI, keine Datenbank. Der Bericht erscheint als GitHub-Issue; GitHub schickt
+# dazu automatisch eine E-Mail. Rohdaten werden nicht ins Repo geschrieben.
+#
+# Voraussetzung (einmalig): Repository-Secret GSC_SA_KEY = kompletter Inhalt der Dienstkonto-JSON-Datei.
+name: Search-Console-Wochenbericht
+
+permissions:
+  contents: read
+  issues: write
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # montags 06:23 UTC (07:23 MEZ)
+  workflow_dispatch:
+
+jobs:
+  bericht:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet google-auth requests
+      - name: Daten holen und auswerten
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: |
+          set -e
+          umask 077
+          printf '%s' "$GSC_SA_KEY" > "$RUNNER_TEMP/gsc.json"
+          export GSC_KEY_FILE="$RUNNER_TEMP/gsc.json"
+          python3 tools/gsc-fetch.py --tage 28 --report > bericht.md
+          rm -f "$RUNNER_TEMP/gsc.json"
+          cat bericht.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Bericht als Issue veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "SEO-Wochenbericht $(date +%Y-%m-%d)" --body-file bericht.md
