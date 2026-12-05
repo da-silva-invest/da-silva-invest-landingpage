@@ -388,6 +388,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     currentStep = n;
     stepCurrentEl.textContent = n;
+    const stepNameEl = document.getElementById('stepName');
+    if (stepNameEl) stepNameEl.textContent = steps[n - 1].dataset.name ? ` · ${steps[n - 1].dataset.name}` : '';
     progressFill.style.width = `${(n / totalSteps) * 100}%`;
     btnBack.hidden = n === 1;
     btnNext.hidden = n === totalSteps;

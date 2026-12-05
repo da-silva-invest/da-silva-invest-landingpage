@@ -87,6 +87,8 @@
         <a href="#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
       </nav>
 
+      <a href="#formular" class="btn btn--primary btn--small header__cta">Anbieten</a>
+
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
         <span></span>
         <span></span>
@@ -108,11 +110,11 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <p class="eyebrow">Direktankauf · Familienunternehmen aus Böblingen</p>
-          <h1 class="hero__title">Wir kaufen Ihre Immobilie.<br><span>Direkt, diskret, ohne Makler.</span></h1>
+          <h1 class="hero__title">Ihre Immobilie verdient <span>mehr als eine Anzeige.</span></h1>
           <p class="hero__text">
-            Ihre Immobilie verdient mehr als eine Anzeige. Wir kaufen Eigentumswohnungen
-            und Mehrfamilienhäuser direkt vom Eigentümer – in jedem Zustand, auch vermietet.
-            Ohne Provision, ohne öffentliches Inserat, ohne Besichtigungstourismus.
+            Wir kaufen Eigentumswohnungen und Mehrfamilienhäuser direkt vom Eigentümer –
+            in jedem Zustand, auch vermietet. Ohne Makler, ohne Provision, ohne öffentliches
+            Inserat und ohne Besichtigungstourismus.
           </p>
           <div class="hero__actions">
             <a href="#formular" class="btn btn--primary btn--lg">Kostenlos Angebot anfragen</a>
@@ -503,13 +505,13 @@
             <div class="form-progress__track" aria-hidden="true">
               <div class="form-progress__fill" id="progressFill"></div>
             </div>
-            <p class="form-progress__label" aria-live="polite">Schritt <span id="stepCurrent">1</span> von <span id="stepTotal">6</span></p>
+            <p class="form-progress__label" aria-live="polite">Schritt <span id="stepCurrent">1</span> von <span id="stepTotal">6</span><span class="form-progress__name" id="stepName"></span></p>
           </div>
 
           <form id="salesForm" novalidate>
 
             <!-- Schritt 1 – Objektart -->
-            <fieldset class="form-step is-active" data-step="1">
+            <fieldset class="form-step is-active" data-step="1" data-name="Objektart">
               <legend class="form-step__title" tabindex="-1">Um welche Art von Immobilie handelt es sich?</legend>
               <div class="field-group" data-group="objektart">
                 <div class="choice-grid" role="radiogroup" aria-label="Objektart" aria-describedby="error-objektart">
@@ -531,7 +533,7 @@
             </fieldset>
 
             <!-- Schritt 2 – Lage -->
-            <fieldset class="form-step" data-step="2">
+            <fieldset class="form-step" data-step="2" data-name="Lage">
               <legend class="form-step__title" tabindex="-1">Wo befindet sich die Immobilie?</legend>
               <div class="field-grid">
                 <div class="field" data-group="plz">
@@ -552,7 +554,7 @@
             </fieldset>
 
             <!-- Schritt 3 – Eckdaten -->
-            <fieldset class="form-step" data-step="3">
+            <fieldset class="form-step" data-step="3" data-name="Eckdaten">
               <legend class="form-step__title" tabindex="-1">Eckdaten der Immobilie</legend>
               <div class="field-grid">
                 <div class="field" data-group="wohnflaeche">
@@ -575,7 +577,7 @@
             </fieldset>
 
             <!-- Schritt 4 – Nutzung und Zustand -->
-            <fieldset class="form-step" data-step="4">
+            <fieldset class="form-step" data-step="4" data-name="Nutzung &amp; Zustand">
               <legend class="form-step__title" tabindex="-1">Nutzung und Zustand</legend>
 
               <p class="field-group-label" id="label-nutzung">Aktuelle Nutzung *</p>
@@ -645,7 +647,7 @@
             </fieldset>
 
             <!-- Schritt 5 – Verkaufswunsch -->
-            <fieldset class="form-step" data-step="5">
+            <fieldset class="form-step" data-step="5" data-name="Verkaufswunsch">
               <legend class="form-step__title" tabindex="-1">Ihr Verkaufswunsch</legend>
 
               <div class="field field--full" data-group="preisvorstellung">
@@ -678,7 +680,7 @@
             </fieldset>
 
             <!-- Schritt 6 – Kontaktdaten -->
-            <fieldset class="form-step" data-step="6">
+            <fieldset class="form-step" data-step="6" data-name="Kontakt">
               <legend class="form-step__title" tabindex="-1">Wie erreichen wir Sie?</legend>
 
               <div class="field-grid">
