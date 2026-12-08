@@ -146,6 +146,8 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
         text = page.locator("#calcResult").inner_text()
         for expected in ("54.000", "22,2", "4,50"):
             assert expected in text, f"Rechner ({miete}/{preis}): {expected} fehlt in {text!r}"
+    wort = page.locator("#factorCalc").get_attribute("data-objekt") or "Ihr Haus"
+    assert f"Wie wir {wort} einschätzen" in page.locator("#calcResult").inner_text().replace("\n", " "), f"Rechner-Hinweis nennt nicht „{wort}“"
     # Nach dem Ergebnis führt ein CTA zum Formular: Herkunft für die Attribution, Objektart vorausgewählt
     slug = path.strip("/").removesuffix("/index.html")
     cta = page.locator("#calcResult .calc__cta a")
@@ -210,6 +212,10 @@ def main():
             print("✓ Rechner-Test Stuttgart bestanden")
             check_guide_preselect(browser, base, "/vermietete-eigentumswohnung-verkaufen/index.html", "Eigentumswohnung")
             check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen/index.html", "Mehrfamilienhaus")
+            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen-reutlingen", "index.html")):
+                check_calculator(browser, base, "/mehrfamilienhaus-verkaufen-reutlingen/index.html", "Mehrfamilienhaus")
+                check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen-reutlingen/index.html", "Mehrfamilienhaus")
+                print("✓ Rechner- und Vorauswahl-Test Reutlingen bestanden")
             for path in ("/mehrfamilienhaus-verkaufen-boeblingen/index.html", "/immobilienankauf-stuttgart/index.html",
                          "/geerbte-immobilie-verkaufen/index.html", "/sanierungsbeduerftige-immobilie-verkaufen/index.html"):
                 check_no_preselect(browser, base, path)

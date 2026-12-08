@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '<div><dt>Bruttoanfangsrendite</dt><dd>' + dec2.format(rendite) + '&nbsp;%</dd></div>' +
       '</dl>' +
       '<p class="calc__note">Der Faktor allein sagt noch nichts über einen angemessenen Preis aus. ' +
-      'Lage, Zustand und Mietpotenzial entscheiden. Wie wir Ihr Haus einschätzen, sagen wir Ihnen persönlich.</p>' +
+      'Lage, Zustand und Mietpotenzial entscheiden. Wie wir ' + objekt + ' einschätzen, sagen wir Ihnen persönlich.</p>' +
       '<p class="calc__cta"><a class="btn btn--primary" href="' + ctaHref + '">Kostenlose Ersteinschätzung anfragen</a></p>';
   };
 
