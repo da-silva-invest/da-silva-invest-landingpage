@@ -56,14 +56,6 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Kaufen Sie auch kleine Häuser mit zwei oder drei Wohnungen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ja. Wir haben keine Mindestgröße und kaufen auch Zwei- und Dreifamilienhäuser sowie einzelne Eigentumswohnungen."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Kaufen Sie auch einzelne Eigentumswohnungen in Böblingen und Sindelfingen?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -84,22 +76,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ja. Für den Verkauf müssen alle Erben zustimmen und gemeinsam den Kaufvertrag unterschreiben. Wir stimmen uns gern mit allen Beteiligten ab und nehmen uns Zeit für Ihre Fragen."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Müssen meine Mieter etwas befürchten?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Die Mietverträge gehen beim Verkauf unverändert auf den Käufer über. Der Verkauf selbst ist kein Kündigungsgrund."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Fällt eine Maklerprovision an?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nein. Beim Direktankauf durch uns gibt es keinen Makler und keine Maklerprovision."
       }
     },
     {
@@ -153,9 +129,9 @@
       <a href="/" class="logo" aria-label="da Silva Invest – zur Startseite">da Silva <span>Invest</span></a>
 
       <nav class="nav" id="nav" aria-label="Hauptnavigation">
-        <a href="/#vorteile" class="nav__link">Vorteile</a>
         <a href="/#ablauf" class="nav__link">Ablauf</a>
         <a href="/#ankauf" class="nav__link">Was wir kaufen</a>
+        <a href="/rechner/" class="nav__link">Rechner</a>
         <a href="/#ueber-uns" class="nav__link">Über uns</a>
         <a href="/#faq" class="nav__link">FAQ</a>
         <a href="/?quelle=mehrfamilienhaus-verkaufen-boeblingen#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
@@ -188,164 +164,72 @@
           <p class="guide__lead">
             Wir sind ein Familienunternehmen mit Sitz in Böblingen und kaufen Mehrfamilienhäuser, Zwei- und
             Dreifamilienhäuser, Wohn- und Geschäftshäuser sowie Eigentumswohnungen in Böblingen, Sindelfingen und
-            den umliegenden Gemeinden direkt vom Eigentümer und auf eigene Rechnung.
-            Ohne Makler, ohne öffentliches Inserat und ohne Mindestgröße: von der einzelnen Wohnung bis zum großen
-            Mehrfamilienhaus, vermietet, leerstehend, geerbt oder sanierungsbedürftig.
+            Umgebung direkt vom Eigentümer, auf eigene Rechnung und ohne Mindestgröße. Vermietet, leerstehend, geerbt
+            oder sanierungsbedürftig.
           </p>
-
-          <aside class="guide__toc" aria-label="Inhalt">
-            <p class="guide__toc-title">Inhalt</p>
-            <ol>
-              <li><a href="#einschaetzen">Ihr Haus selbst einschätzen: drei amtliche, kostenlose Quellen</a></li>
-              <li><a href="#rechner">Kaufpreisfaktor in 30 Sekunden berechnen</a></li>
-              <li><a href="#was-wir-kaufen">Was wir im Kreis Böblingen kaufen</a></li>
-              <li><a href="#zweifamilienhaus">Zwei- und Dreifamilienhaus in Böblingen verkaufen</a></li>
-              <li><a href="#eigentumswohnung">Eigentumswohnung in Böblingen oder Sindelfingen verkaufen</a></li>
-              <li><a href="#ihre-situation">Geerbt, sanierungsbedürftig oder großes Mehrfamilienhaus</a></li>
-              <li><a href="#direkt-oder-makler">Direkt verkaufen oder über einen Makler?</a></li>
-              <li><a href="#ablauf">So läuft der Verkauf ab</a></li>
-              <li><a href="#fragen">Häufige Fragen</a></li>
-              <li><a href="#referenzen">Immobilien, die wir in der Region bereits angekauft haben</a></li>
-            </ol>
-          </aside>
 
           <h2 id="einschaetzen">Ihr Haus selbst einschätzen: drei amtliche, kostenlose Quellen</h2>
-          <p>
-            Bevor Sie mit einem Käufer sprechen, lohnt sich ein eigener Blick auf die Zahlen. Für Böblingen und
-            Sindelfingen gibt es dafür öffentliche Quellen, die Sie ohne Registrierung und ohne Kosten nutzen können:
-          </p>
           <ol class="guide__steps">
             <li>
-              <strong>Mietspiegel Böblingen/Sindelfingen 2026.</strong>
-              Die beiden Städte haben einen gemeinsamen qualifizierten Mietspiegel. Die aktuelle Fassung gilt vom
-              1. August 2026 bis zum 31. Juli 2028. Damit sehen Sie, wie die Mieten in Ihrem Haus im Vergleich zur
-              ortsüblichen Vergleichsmiete liegen. Für Käufer zeigt das, ob Mietpotenzial besteht oder die Mieten
-              bereits hoch sind.
+              <strong>Mietspiegel Böblingen/Sindelfingen 2026.</strong> Der gemeinsame qualifizierte Mietspiegel gilt vom
+              1. August 2026 bis zum 31. Juli 2028. Er zeigt, ob Ihre Mieten unter oder über der ortsüblichen
+              Vergleichsmiete liegen.
               <a href="https://www.boeblingen.de/site/Boeblingen-Internet/get/params_E2003274204/25461605/Mietspiegel_2026.pdf" target="_blank" rel="noopener">Mietspiegel 2026 (PDF, Stadt Böblingen)</a>
             </li>
             <li>
-              <strong>Bodenrichtwerte in BORIS-BW.</strong>
-              Das Bodenrichtwert-Portal des Landes zeigt kostenlos den Bodenwert pro Quadratmeter für Ihre Lage.
-              Bei älteren, sanierungsbedürftigen Häusern macht der Grundstückswert oft einen großen Teil des Werts aus.
+              <strong>Bodenrichtwerte in BORIS-BW.</strong> Der Bodenwert pro Quadratmeter für Ihre Lage, kostenlos. Bei
+              älteren Häusern macht das Grundstück oft einen großen Teil des Werts aus.
               <a href="https://www.gutachterausschuesse-bw.de/borisbw/" target="_blank" rel="noopener">BORIS-BW öffnen</a>
             </li>
             <li>
-              <strong>Grundstücksmarktbericht des Gutachterausschusses.</strong>
-              Die Gutachterausschüsse veröffentlichen regelmäßig Marktberichte mit ausgewerteten Kaufpreisen.
-              Für Böblingen und die Schönbuchgemeinden ist der
+              <strong>Grundstücksmarktbericht.</strong> Für Böblingen und die Schönbuchgemeinden ist der
               <a href="https://www.boeblingen.de/gutachterausschuss" target="_blank" rel="noopener">Gutachterausschuss Böblingen</a>
               zuständig, für Sindelfingen der gemeinsame Gutachterausschuss Sindelfingen/Magstadt
               (<a href="https://www.magstadt.de/fileadmin/Dateien/Cross7/Startseite/Verwaltung/Bauen_%26_Werte/Grundstucksmarktbericht_2026.pdf" target="_blank" rel="noopener">Grundstücksmarktbericht 2026, PDF</a>).
             </li>
           </ol>
-          <p>
-            Diese Quellen ersetzen keine Bewertung, geben Ihnen aber eine fundierte Grundlage, um jedes Angebot
-            einzuordnen, auch unseres.
-          </p>
 
           <h2 id="rechner">Kaufpreisfaktor in 30 Sekunden berechnen</h2>
-          <p>
-            Käufer von Mehrfamilienhäusern denken in Jahresmieten. Mit Ihrer aktuellen Nettokaltmiete sehen Sie
-            sofort, welchem Vielfachen der Jahresmiete ein Preis entspricht. Der Rechner läuft nur in Ihrem Browser,
-            es wird nichts übertragen.
-          </p>
-          <form class="calc" id="factorCalc" novalidate>
-            <div class="calc__fields">
-              <div class="field">
-                <label for="calcMiete">Nettokaltmiete pro Monat, alle Einheiten (€)</label>
-                <input type="text" id="calcMiete" inputmode="decimal" autocomplete="off" placeholder="z. B. 4.500">
-              </div>
-              <div class="field">
-                <label for="calcPreis">Kaufpreis oder Preisvorstellung (€)</label>
-                <input type="text" id="calcPreis" inputmode="decimal" autocomplete="off" placeholder="z. B. 1.200.000">
-              </div>
-            </div>
-            <div class="calc__result" id="calcResult" aria-live="polite">
-              <p class="calc__empty">Geben Sie Miete und Preis ein, um das Ergebnis zu sehen.</p>
-            </div>
-            <details class="calc__formula">
-              <summary>So wird gerechnet</summary>
-              <p>Kaufpreisfaktor = Kaufpreis ÷ (Monatsmiete × 12). Bruttoanfangsrendite = Jahresmiete ÷ Kaufpreis × 100.</p>
-              <p>Nebenkosten, Leerstand und Instandhaltung sind nicht berücksichtigt. Mehr dazu im <a href="/mehrfamilienhaus-verkaufen/#rechner">Ratgeber Mehrfamilienhaus verkaufen</a>.</p>
-            </details>
-          </form>
+          <div class="calc-teaser">
+            <p>Käufer von Mehrfamilienhäusern denken in Jahresmieten. Mit Ihrer Nettokaltmiete sehen Sie sofort, welchem Vielfachen ein Preis entspricht.</p>
+            <a href="/rechner/" class="btn btn--dark">Zum Rechner</a>
+          </div>
 
           <h2 id="was-wir-kaufen">Was wir im Kreis Böblingen kaufen</h2>
           <ul>
-            <li><strong>Objektarten:</strong> Zwei- und Dreifamilienhäuser, Mehrfamilienhäuser, Wohn- und Geschäftshäuser sowie einzelne Eigentumswohnungen.</li>
-            <li><strong>Größe:</strong> keine Mindestgröße, wir prüfen auch Zwei- und Dreifamilienhäuser.</li>
-            <li><strong>Zustand:</strong> auch unsaniert, renovierungs- oder sanierungsbedürftig.</li>
-            <li><strong>Nutzung:</strong> vollständig oder teilweise vermietet, teilweise oder ganz leerstehend. Bestehende Mietverträge laufen weiter.</li>
-            <li><strong>Situation:</strong> auch bei Erbschaft, Erbengemeinschaft oder wenn es schnell gehen soll.</li>
+            <li><strong>Objektarten:</strong> Zwei- und Dreifamilienhäuser, Mehrfamilienhäuser, Wohn- und Geschäftshäuser, einzelne Eigentumswohnungen. Keine Mindestgröße.</li>
+            <li><strong>Zustand und Nutzung:</strong> auch unsaniert, vermietet oder ganz oder teilweise leer. Mietverträge laufen weiter.</li>
             <li><strong>Lage:</strong> Böblingen, Sindelfingen und die Gemeinden im Kreis, zum Beispiel Holzgerlingen, Schönaich, Ehningen, Gärtringen, Herrenberg, Magstadt, Renningen, Leonberg und Weil der Stadt, außerdem Stuttgart, <a href="/mehrfamilienhaus-verkaufen-reutlingen/">Reutlingen</a>, Tübingen, Nürtingen, Esslingen und Umgebung bis etwa 50&nbsp;km.</li>
           </ul>
 
           <h2 id="zweifamilienhaus">Zwei- und Dreifamilienhaus in Böblingen verkaufen</h2>
           <p>
-            Wir kaufen auch Häuser mit zwei oder drei Wohnungen, ob eine davon selbst genutzt ist, alle vermietet sind
-            oder das Haus nach einer Erbschaft teilweise leer steht, und auch wenn es unsaniert ist. Bestehende
-            Mietverträge gehen beim Verkauf auf uns als Käufer über (§ 566 BGB). Ihre Mieter müssen nicht ausziehen.
-          </p>
-          <p>
-            Für eine erste Einschätzung reichen Ort, Anzahl der Wohnungen, Wohnfläche und die aktuelle Kaltmiete.
-            Mit dem <a href="#rechner">Rechner oben</a> sehen Sie den Kaufpreisfaktor Ihres Hauses.
+            Auch Häuser mit zwei oder drei Wohnungen, ob eine selbst genutzt ist, alle vermietet sind oder das Haus nach
+            einer Erbschaft teilweise leer steht. Mietverträge gehen auf uns über (§ 566 BGB), Ihre Mieter müssen nicht
+            ausziehen. Für eine erste Einschätzung reichen Ort, Anzahl der Wohnungen, Wohnfläche und Kaltmiete.
           </p>
 
           <h2 id="eigentumswohnung">Eigentumswohnung in Böblingen oder Sindelfingen verkaufen</h2>
           <p>
-            Wir kaufen auch einzelne Eigentumswohnungen, vermietet oder frei. Bei vermieteten Wohnungen gilt der
-            Mietvertrag weiter. Ob Ihr Mieter ein Vorkaufsrecht hat, hängt davon ab, wann die Wohnung in Eigentum
-            umgewandelt wurde. Das erklärt der Ratgeber
-            <a href="/vermietete-eigentumswohnung-verkaufen/">Vermietete Eigentumswohnung verkaufen</a>.
-            Für das Angebot helfen später unter anderem die Teilungserklärung und die Protokolle der Eigentümerversammlung.
-          </p>
-
-          <h2 id="ihre-situation">Geerbt, sanierungsbedürftig oder großes Mehrfamilienhaus: was in Ihrer Lage wichtig ist</h2>
-          <ul>
-            <li><strong>Geerbtes Haus oder Erbengemeinschaft:</strong> Erbschein, Grundbuchberichtigung und die Zustimmung aller Erben, Schritt für Schritt im Ratgeber <a href="/geerbte-immobilie-verkaufen/">Geerbte Immobilie verkaufen</a>.</li>
-            <li><strong>Sanierungsbedürftig oder leerstehend:</strong> Ob sich eine Sanierung vor dem Verkauf lohnt und wie Käufer rechnen, steht im Ratgeber <a href="/sanierungsbeduerftige-immobilie-verkaufen/">Sanierungsbedürftiges Haus verkaufen</a>.</li>
-            <li><strong>Mehrfamilienhaus:</strong> Welche Unterlagen Käufer erwarten und wie der Kaufpreisfaktor wirkt, zeigt der Ratgeber <a href="/mehrfamilienhaus-verkaufen/">Mehrfamilienhaus verkaufen</a>.</li>
-          </ul>
-
-          <h2 id="direkt-oder-makler">Direkt verkaufen oder über einen Makler?</h2>
-          <p>
-            Wer in Böblingen oder Sindelfingen ein Haus oder eine Wohnung verkaufen möchte, hat grundsätzlich zwei Wege:
-            einen offenen Verkauf, meist über einen Makler, oder den direkten Verkauf an einen Käufer wie uns.
-          </p>
-          <ul>
-            <li><strong>Maklerprovision:</strong> beim Direktankauf durch uns keine, beim Verkauf über einen Makler fällt sie in der Regel an.</li>
-            <li><strong>Öffentliches Inserat:</strong> bei uns nicht, Ihre Immobilie erscheint nicht mit Fotos im Internet.</li>
-            <li><strong>Besichtigungen:</strong> eine, mit uns als Käufer, statt oft vieler Termine mit wechselnden Interessenten.</li>
-            <li><strong>Renovierung vorab:</strong> nicht nötig, wir kaufen im aktuellen Zustand.</li>
-            <li><strong>Ansprechpartner:</strong> der Käufer selbst, kein Vermittler dazwischen.</li>
-          </ul>
-          <p>
-            Ob Sie beim Direktverkauf weniger bekommen, lässt sich nicht pauschal sagen. Ein offener Verkauf kann durch
-            konkurrierende Interessenten zu einem höheren Preis führen. Beim Direktverkauf an uns ist es diskreter und
-            besser planbar. Wir erklären Ihnen offen, wie unser Angebot zustande kommt, und Sie können jederzeit auch
-            andere Angebote einholen und in Ruhe vergleichen.
+            Wir kaufen auch einzelne Wohnungen, vermietet oder frei. Ob Ihr Mieter ein Vorkaufsrecht hat, erklärt der
+            Ratgeber <a href="/vermietete-eigentumswohnung-verkaufen/">Vermietete Eigentumswohnung verkaufen</a>.
           </p>
 
           <h2 id="ablauf">So läuft der Verkauf ab</h2>
           <ol class="guide__steps">
-            <li><strong>Anfrage:</strong> über das Formular oder als <a href="mailto:info@da-silva-invest.de?subject=Kurzanfrage%20Mehrfamilienhaus%20B%C3%B6blingen%20(mehrfamilienhaus-verkaufen-boeblingen)&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20mein%20Mehrfamilienhaus%20anbieten.%0A%0AOrt%3A%20%0AAnzahl%20Wohneinheiten%3A%20%0AMeine%20Telefonnummer%3A%20%0A">Kurzanfrage per E-Mail</a>. Kostenlos und unverbindlich.</li>
-            <li><strong>Persönliche Rückmeldung</strong> so schnell wie möglich.</li>
-            <li><strong>Preisindikation und Besichtigung:</strong> eine erste, unverbindliche Einschätzung, danach sehen wir uns das Haus gemeinsam mit Ihnen an. Da wir in Böblingen sitzen, sind die Wege kurz.</li>
+            <li><strong>Anfrage</strong> über das Formular oder als <a href="mailto:info@da-silva-invest.de?subject=Kurzanfrage%20Mehrfamilienhaus%20B%C3%B6blingen%20(mehrfamilienhaus-verkaufen-boeblingen)&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20mein%20Mehrfamilienhaus%20anbieten.%0A%0AOrt%3A%20%0AAnzahl%20Wohneinheiten%3A%20%0AMeine%20Telefonnummer%3A%20%0A">Kurzanfrage per E-Mail</a>, kostenlos und unverbindlich.</li>
+            <li><strong>Persönliche Rückmeldung</strong> so schnell wie möglich, dann eine erste Preisindikation.</li>
+            <li><strong>Besichtigung</strong> mit Ihnen. Da wir in Böblingen sitzen, sind die Wege kurz.</li>
             <li><strong>Konkretes Angebot</strong> nach Prüfung der Unterlagen, nachvollziehbar begründet.</li>
-            <li><strong>Notartermin</strong> nach Ihrem Zeitplan. Den Vertragsentwurf erhalten Sie vorab.</li>
+            <li><strong>Notartermin</strong> nach Ihrem Zeitplan, ohne Makler und ohne Provision.</li>
           </ol>
-          <p>Welche Unterlagen später helfen, steht in der <a href="/mehrfamilienhaus-verkaufen/#unterlagen">Checkliste für den Verkauf eines Mehrfamilienhauses</a>.</p>
-
 
           <h2 id="fragen">Häufige Fragen von Eigentümern aus dem Kreis Böblingen</h2>
-          <details class="faq__item"><summary>Kaufen Sie auch kleine Häuser mit zwei oder drei Wohnungen?</summary><p>Ja. Wir haben keine Mindestgröße und kaufen auch Zwei- und Dreifamilienhäuser sowie einzelne Eigentumswohnungen.</p></details>
           <details class="faq__item"><summary>Kaufen Sie auch einzelne Eigentumswohnungen in Böblingen und Sindelfingen?</summary><p>Ja, vermietet, selbst genutzt oder leerstehend. Bestehende Mietverträge gehen nach § 566 BGB auf uns als Käufer über. Was beim Verkauf einer vermieteten Wohnung wichtig ist, etwa das Vorkaufsrecht des Mieters, erklärt der Ratgeber <a href="/vermietete-eigentumswohnung-verkaufen/">Vermietete Eigentumswohnung verkaufen</a>.</p></details>
           <details class="faq__item"><summary>Das Haus ist teilweise leer und renovierungsbedürftig. Ist das ein Problem?</summary><p>Nein. Wir kaufen im aktuellen Zustand, auch teilweise leerstehend oder sanierungsbedürftig. Ein Beispiel ist unser Ankauf eines Mehrfamilienhauses in Eningen unter Achalm mit teilweisem Leerstand.</p></details>
           <details class="faq__item"><summary>Wir haben das Haus geerbt und sind mehrere Erben. Geht das trotzdem?</summary><p>Ja. Für den Verkauf müssen alle Erben zustimmen und gemeinsam den Kaufvertrag unterschreiben. Wir stimmen uns gern mit allen Beteiligten ab und nehmen uns Zeit für Ihre Fragen. Erbschein, Grundbuch und Fristen erklärt der Ratgeber <a href="/geerbte-immobilie-verkaufen/">Geerbte Immobilie verkaufen</a>.</p></details>
-          <details class="faq__item"><summary>Müssen meine Mieter etwas befürchten?</summary><p>Die Mietverträge gehen beim Verkauf unverändert auf den Käufer über. Der Verkauf selbst ist kein Kündigungsgrund.</p></details>
-          <details class="faq__item"><summary>Fällt eine Maklerprovision an?</summary><p>Nein. Beim Direktankauf durch uns gibt es keinen Makler und keine Maklerprovision.</p></details>
           <details class="faq__item"><summary>Wer trägt die Notarkosten?</summary><p>Beim Immobilienkauf trägt üblicherweise der Käufer die Kosten für Notar und Grundbuch. Die genaue Regelung steht transparent im Kaufvertragsentwurf, den Sie vorab in Ruhe prüfen.</p></details>
-          <details class="faq__item"><summary>Woher weiß ich, ob Ihr Angebot fair ist?</summary><p>Nutzen Sie die oben verlinkten amtlichen Quellen und den Rechner, um sich selbst ein Bild zu machen. Wir erklären Ihnen, wie unser Angebot zustande kommt, und Sie entscheiden in Ruhe. Sie können jederzeit auch andere Angebote einholen.</p></details>
+          <details class="faq__item"><summary>Woher weiß ich, ob Ihr Angebot fair ist?</summary><p>Nutzen Sie die oben verlinkten amtlichen Quellen und den <a href="/rechner/">Rechner</a>, um sich selbst ein Bild zu machen. Wir erklären Ihnen, wie unser Angebot zustande kommt, und Sie entscheiden in Ruhe. Sie können jederzeit auch andere Angebote einholen.</p></details>
 
           <h2 id="referenzen">Immobilien, die wir in der Region bereits angekauft haben</h2>
           <ul class="ref-grid ref-grid--compact">
@@ -420,6 +304,7 @@
 
       <nav class="footer__col" aria-label="Ratgeber">
         <p class="footer__heading">Ratgeber</p>
+        <a href="/rechner/">Kaufpreisfaktor-Rechner</a>
         <a href="/immobilienankauf-stuttgart/">Immobilienankauf Stuttgart</a>
         <a href="/mehrfamilienhaus-verkaufen-boeblingen/">Mehrfamilienhaus &amp; Wohnung verkaufen in Böblingen</a>
         <a href="/mehrfamilienhaus-verkaufen-reutlingen/">Mehrfamilienhaus verkaufen in Reutlingen</a>
@@ -440,8 +325,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/rechner.js" defer></script>
-
+  
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

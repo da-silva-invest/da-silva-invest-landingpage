@@ -2120,6 +2120,161 @@ input[type="file"]:focus-visible {
   }
 }
 
+/* ---------- Rechner-Seite (/rechner/) und Verweis-Kasten auf Ratgebern ---------- */
+.legal-page-header--tool {
+  padding-bottom: 40px;
+}
+
+.legal-page-header--tool + .legal {
+  padding-top: 40px;
+}
+
+.page-intro {
+  margin-top: 14px;
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.calc--tool {
+  margin-top: 0;
+  border: 2px solid var(--color-accent);
+}
+
+.calc__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 0; /* fieldset wächst sonst über den Rand */
+  margin-bottom: 20px;
+  border: none;
+}
+
+.calc__switch legend {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.calc__switch label {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.calc__switch input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.calc__switch span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  height: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.calc__switch small {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.calc__switch input:checked + span {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.calc__switch input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.35);
+}
+
+.calc__grid .calc__main {
+  background: var(--color-dark);
+}
+
+.calc__grid .calc__main dt {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.calc__grid .calc__main dd {
+  color: var(--color-accent-light);
+}
+
+.calc__privacy {
+  margin-top: 14px;
+  font-size: 0.85rem !important;
+}
+
+.tool__more {
+  font-size: 0.9rem !important;
+}
+
+/* Verweis auf den Rechner in Ratgebern und Regionalseiten */
+.calc-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin: 18px 0 8px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.calc-teaser p {
+  flex: 1 1 260px;
+  margin: 0 !important;
+  color: var(--color-text) !important;
+}
+
+@media (max-width: 560px) {
+  .calc-teaser .btn {
+    width: 100%;
+  }
+
+  /* Rechner-Seite: weniger verschachtelte Ränder, mehr Platz für die Eingaben */
+  .legal-page-header--tool + .legal {
+    padding-top: 16px;
+  }
+
+  .legal__content.tool {
+    padding: 14px;
+  }
+
+  .calc--tool {
+    padding: 16px;
+  }
+
+  .calc--tool .calc__switch span {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .calc--tool .calc__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calc--tool .calc__grid .calc__main {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- Scroll-Reveal (nur mit JavaScript aktiv) ---------- */
 .js .reveal {
   opacity: 0;

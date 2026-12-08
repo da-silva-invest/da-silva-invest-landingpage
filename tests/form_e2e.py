@@ -135,10 +135,19 @@ def run_flow(browser, base, mobile):
     return payload
 
 
-def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html", objektart="Mehrfamilienhaus"):
+def check_calculator(browser, base, objektart="Mehrfamilienhaus", query=""):
+    """Rechner-Seite /rechner/: Ergebnis, Plausibilität, Umschalter, CTA mit Herkunft und Objektart, Messereignisse."""
     page = browser.new_page()
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-    page.goto(base + path)
+    page.goto(base + "/rechner/" + query)
+    if not query:
+        page.check(f'input[name="calcArt"][value="{objektart}"]', force=True)
+    expect(page.locator(f'input[name="calcArt"][value="{objektart}"]')).to_be_checked()
+    label = page.locator('label[for="calcMiete"]').inner_text()
+    assert ("alle Einheiten" in label) == (objektart == "Mehrfamilienhaus"), f"Beschriftung passt nicht zu {objektart}: {label!r}"
+    # Fester Button unter dem Rechner trägt Herkunft und Objektart, auch ohne Ergebnis
+    fest = page.locator("[data-rechner-cta]").get_attribute("href")
+    assert fest == f"/?quelle=rechner&objektart={objektart}#formular", f"Fester Rechner-CTA: {fest!r}"
     # 4.500 × 12 = 54.000; 1.200.000 / 54.000 = 22,2; 54.000 / 1.200.000 = 4,50 %
     for miete, preis in (("4500", "1200000"), ("4.500", "1.200.000"), ("4.500,00", "1.200.000 €")):
         page.fill("#calcMiete", miete)
@@ -146,13 +155,12 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
         text = page.locator("#calcResult").inner_text()
         for expected in ("54.000", "22,2", "4,50"):
             assert expected in text, f"Rechner ({miete}/{preis}): {expected} fehlt in {text!r}"
-    wort = page.locator("#factorCalc").get_attribute("data-objekt") or "Ihr Haus"
+    wort = "Ihr Haus" if objektart == "Mehrfamilienhaus" else "Ihre Wohnung"
     assert f"Wie wir {wort} einschätzen" in page.locator("#calcResult").inner_text().replace("\n", " "), f"Rechner-Hinweis nennt nicht „{wort}“"
-    # Nach dem Ergebnis führt ein CTA zum Formular: Herkunft für die Attribution, Objektart vorausgewählt
-    slug = path.strip("/").removesuffix("/index.html")
     cta = page.locator("#calcResult .calc__cta a")
     href = cta.get_attribute("href")
-    assert href == f"/?quelle={slug}-rechner&objektart={objektart}#formular", f"Rechner-CTA: {href!r}"
+    assert href == f"/?quelle=rechner&objektart={objektart}#formular", f"Rechner-CTA: {href!r}"
+    # Messereignisse (nur Name, Seite, Objektart; keine Zahlen)
     cta.click()
     page.wait_for_load_state()
     expect(page.locator(f'input[name="objektart"][value="{objektart}"]')).to_be_checked()
@@ -163,6 +171,38 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
     page.fill("#calcPreis", "1200000")
     assert "ungewöhnlich" in page.locator("#calcResult").inner_text(), "Plausibilitätsprüfung greift nicht"
     assert page.locator("#calcResult .calc__cta").count() == 0, "CTA bei unplausibler Eingabe"
+    page.close()
+
+
+def check_calculator_events(browser, base):
+    """Vercel-Ereignisse: rechner_ergebnis einmal beim ersten Ergebnis, rechner_cta beim Klick. Keine Zahlen im Ereignis."""
+    page = browser.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.goto(base + "/rechner/")
+    page.fill("#calcMiete", "4500")
+    page.fill("#calcPreis", "1200000")
+    page.fill("#calcPreis", "1300000")
+    page.evaluate("document.querySelector('#calcResult .calc__cta a').addEventListener('click', e => e.preventDefault())")
+    page.click("#calcResult .calc__cta a")
+    events = page.evaluate("(window.vaq || []).filter(a => a[0] === 'event').map(a => a[1])")
+    names = [e["name"] for e in events]
+    assert names.count("rechner_ergebnis") == 1, f"rechner_ergebnis: {names}"
+    assert names.count("rechner_cta") == 1, f"rechner_cta: {names}"
+    for e in events:
+        assert e.get("data") == {"seite": "rechner", "objektart": "Mehrfamilienhaus"}, f"Ereignisdaten: {e}"
+    page.close()
+
+
+def check_calculator_teaser(browser, base, path, ziel):
+    """Ratgeber verweisen auf die Rechner-Seite statt eines eigenen Rechners (#rechner bleibt als Anker)."""
+    page = browser.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.goto(base + path)
+    assert page.locator("#factorCalc").count() == 0, f"{path}: eingebetteter Rechner sollte entfallen sein"
+    assert page.locator("#rechner").count() == 1, f"{path}: Anker #rechner fehlt (alte Links zeigen darauf)"
+    link = page.locator(".calc-teaser a")
+    assert link.count() == 1, f"{path}: Verweis-Kasten zum Rechner fehlt"
+    assert link.get_attribute("href") == ziel, f"{path}: Rechner-Link {link.get_attribute('href')!r} != {ziel!r}"
     page.close()
 
 
@@ -198,24 +238,21 @@ def main():
             for mobile in (False, True):
                 run_flow(browser, base, mobile)
                 print(f"✓ Formular-Test {'mobil' if mobile else 'desktop'} bestanden (Webhook abgefangen, nichts gesendet)")
-            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen", "index.html")):
-                check_calculator(browser, base)
-                print("✓ Rechner-Test bestanden")
-            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen-boeblingen", "index.html")):
-                check_calculator(browser, base, "/mehrfamilienhaus-verkaufen-boeblingen/index.html")
-                print("✓ Rechner-Test Böblingen bestanden")
-            else:
-                print("– Rechner-Test übersprungen (Ratgeber nicht veröffentlicht)")
-            check_calculator(browser, base, "/vermietete-eigentumswohnung-verkaufen/index.html", "Eigentumswohnung")
-            print("✓ Rechner-Test vermietete Eigentumswohnung bestanden")
-            check_calculator(browser, base, "/immobilienankauf-stuttgart/index.html", "Eigentumswohnung")
-            print("✓ Rechner-Test Stuttgart bestanden")
+            check_calculator(browser, base, "Mehrfamilienhaus")
+            check_calculator(browser, base, "Eigentumswohnung")
+            check_calculator(browser, base, "Eigentumswohnung", "?objektart=Eigentumswohnung")
+            check_calculator_events(browser, base)
+            print("✓ Rechner-Seite bestanden (beide Objektarten, Vorauswahl per Link, Messereignisse)")
+            for path, ziel in (("/mehrfamilienhaus-verkaufen/", "/rechner/"),
+                               ("/mehrfamilienhaus-verkaufen-boeblingen/", "/rechner/"),
+                               ("/mehrfamilienhaus-verkaufen-reutlingen/", "/rechner/"),
+                               ("/vermietete-eigentumswohnung-verkaufen/", "/rechner/?objektart=Eigentumswohnung"),
+                               ("/immobilienankauf-stuttgart/", "/rechner/?objektart=Eigentumswohnung")):
+                check_calculator_teaser(browser, base, path, ziel)
+            print("✓ Ratgeber verweisen auf die Rechner-Seite")
             check_guide_preselect(browser, base, "/vermietete-eigentumswohnung-verkaufen/index.html", "Eigentumswohnung")
             check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen/index.html", "Mehrfamilienhaus")
-            if os.path.exists(os.path.join(ROOT, "mehrfamilienhaus-verkaufen-reutlingen", "index.html")):
-                check_calculator(browser, base, "/mehrfamilienhaus-verkaufen-reutlingen/index.html", "Mehrfamilienhaus")
-                check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen-reutlingen/index.html", "Mehrfamilienhaus")
-                print("✓ Rechner- und Vorauswahl-Test Reutlingen bestanden")
+            check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen-reutlingen/index.html", "Mehrfamilienhaus")
             for path in ("/mehrfamilienhaus-verkaufen-boeblingen/index.html", "/immobilienankauf-stuttgart/index.html",
                          "/geerbte-immobilie-verkaufen/index.html", "/sanierungsbeduerftige-immobilie-verkaufen/index.html"):
                 check_no_preselect(browser, base, path)

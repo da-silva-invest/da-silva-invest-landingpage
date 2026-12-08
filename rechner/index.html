@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <!-- CCM19 Cookie Consent Manager -->
+  <script src="https://cloud.ccm19.de/app.js?apiKey=8b0200b0e432a2e7ae3414365163ede1a5341ae57d2fa5db&domain=6a762d15e3aa1cc54b0e84f2&lang=de_DE" referrerpolicy="origin"></script>
+
+  <title>Kaufpreisfaktor-Rechner für Mehrfamilienhaus und Wohnung</title>
+  <meta name="description" content="Kostenloser Rechner für Vermieter: Kaufpreisfaktor und Bruttorendite Ihres Mehrfamilienhauses oder Ihrer vermieteten Wohnung in Sekunden berechnen.">
+  <link rel="canonical" href="https://www.da-silva-invest.de/rechner/">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1116'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='58' font-weight='800' fill='%23b08d57' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="da Silva Invest">
+  <meta property="og:title" content="Kaufpreisfaktor und Rendite kostenlos berechnen">
+  <meta property="og:description" content="Wie viele Jahresmieten ist Ihre vermietete Immobilie wert? Kaufpreisfaktor und Bruttorendite kostenlos berechnen.">
+  <meta property="og:url" content="https://www.da-silva-invest.de/rechner/">
+  <meta property="og:image" content="https://www.da-silva-invest.de/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="da Silva Invest – moderne Immobilienfassade">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://cloud.ccm19.de" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.da-silva-invest.de/" },
+      { "@type": "ListItem", "position": 2, "name": "Rechner", "item": "https://www.da-silva-invest.de/rechner/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kaufpreisfaktor- und Rendite-Rechner",
+    "url": "https://www.da-silva-invest.de/rechner/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "de-DE",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "description": "Berechnet Kaufpreisfaktor, Bruttoanfangsrendite und Jahresnettokaltmiete aus Monatsmiete und Kaufpreis. Die Berechnung läuft im Browser, es werden keine Daten übertragen.",
+    "provider": { "@type": "Organization", "@id": "https://www.da-silva-invest.de/#unternehmen", "name": "da Silva Invest" }
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="/" class="logo" aria-label="da Silva Invest – zur Startseite">da Silva <span>Invest</span></a>
+
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
+        <a href="/#ablauf" class="nav__link">Ablauf</a>
+        <a href="/#ankauf" class="nav__link">Was wir kaufen</a>
+        <a href="/rechner/" class="nav__link" aria-current="page">Rechner</a>
+        <a href="/#ueber-uns" class="nav__link">Über uns</a>
+        <a href="/#faq" class="nav__link">FAQ</a>
+        <a href="/?quelle=rechner#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
+      </nav>
+
+      <a href="/?quelle=rechner#formular" class="btn btn--primary btn--small header__cta">Anbieten</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="legal-page-header legal-page-header--tool">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
+          <a href="/">Startseite</a> <span aria-hidden="true">/</span> <span aria-current="page">Rechner</span>
+        </nav>
+        <p class="eyebrow">Kostenlos · ohne Anmeldung</p>
+        <h1>Kaufpreisfaktor und Rendite berechnen</h1>
+        <p class="page-intro">Wie viele Jahresmieten ist Ihre vermietete Immobilie wert? Miete und Preis eingeben, Ergebnis sofort sehen.</p>
+      </div>
+    </section>
+
+    <section class="legal">
+      <div class="container">
+        <article class="legal__content guide tool">
+          <form class="calc calc--tool" id="factorCalc" data-objektart="Mehrfamilienhaus" data-objekt="Ihr Haus" novalidate>
+            <fieldset class="calc__switch">
+              <legend>Was möchten Sie berechnen?</legend>
+              <label><input type="radio" name="calcArt" value="Mehrfamilienhaus" checked><span>Mehrfamilien&shy;haus<small>auch Zwei- und Dreifamilienhaus</small></span></label>
+              <label><input type="radio" name="calcArt" value="Eigentumswohnung"><span>Eigentums&shy;wohnung<small>vermietet</small></span></label>
+            </fieldset>
+            <div class="calc__fields">
+              <div class="field">
+                <label for="calcMiete">Nettokaltmiete pro Monat, alle Einheiten (€)</label>
+                <input type="text" id="calcMiete" inputmode="decimal" autocomplete="off" placeholder="z. B. 4.500">
+              </div>
+              <div class="field">
+                <label for="calcPreis">Kaufpreis oder Preisvorstellung (€)</label>
+                <input type="text" id="calcPreis" inputmode="decimal" autocomplete="off" placeholder="z. B. 1.200.000">
+              </div>
+            </div>
+            <div class="calc__result" id="calcResult" aria-live="polite">
+              <p class="calc__empty">Geben Sie Miete und Preis ein, um das Ergebnis zu sehen.</p>
+            </div>
+            <p class="calc__privacy">Die Berechnung läuft nur in Ihrem Browser. Ihre Zahlen werden nicht übertragen oder gespeichert.</p>
+          </form>
+
+          <h2 id="so-wird-gerechnet">So wird gerechnet</h2>
+          <ul>
+            <li><strong>Jahresnettokaltmiete</strong> = Monatsmiete × 12</li>
+            <li><strong>Kaufpreisfaktor</strong> = Kaufpreis ÷ Jahresnettokaltmiete</li>
+            <li><strong>Bruttoanfangsrendite</strong> = Jahresnettokaltmiete ÷ Kaufpreis × 100</li>
+          </ul>
+          <p>
+            Der Kaufpreisfaktor zeigt, wie viele Jahresmieten der Preis entspricht. Je höher der Faktor, desto niedriger
+            die Rendite. Nicht berücksichtigt sind Kaufnebenkosten, Bewirtschaftungs- und Instandhaltungskosten sowie
+            Leerstand. Die Nettorendite eines Käufers liegt daher unter der Bruttorendite.
+          </p>
+
+          <h2 id="einschaetzung">Kennzahl ist nicht gleich Kaufpreis</h2>
+          <p>
+            Welcher Faktor angemessen ist, hängt von Lage, Zustand, Mietniveau und Mietverträgen ab. Wir kaufen
+            Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser in Stuttgart, Böblingen, Reutlingen und Umgebung
+            direkt und auf eigene Rechnung, ohne Makler und ohne Provision. Wie wir Ihre Immobilie einschätzen,
+            sagen wir Ihnen persönlich.
+          </p>
+          <p class="contact-page__actions">
+            <a href="/?quelle=rechner#formular" class="btn btn--primary" data-rechner-cta>Kostenlose Ersteinschätzung anfragen</a>
+          </p>
+          <p class="tool__more">Regionale Zahlen wie Mietspiegel und Bodenrichtwerte: <a href="/mehrfamilienhaus-verkaufen-boeblingen/">Böblingen und Sindelfingen</a> · <a href="/mehrfamilienhaus-verkaufen-reutlingen/">Reutlingen und Eningen</a> · <a href="/immobilienankauf-stuttgart/">Stuttgart</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="logo logo--footer">da Silva <span>Invest</span></a>
+        <p>Direktankauf von Wohnimmobilien – direkt, diskret, persönlich.</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__heading">Kontakt</p>
+        <address>
+          da Silva Invest – eine Marke der m² GmbH<br>
+          Herrenberger Str. 18<br>
+          71032 Böblingen<br>
+          <a href="mailto:info@da-silva-invest.de">info@da-silva-invest.de</a>
+        </address>
+      </div>
+
+      <nav class="footer__col" aria-label="Ratgeber">
+        <p class="footer__heading">Ratgeber</p>
+        <a href="/rechner/">Kaufpreisfaktor-Rechner</a>
+        <a href="/immobilienankauf-stuttgart/">Immobilienankauf Stuttgart</a>
+        <a href="/mehrfamilienhaus-verkaufen-boeblingen/">Mehrfamilienhaus &amp; Wohnung verkaufen in Böblingen</a>
+        <a href="/mehrfamilienhaus-verkaufen-reutlingen/">Mehrfamilienhaus verkaufen in Reutlingen</a>
+        <a href="/mehrfamilienhaus-verkaufen/">Mehrfamilienhaus verkaufen</a>
+        <a href="/vermietete-eigentumswohnung-verkaufen/">Vermietete Wohnung verkaufen</a>
+        <a href="/geerbte-immobilie-verkaufen/">Geerbte Immobilie verkaufen</a>
+        <a href="/sanierungsbeduerftige-immobilie-verkaufen/">Sanierungsbedürftiges Haus verkaufen</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> da Silva Invest. Alle Rechte vorbehalten.</p>
+      <nav class="footer__legal" aria-label="Rechtliches">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="#CCM.openWidget">Cookie-Einstellungen</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/rechner.js" defer></script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
