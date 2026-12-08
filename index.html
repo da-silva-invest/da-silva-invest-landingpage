@@ -122,7 +122,8 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <p class="eyebrow">Direktankauf · Familienunternehmen aus Böblingen</p>
-          <h1 class="hero__title">Ihre Immobilie verdient <span>mehr als eine Anzeige.</span></h1>
+          <h1 class="hero__title">Mehrfamilienhaus oder Wohnung direkt verkaufen – ohne Makler</h1>
+          <p class="hero__subtitle">Ihre Immobilie verdient <span>mehr als eine Anzeige.</span></p>
           <p class="hero__text">
             Wir kaufen Eigentumswohnungen, Zwei-, Drei- und Mehrfamilienhäuser sowie Wohn- und
             Geschäftshäuser in Stuttgart, Böblingen, Reutlingen, Tübingen, Esslingen und Umgebung
@@ -814,8 +815,9 @@
                   <p class="field-error" id="error-email" data-error-for="email"></p>
                 </div>
                 <div class="field" data-group="telefon">
-                  <label for="telefon">Telefonnummer *</label>
-                  <input type="tel" id="telefon" name="telefon" autocomplete="tel" required aria-describedby="error-telefon">
+                  <label for="telefon">Telefonnummer <span class="optional" id="telefonMarker">(optional)</span></label>
+                  <input type="tel" id="telefon" name="telefon" autocomplete="tel" aria-describedby="hint-telefon error-telefon">
+                  <p class="field-hint" id="hint-telefon">Nur erforderlich, wenn Sie Telefon als Kontaktart wählen.</p>
                   <p class="field-error" id="error-telefon" data-error-for="telefon"></p>
                 </div>
               </div>

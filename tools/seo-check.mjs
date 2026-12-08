@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://www.da-silva-invest.de';
-const NOINDEX_ALLOWED = new Set(['/impressum.html', '/datenschutz.html', '/404.html']);
+const NOINDEX_ALLOWED = new Set(['/impressum.html', '/datenschutz.html', '/404.html', '/danke/']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'docs', 'tools', 'tests', '.claude', '.github']);
 
 const errors = [];
@@ -100,7 +100,7 @@ for (const page of pages) {
 
   const canonTag = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i);
   const canon = canonTag ? attr(canonTag[0], 'href') : null;
-  if (!canon && path !== '/404.html') err(path, 'Canonical fehlt');
+  if (!canon && path !== '/404.html' && path !== '/danke/') err(path, 'Canonical fehlt');
   if (canon) {
     if (!canon.startsWith(ORIGIN + '/')) err(path, `Canonical zeigt nicht auf ${ORIGIN}: ${canon}`);
     else if (canon.slice(ORIGIN.length) !== path) {

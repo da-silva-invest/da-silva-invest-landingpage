@@ -104,6 +104,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitError = document.getElementById('submitError');
   const submitButtonDefaultText = btnSubmit.textContent;
 
+  // ---------- Funnel-Messung (Vercel Web Analytics, cookie-frei) ----------
+  // Sendet nur Ereignisname, Schrittnummer und Schrittname. Keine Formularinhalte,
+  // keine personenbezogenen Daten. Jedes Ereignis feuert höchstens einmal pro Seitenaufruf
+  // (Schritte: einmal je Schritt).
+  const EVENT_START = 'form_start';
+  const EVENT_SCHRITT = 'schritt_abgeschlossen';
+  const EVENT_ERFOLG = 'submit_erfolg';
+  const EVENT_FEHLER = 'submit_fehler';
+  const gesendeteEvents = new Set();
+  const trackEvent = (key, name, data) => {
+    if (gesendeteEvents.has(key)) return;
+    gesendeteEvents.add(key);
+    if (typeof window.va === 'function') {
+      try { window.va('event', data ? { name, data } : { name }); } catch (e) { /* Messung darf das Formular nie stören */ }
+    }
+  };
+
   const WEBHOOK_URL = 'https://hook.eu1.make.com/3c9vhgwecv73j2lwcxktckfsmodibwrt';
 
   const steps = Array.from(form.querySelectorAll('.form-step'));
@@ -124,6 +141,21 @@ document.addEventListener('DOMContentLoaded', () => {
     vermietet: form.querySelector('[data-nutzung-option="vermietet"]'),
     leerstehend: form.querySelector('[data-nutzung-option="leerstehend"]'),
   };
+
+  // Telefon ist nur Pflicht, wenn "Telefon" als Kontaktart gewählt ist
+  const telefonInput = document.getElementById('telefon');
+  const telefonMarker = document.getElementById('telefonMarker');
+  const syncTelefonRequired = () => {
+    const kontaktart = form.querySelector('input[name="kontaktart"]:checked');
+    const required = Boolean(kontaktart && kontaktart.value === 'Telefon');
+    telefonInput.required = required;
+    telefonMarker.textContent = required ? '*' : '(optional)';
+    telefonMarker.classList.toggle('optional', !required);
+    if (!required) setError('telefon', '');
+  };
+  form.querySelectorAll('input[name="kontaktart"]').forEach((radio) => {
+    radio.addEventListener('change', syncTelefonRequired);
+  });
 
   // Ausgewählte Auswahlkarten optisch hervorheben
   form.querySelectorAll('.choice-card input').forEach((input) => {
@@ -246,6 +278,8 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsDataURL(datei);
   });
 
+  syncTelefonRequired();
+
   // ---------- Eindeutige Anfragen-ID ----------
   const generateAnfrageId = () => {
     const heute = new Date();
@@ -350,8 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (!isFilled(telefon)) {
-        setError('telefon', 'Bitte geben Sie Ihre Telefonnummer ein.');
-        valid = false;
+        if (telefon.required) {
+          setError('telefon', 'Bitte geben Sie Ihre Telefonnummer ein, damit wir Sie anrufen können.');
+          valid = false;
+        }
       } else if (telefon.value.replace(/\D/g, '').length < 6) {
         setError('telefon', 'Bitte geben Sie eine gültige Telefonnummer ein.');
         valid = false;
@@ -411,6 +447,8 @@ document.addEventListener('DOMContentLoaded', () => {
       radio.checked = true;
       radio.dispatchEvent(new Event('change', { bubbles: true }));
       clearStepErrors(steps[0]);
+      trackEvent('start', EVENT_START);
+      trackEvent('schritt-1', EVENT_SCHRITT, { schritt: 1, name: steps[0].dataset.name || '' });
       goToStep(2);
     });
   });
@@ -426,6 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnNext.addEventListener('click', () => {
     if (!validateCurrentStep()) return;
+    trackEvent('schritt-' + currentStep, EVENT_SCHRITT, { schritt: currentStep, name: steps[currentStep - 1].dataset.name || '' });
     if (currentStep < totalSteps) goToStep(currentStep + 1);
   });
 
@@ -469,6 +508,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   };
 
+  // Formularstart: erste Interaktion mit dem Formular
+  const trackStart = () => trackEvent('start', EVENT_START);
+  form.addEventListener('focusin', trackStart);
+  form.addEventListener('change', trackStart);
+
   const getFormPayload = async () => {
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.datenschutz = document.getElementById('datenschutz').checked;
@@ -509,6 +553,8 @@ document.addEventListener('DOMContentLoaded', () => {
       .then((response) => {
         if (!response.ok) throw new Error('Webhook-Fehler');
 
+        trackEvent('erfolg', EVENT_ERFOLG);
+
         document.getElementById('successAnfrageId').textContent = anfrageId;
         form.hidden = true;
         progressWrap.hidden = true;
@@ -523,6 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(() => {
+        trackEvent('fehler', EVENT_FEHLER);
         showSubmitError(
           'Ihre Anfrage konnte leider nicht übermittelt werden. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.'
         );
