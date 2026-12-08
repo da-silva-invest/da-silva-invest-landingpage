@@ -2403,6 +2403,23 @@ input[type="file"]:focus-visible {
   body.nav-open .header__cta {
     visibility: hidden;
   }
+
+  /* Handy-Menü über die ganze Breite: kein Streifen der Seite, Logo bleibt ganz sichtbar */
+  .nav {
+    left: 0;
+    width: 100%;
+    padding-top: calc(var(--header-h) + 24px);
+    justify-content: flex-start;
+  }
+
+  body.nav-open .header {
+    background: var(--color-dark);
+  }
+
+  body.nav-open .logo {
+    position: relative;
+    z-index: 110;
+  }
 }
 
 @media (max-width: 760px) {
