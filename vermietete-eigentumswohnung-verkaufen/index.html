@@ -54,10 +54,10 @@
         <a href="/#ankauf" class="nav__link">Was wir kaufen</a>
         <a href="/#ueber-uns" class="nav__link">Über uns</a>
         <a href="/#faq" class="nav__link">FAQ</a>
-        <a href="/?quelle=vermietete-eigentumswohnung-verkaufen#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
+        <a href="/?quelle=vermietete-eigentumswohnung-verkaufen&amp;objektart=Eigentumswohnung#formular" class="btn btn--primary btn--small">Immobilie anbieten</a>
       </nav>
 
-      <a href="/?quelle=vermietete-eigentumswohnung-verkaufen#formular" class="btn btn--primary btn--small header__cta">Anbieten</a>
+      <a href="/?quelle=vermietete-eigentumswohnung-verkaufen&amp;objektart=Eigentumswohnung#formular" class="btn btn--primary btn--small header__cta">Anbieten</a>
 
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
         <span></span>
@@ -96,6 +96,7 @@
               <li><a href="#weg">Eigentümergemeinschaft und Verwalterzustimmung</a></li>
               <li><a href="#unterlagen">Checkliste: Unterlagen</a></li>
               <li><a href="#kaeufer">Wer kauft vermietete Wohnungen?</a></li>
+              <li><a href="#rechner">Rechner: Kaufpreisfaktor und Bruttorendite</a></li>
             </ol>
           </aside>
 
@@ -167,6 +168,39 @@
             <a href="/geerbte-immobilie-verkaufen/">Geerbte Immobilie verkaufen</a>.
           </p>
 
+          <h2 id="rechner">Rechner: Kaufpreisfaktor und Bruttorendite Ihrer Wohnung</h2>
+          <p>
+            Kapitalanleger vergleichen vermietete Wohnungen über den Kaufpreisfaktor: Er zeigt, wie viele
+            Jahresnettokaltmieten der Kaufpreis entspricht. Bei einer seit Jahren vermieteten Wohnung mit niedriger
+            Bestandsmiete fällt er höher aus als bei einer neu vermieteten. Er ersetzt keine Bewertung, denn auch
+            das Mietpotenzial spielt eine Rolle. Rechnen Sie selbst nach. Der Rechner läuft vollständig in Ihrem
+            Browser, Ihre Eingaben werden nicht übertragen oder gespeichert.
+          </p>
+          <form class="calc" id="factorCalc" data-objektart="Eigentumswohnung" data-objekt="Ihre Wohnung" novalidate>
+            <div class="calc__fields">
+              <div class="field">
+                <label for="calcMiete">Nettokaltmiete der Wohnung pro Monat (€)</label>
+                <input type="text" id="calcMiete" inputmode="decimal" autocomplete="off" placeholder="z. B. 750">
+              </div>
+              <div class="field">
+                <label for="calcPreis">Kaufpreis oder Preisvorstellung (€)</label>
+                <input type="text" id="calcPreis" inputmode="decimal" autocomplete="off" placeholder="z. B. 220.000">
+              </div>
+            </div>
+            <div class="calc__result" id="calcResult" aria-live="polite">
+              <p class="calc__empty">Geben Sie Miete und Preis ein, um das Ergebnis zu sehen.</p>
+            </div>
+            <details class="calc__formula">
+              <summary>So wird gerechnet</summary>
+              <p>Jahresnettokaltmiete = Monatsmiete × 12</p>
+              <p>Kaufpreisfaktor = Kaufpreis ÷ Jahresnettokaltmiete</p>
+              <p>Bruttoanfangsrendite = Jahresnettokaltmiete ÷ Kaufpreis × 100</p>
+              <p>Nicht berücksichtigt sind Kaufnebenkosten, der nicht umlagefähige Teil des Hausgelds, die Instandhaltungsrücklage und Leerstand. Die Nettorendite eines Käufers liegt daher unter der Bruttorendite.</p>
+            </details>
+          </form>
+          <p>Gehört zur Wohnung ein ganzes Haus? Den Rechner für mehrere Einheiten finden Sie im Ratgeber
+            <a href="/mehrfamilienhaus-verkaufen/#rechner">Mehrfamilienhaus verkaufen</a>.</p>
+
           <h3>Eigentumswohnungen, die wir bereits angekauft haben</h3>
           <ul class="ref-grid ref-grid--compact">
             <!-- REFERENZEN:START tags=etw limit=3 -->
@@ -215,7 +249,7 @@
           <p>Ihre Wohnung liegt im Kreis Böblingen? Mietspiegel, Bodenrichtwerte und Ablauf vor Ort finden Sie unter <a href="/mehrfamilienhaus-verkaufen-boeblingen/">Mehrfamilienhaus oder Wohnung in Böblingen und Sindelfingen verkaufen</a>, für Stuttgart unter <a href="/immobilienankauf-stuttgart/">Immobilienankauf Stuttgart</a>.</p>
 
           <p class="contact-page__actions">
-            <a href="/?quelle=vermietete-eigentumswohnung-verkaufen#formular" class="btn btn--primary">Vermietete Wohnung anbieten</a>
+            <a href="/?quelle=vermietete-eigentumswohnung-verkaufen&amp;objektart=Eigentumswohnung#formular" class="btn btn--primary">Vermietete Wohnung anbieten</a>
           </p>
           <p>Keine Zeit für das Formular? <a href="mailto:info@da-silva-invest.de?subject=Kurzanfrage%20vermietete%20Wohnung%20(vermietete-eigentumswohnung-verkaufen)&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20meine%20vermietete%20Wohnung%20anbieten.%0A%0AOrt%3A%20%0AZimmer%20und%20Gr%C3%B6%C3%9Fe%3A%20%0AMeine%20Telefonnummer%3A%20%0A">Kurzanfrage per E-Mail</a> genügt.</p>
 
@@ -266,6 +300,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/rechner.js" defer></script>
 
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

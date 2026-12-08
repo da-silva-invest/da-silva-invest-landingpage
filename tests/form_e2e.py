@@ -135,7 +135,7 @@ def run_flow(browser, base, mobile):
     return payload
 
 
-def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html"):
+def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html", objektart="Mehrfamilienhaus"):
     page = browser.new_page()
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
     page.goto(base + path)
@@ -150,10 +150,10 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
     slug = path.strip("/").removesuffix("/index.html")
     cta = page.locator("#calcResult .calc__cta a")
     href = cta.get_attribute("href")
-    assert href == f"/?quelle={slug}-rechner&objektart=Mehrfamilienhaus#formular", f"Rechner-CTA: {href!r}"
+    assert href == f"/?quelle={slug}-rechner&objektart={objektart}#formular", f"Rechner-CTA: {href!r}"
     cta.click()
     page.wait_for_load_state()
-    expect(page.locator('input[name="objektart"][value="Mehrfamilienhaus"]')).to_be_checked()
+    expect(page.locator(f'input[name="objektart"][value="{objektart}"]')).to_be_checked()
     page.go_back()
     page.wait_for_load_state()
     # Unplausible Eingabe (Jahres- statt Monatsmiete) wird nicht als Ergebnis gezeigt, auch ohne CTA
@@ -161,6 +161,30 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
     page.fill("#calcPreis", "1200000")
     assert "ungewöhnlich" in page.locator("#calcResult").inner_text(), "Plausibilitätsprüfung greift nicht"
     assert page.locator("#calcResult .calc__cta").count() == 0, "CTA bei unplausibler Eingabe"
+    page.close()
+
+
+def check_guide_preselect(browser, base, path, objektart):
+    """Die Formular-Links eines Ratgebers wählen die Objektart vor; der Rest des Formulars bleibt leer."""
+    page = browser.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.goto(base + path)
+    cta = page.locator('a.btn--primary[href*="#formular"]').last
+    assert f"objektart={objektart}" in cta.get_attribute("href"), f"{path}: Link ohne objektart={objektart}"
+    cta.click()
+    page.wait_for_load_state()
+    expect(page.locator(f'input[name="objektart"][value="{objektart}"]')).to_be_checked()
+    assert page.locator('input[name="objektart"]:checked').count() == 1
+    page.close()
+
+
+def check_no_preselect(browser, base, path):
+    """Gemischte Seiten (Böblingen, Stuttgart, Erbe, Sanierung) wählen nichts vor."""
+    page = browser.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    page.goto(base + path)
+    for href in page.locator('a[href*="#formular"]').evaluate_all("els => els.map(e => e.getAttribute('href'))"):
+        assert "objektart=" not in href or "-rechner" in href, f"{path}: unerwartete Vorauswahl {href}"
     page.close()
 
 
@@ -180,6 +204,16 @@ def main():
                 print("✓ Rechner-Test Böblingen bestanden")
             else:
                 print("– Rechner-Test übersprungen (Ratgeber nicht veröffentlicht)")
+            check_calculator(browser, base, "/vermietete-eigentumswohnung-verkaufen/index.html", "Eigentumswohnung")
+            print("✓ Rechner-Test vermietete Eigentumswohnung bestanden")
+            check_calculator(browser, base, "/immobilienankauf-stuttgart/index.html", "Eigentumswohnung")
+            print("✓ Rechner-Test Stuttgart bestanden")
+            check_guide_preselect(browser, base, "/vermietete-eigentumswohnung-verkaufen/index.html", "Eigentumswohnung")
+            check_guide_preselect(browser, base, "/mehrfamilienhaus-verkaufen/index.html", "Mehrfamilienhaus")
+            for path in ("/mehrfamilienhaus-verkaufen-boeblingen/index.html", "/immobilienankauf-stuttgart/index.html",
+                         "/geerbte-immobilie-verkaufen/index.html", "/sanierungsbeduerftige-immobilie-verkaufen/index.html"):
+                check_no_preselect(browser, base, path)
+            print("✓ Objektart-Vorauswahl aus Ratgebern bestanden")
             browser.close()
     finally:
         httpd.shutdown()

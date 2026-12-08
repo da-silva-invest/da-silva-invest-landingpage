@@ -1,5 +1,6 @@
 /**
- * Kaufpreisfaktor- und Bruttorendite-Rechner (Ratgeber Mehrfamilienhaus).
+ * Kaufpreisfaktor- und Bruttorendite-Rechner (Ratgeber Mehrfamilienhaus, vermietete Eigentumswohnung, Stuttgart).
+ * Objektart und Wortlaut kommen aus data-objektart und data-objekt am Formular (Standard: Mehrfamilienhaus, "Ihr Haus").
  * Läuft vollständig im Browser. Es werden keine Daten übertragen oder gespeichert.
  *
  * Formeln:
@@ -10,6 +11,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('factorCalc');
   if (!form) return;
+
+  const objektart = form.dataset.objektart || 'Mehrfamilienhaus';
+  const objekt = form.dataset.objekt || 'Ihr Haus';
 
   const mieteInput = document.getElementById('calcMiete');
   const preisInput = document.getElementById('calcPreis');
@@ -31,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Weiter zum Formular: Herkunft für die Lead-Attribution (?quelle=) und Objektart vorauswählen.
   // Die eingegebenen Zahlen werden bewusst nicht übergeben (nichts verlässt den Browser).
   const seite = window.location.pathname.replace(/^\/|\/$/g, '').replace(/\/index\.html$/, '') || 'start';
-  const ctaHref = '/?quelle=' + encodeURIComponent(seite + '-rechner') + '&objektart=Mehrfamilienhaus#formular';
+  const ctaHref = '/?quelle=' + encodeURIComponent(seite + '-rechner') + '&objektart=' + encodeURIComponent(objektart) + '#formular';
 
   const render = () => {
     const miete = read(mieteInput);
@@ -50,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (faktor < 3 || faktor > 80) {
       result.innerHTML = '<p class="calc__empty">Das Verhältnis von Miete und Preis wirkt ungewöhnlich ' +
         '(Faktor ' + dec1.format(faktor) + '). Bitte prüfen Sie, ob Sie die <strong>monatliche</strong> ' +
-        'Nettokaltmiete aller Einheiten und den Gesamtpreis eingegeben haben.</p>';
+        'Nettokaltmiete und den Gesamtpreis eingegeben haben.</p>';
       return;
     }
 

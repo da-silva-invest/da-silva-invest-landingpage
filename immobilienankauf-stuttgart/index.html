@@ -189,6 +189,35 @@
             <a href="/vermietete-eigentumswohnung-verkaufen/">Vermietete Eigentumswohnung verkaufen</a>.
           </p>
 
+          <h3 id="rechner">Kaufpreisfaktor Ihrer vermieteten Wohnung berechnen</h3>
+          <p>
+            Käufer vermieteter Wohnungen rechnen mit dem Kaufpreisfaktor, also dem Kaufpreis geteilt durch die
+            Jahresnettokaltmiete. Bei niedriger Bestandsmiete fällt er höher aus. Er ersetzt keine Bewertung. Der Rechner
+            läuft vollständig in Ihrem Browser, Ihre Eingaben werden nicht übertragen oder gespeichert.
+          </p>
+          <form class="calc" id="factorCalc" data-objektart="Eigentumswohnung" data-objekt="Ihre Wohnung" novalidate>
+            <div class="calc__fields">
+              <div class="field">
+                <label for="calcMiete">Nettokaltmiete der Wohnung pro Monat (€)</label>
+                <input type="text" id="calcMiete" inputmode="decimal" autocomplete="off" placeholder="z. B. 750">
+              </div>
+              <div class="field">
+                <label for="calcPreis">Kaufpreis oder Preisvorstellung (€)</label>
+                <input type="text" id="calcPreis" inputmode="decimal" autocomplete="off" placeholder="z. B. 220.000">
+              </div>
+            </div>
+            <div class="calc__result" id="calcResult" aria-live="polite">
+              <p class="calc__empty">Geben Sie Miete und Preis ein, um das Ergebnis zu sehen.</p>
+            </div>
+            <details class="calc__formula">
+              <summary>So wird gerechnet</summary>
+              <p>Jahresnettokaltmiete = Monatsmiete × 12</p>
+              <p>Kaufpreisfaktor = Kaufpreis ÷ Jahresnettokaltmiete</p>
+              <p>Bruttoanfangsrendite = Jahresnettokaltmiete ÷ Kaufpreis × 100</p>
+              <p>Nicht berücksichtigt sind Kaufnebenkosten, der nicht umlagefähige Teil des Hausgelds, die Instandhaltungsrücklage und Leerstand. Die Nettorendite eines Käufers liegt daher unter der Bruttorendite.</p>
+            </details>
+          </form>
+
           <h2 id="situation">Geerbt, leerstehend oder sanierungsbedürftig</h2>
           <p>
             Wir kaufen in jedem Zustand, Sie müssen vorher weder renovieren noch entrümpeln. Der Zustand fließt in unser
@@ -283,6 +312,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/rechner.js" defer></script>
 
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
