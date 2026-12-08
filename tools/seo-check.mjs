@@ -71,6 +71,16 @@ const pages = walk(ROOT).map((file) => {
 });
 const byPath = new Map(pages.map((p) => [p.path, p]));
 
+// Keine Zeitzusagen zu Rückmeldung, Preisindikation oder Angebot (Verbindliches Ankaufsprofil, docs/growth/strategy.md)
+const ZEITZUSAGEN = [
+  /\b\d+\s*(Stunden|h)\b/i,
+  /werktags/i,
+  /innerhalb\s+(von\s+)?(weniger|wenigen|einiger|einigen|kurzer)\s+(Tage|Stunden|Zeit)/i,
+  /binnen\s+(\d+|wenig|einig)/i,
+  /(noch\s+heute|am\s+selben\s+Tag|am\s+gleichen\s+Tag)/i,
+  /in\s+der\s+Regel\s+nach\s+wenigen/i,
+];
+
 const titles = new Map();
 const descriptions = new Map();
 
@@ -78,6 +88,11 @@ for (const page of pages) {
   const { path, html } = page;
 
   if (!/<html[^>]+lang=["']de["']/i.test(html)) err(path, 'lang="de" fehlt am <html>-Element');
+
+  for (const re of ZEITZUSAGEN) {
+    const m = html.replace(/<[^>]+>/g, ' ').match(re);
+    if (m) err(path, `Zeitzusage laut Ankaufsprofil nicht erlaubt: „${m[0]}“`);
+  }
 
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.trim().replace(/&amp;/g, '&');
   if (!title) err(path, '<title> fehlt');
