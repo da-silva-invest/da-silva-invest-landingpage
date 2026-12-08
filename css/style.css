@@ -2082,6 +2082,19 @@ input[type="file"]:focus-visible {
   font-size: 0.9rem !important;
 }
 
+/* CTA nach dem Rechner-Ergebnis */
+.calc__cta {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .calc__cta .btn {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .calc__formula {
   margin-top: 16px;
   font-size: 0.9rem;

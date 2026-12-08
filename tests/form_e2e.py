@@ -146,9 +146,21 @@ def check_calculator(browser, base, path="/mehrfamilienhaus-verkaufen/index.html
         text = page.locator("#calcResult").inner_text()
         for expected in ("54.000", "22,2", "4,50"):
             assert expected in text, f"Rechner ({miete}/{preis}): {expected} fehlt in {text!r}"
-    # Unplausible Eingabe (Jahres- statt Monatsmiete) wird nicht als Ergebnis gezeigt
+    # Nach dem Ergebnis führt ein CTA zum Formular: Herkunft für die Attribution, Objektart vorausgewählt
+    slug = path.strip("/").removesuffix("/index.html")
+    cta = page.locator("#calcResult .calc__cta a")
+    href = cta.get_attribute("href")
+    assert href == f"/?quelle={slug}-rechner&objektart=Mehrfamilienhaus#formular", f"Rechner-CTA: {href!r}"
+    cta.click()
+    page.wait_for_load_state()
+    expect(page.locator('input[name="objektart"][value="Mehrfamilienhaus"]')).to_be_checked()
+    page.go_back()
+    page.wait_for_load_state()
+    # Unplausible Eingabe (Jahres- statt Monatsmiete) wird nicht als Ergebnis gezeigt, auch ohne CTA
     page.fill("#calcMiete", "54000")
+    page.fill("#calcPreis", "1200000")
     assert "ungewöhnlich" in page.locator("#calcResult").inner_text(), "Plausibilitätsprüfung greift nicht"
+    assert page.locator("#calcResult .calc__cta").count() == 0, "CTA bei unplausibler Eingabe"
     page.close()
 
 

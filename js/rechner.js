@@ -28,6 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return value > 0 ? value : null;
   };
 
+  // Weiter zum Formular: Herkunft für die Lead-Attribution (?quelle=) und Objektart vorauswählen.
+  // Die eingegebenen Zahlen werden bewusst nicht übergeben (nichts verlässt den Browser).
+  const seite = window.location.pathname.replace(/^\/|\/$/g, '').replace(/\/index\.html$/, '') || 'start';
+  const ctaHref = '/?quelle=' + encodeURIComponent(seite + '-rechner') + '&objektart=Mehrfamilienhaus#formular';
+
   const render = () => {
     const miete = read(mieteInput);
     const preis = read(preisInput);
@@ -56,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
         '<div><dt>Bruttoanfangsrendite</dt><dd>' + dec2.format(rendite) + '&nbsp;%</dd></div>' +
       '</dl>' +
       '<p class="calc__note">Der Faktor allein sagt noch nichts über einen angemessenen Preis aus. ' +
-      'Lage, Zustand und Mietpotenzial entscheiden. <a href="/#formular">Lassen Sie sich eine persönliche, ' +
-      'kostenlose Einschätzung geben.</a></p>';
+      'Lage, Zustand und Mietpotenzial entscheiden. Wie wir Ihr Haus einschätzen, sagen wir Ihnen persönlich.</p>' +
+      '<p class="calc__cta"><a class="btn btn--primary" href="' + ctaHref + '">Kostenlose Ersteinschätzung anfragen</a></p>';
   };
 
   form.addEventListener('input', render);

@@ -448,6 +448,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Objektart aus dem Link vorauswählen (z. B. vom Rechner: ?objektart=Mehrfamilienhaus). Kein Sprung, kein Tracking.
+  const objektartParam = new URLSearchParams(window.location.search).get('objektart');
+  if (objektartParam) {
+    const radio = [...form.querySelectorAll('input[name="objektart"]')].find((r) => r.value === objektartParam);
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
   const validateCurrentStep = () => {
     const stepEl = steps[currentStep - 1];
     clearStepErrors(stepEl);
