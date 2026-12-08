@@ -239,8 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- Datei-Upload (optional) ----------
   const dateienInput = document.getElementById('dokumente');
   const MAX_DATEIEN = 3;
-  const MAX_DATEI_GROESSE = 5 * 1024 * 1024; // 5 MB je Datei
-  const MAX_GESAMT_GROESSE = 15 * 1024 * 1024; // 15 MB insgesamt
+  // Die Dateien gehen Base64-kodiert (ca. +33 %) im JSON an den Make-Webhook. Make nimmt höchstens
+  // 5 MB (5.242.880 Byte) pro Aufruf an. 3,5 MB Dateien ergeben rund 4,7 MB Anfrage, mit Reserve für die Formularfelder.
+  const MAX_GESAMT_GROESSE = 3.5 * 1024 * 1024;
 
   const validateDateien = () => {
     const dateien = dateienInput.files;
@@ -252,14 +253,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let gesamtGroesse = 0;
     for (const datei of dateien) {
-      if (datei.size > MAX_DATEI_GROESSE) {
-        return `„${datei.name}" ist zu groß. Maximal 5 MB je Datei.`;
-      }
       gesamtGroesse += datei.size;
     }
 
     if (gesamtGroesse > MAX_GESAMT_GROESSE) {
-      return 'Die Dateien sind zusammen zu groß (maximal 15 MB insgesamt).';
+      return 'Die Dateien sind zusammen zu groß (maximal 3,5 MB). Größere Unterlagen schicken Sie uns bitte per E-Mail an info@da-silva-invest.de.';
     }
 
     return '';
@@ -334,10 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const baujahr = document.getElementById('baujahr');
       const baujahrWert = Number(baujahr.value);
-      if (!isFilled(baujahr)) {
-        setError('baujahr', 'Bitte geben Sie das (ungefähre) Baujahr an.');
-        valid = false;
-      } else if (baujahrWert < 1800 || baujahrWert > new Date().getFullYear() + 3) {
+      if (isFilled(baujahr) && (baujahrWert < 1800 || baujahrWert > new Date().getFullYear() + 3)) {
         setError('baujahr', 'Bitte geben Sie ein gültiges Baujahr an, z. B. 1975.');
         valid = false;
       }
@@ -571,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {
         trackEvent('fehler', EVENT_FEHLER);
         showSubmitError(
-          'Ihre Anfrage konnte leider nicht übermittelt werden. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.'
+          'Ihre Anfrage konnte leider nicht übermittelt werden. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Falls es weiterhin nicht klappt, schreiben Sie uns bitte an info@da-silva-invest.de.'
         );
       })
       .finally(() => {
